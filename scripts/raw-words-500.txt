@@ -1,0 +1,501 @@
+verbs|Be|يكون
+verbs|Have|يمتلك / لديه
+verbs|Do|يفعل
+verbs|Get|يحصل على
+verbs|Make|يصنع
+verbs|Go|يذهب
+verbs|Come|يأتي
+verbs|Take|يأخذ
+verbs|Give|يعطي
+verbs|Know|يعرف
+verbs|Think|يفكر
+verbs|Want|يريد
+verbs|Need|يحتاج
+verbs|Like|يحب
+verbs|Love|يحب بشدة
+verbs|Hate|يكره
+verbs|See|يرى
+verbs|Look|ينظر
+verbs|Watch|يشاهد
+verbs|Hear|يسمع
+verbs|Listen|يستمع
+verbs|Say|يقول
+verbs|Tell|يخبر
+verbs|Speak|يتحدث
+verbs|Talk|يتكلم
+verbs|Ask|يسأل
+verbs|Answer|يجيب
+verbs|Understand|يفهم
+verbs|Mean|يقصد / يعني
+verbs|Remember|يتذكر
+verbs|Forget|ينسى
+verbs|Learn|يتعلم
+verbs|Teach|يعلّم
+verbs|Study|يدرس
+verbs|Read|يقرأ
+verbs|Write|يكتب
+verbs|Work|يعمل
+verbs|Play|يلعب
+verbs|Try|يحاول
+verbs|Help|يساعد
+verbs|Use|يستخدم
+verbs|Find|يجد
+verbs|Lose|يفقد
+verbs|Keep|يحتفظ
+verbs|Leave|يغادر
+verbs|Stay|يبقى
+verbs|Live|يعيش
+verbs|Die|يموت
+verbs|Start|يبدأ
+verbs|Finish|ينتهي
+verbs|Stop|يتوقف
+verbs|Continue|يستمر
+verbs|Wait|ينتظر
+verbs|Meet|يقابل
+verbs|Call|يتصل
+verbs|Send|يرسل
+verbs|Receive|يستقبل
+verbs|Bring|يحضر
+verbs|Buy|يشتري
+verbs|Sell|يبيع
+verbs|Pay|يدفع
+verbs|Spend|ينفق / يقضي
+verbs|Save|يوفر / يحفظ
+verbs|Open|يفتح
+verbs|Close|يغلق
+verbs|Put|يضع
+verbs|Move|يتحرك
+verbs|Turn|يدور
+verbs|Walk|يمشي
+verbs|Run|يجري
+verbs|Sit|يجلس
+verbs|Stand|يقف
+verbs|Eat|يأكل
+verbs|Drink|يشرب
+verbs|Sleep|ينام
+verbs|Wake|يستيقظ
+verbs|Feel|يشعر
+verbs|Seem|يبدو
+verbs|Become|يصبح
+verbs|Happen|يحدث
+verbs|Change|يغير
+verbs|Choose|يختار
+verbs|Decide|يقرر
+verbs|Explain|يشرح
+verbs|Show|يعرض
+verbs|Follow|يتبع
+verbs|Agree|يوافق
+verbs|Believe|يعتقد
+verbs|Hope|يأمل
+verbs|Expect|يتوقع
+verbs|Allow|يسمح
+verbs|Let|يدع / يسمح
+verbs|Hold|يمسك
+verbs|Carry|يحمل
+verbs|Check|يتحقق
+verbs|Matter|يهم
+verbs|Miss|يفتقد / يفوّت
+verbs|Mind|يمانع
+verbs|Enjoy|يستمتع
+verbs|Return|يعود
+adjectives|Good|جيد
+adjectives|Bad|سيئ
+adjectives|Great|رائع
+adjectives|Nice|لطيف
+adjectives|Big|كبير
+adjectives|Small|صغير
+adjectives|Long|طويل
+adjectives|Short|قصير
+adjectives|High|مرتفع
+adjectives|Low|منخفض
+adjectives|New|جديد
+adjectives|Old|قديم
+adjectives|Young|صغير السن
+adjectives|Important|مهم
+adjectives|Easy|سهل
+adjectives|Difficult|صعب
+adjectives|Hard|صعب / صلب
+adjectives|Simple|بسيط
+adjectives|Right|صحيح
+adjectives|Wrong|خطأ
+adjectives|True|حقيقي
+adjectives|False|خاطئ
+adjectives|Real|حقيقي
+adjectives|Different|مختلف
+adjectives|Same|نفس الشيء
+adjectives|Special|مميز
+adjectives|Normal|طبيعي
+adjectives|Possible|ممكن
+adjectives|Impossible|مستحيل
+adjectives|Ready|مستعد
+adjectives|Busy|مشغول
+adjectives|Free|حر / متاح / مجاني
+adjectives|Happy|سعيد
+adjectives|Sad|حزين
+adjectives|Angry|غاضب
+adjectives|Tired|متعب
+adjectives|Afraid|خائف
+adjectives|Worried|قلق
+adjectives|Excited|متحمس
+adjectives|Bored|يشعر بالملل
+adjectives|Interesting|ممتع
+adjectives|Boring|ممل
+adjectives|Funny|مضحك
+adjectives|Serious|جاد
+adjectives|Strong|قوي
+adjectives|Weak|ضعيف
+adjectives|Fast|سريع
+adjectives|Slow|بطيء
+adjectives|Hot|ساخن
+adjectives|Cold|بارد
+adjectives|Warm|دافئ
+adjectives|Cool|بارد نسبيًا / رائع
+adjectives|Clean|نظيف
+adjectives|Dirty|متسخ
+adjectives|Full|ممتلئ
+adjectives|Empty|فارغ
+adjectives|Rich|غني
+adjectives|Poor|فقير
+adjectives|Cheap|رخيص
+adjectives|Expensive|غالٍ
+adjectives|Safe|آمن
+adjectives|Dangerous|خطير
+adjectives|Early|مبكر
+adjectives|Late|متأخر
+adjectives|Close|قريب
+adjectives|Far|بعيد
+adjectives|Sure|متأكد
+adjectives|Clear|واضح
+adjectives|Beautiful|جميل
+adjectives|Ugly|قبيح
+adjectives|Kind|طيب
+adjectives|Careful|حذر
+adjectives|Quiet|هادئ
+adjectives|Loud|مرتفع الصوت
+adjectives|Healthy|صحي
+adjectives|Sick|مريض
+adjectives|Available|متاح
+adjectives|Common|شائع
+adjectives|Favorite|مفضل
+adjectives|Enough|كافٍ
+nouns|Time|وقت
+nouns|Day|يوم
+nouns|Night|ليلة
+nouns|Morning|صباح
+nouns|Evening|مساء
+nouns|Week|أسبوع
+nouns|Month|شهر
+nouns|Year|سنة
+nouns|Hour|ساعة
+nouns|Minute|دقيقة
+nouns|Second|ثانية
+nouns|Today|اليوم
+nouns|Tomorrow|غدًا
+nouns|Yesterday|أمس
+nouns|People|ناس
+nouns|Person|شخص
+nouns|Man|رجل
+nouns|Woman|امرأة
+nouns|Child|طفل
+nouns|Friend|صديق
+nouns|Family|عائلة
+nouns|Mother|أم
+nouns|Father|أب
+nouns|Brother|أخ
+nouns|Sister|أخت
+nouns|Parent|أحد الوالدين
+nouns|Name|اسم
+nouns|Age|عمر
+nouns|Life|حياة
+nouns|World|عالم
+nouns|Country|دولة
+nouns|City|مدينة
+nouns|Place|مكان
+nouns|Home|منزل
+nouns|House|بيت
+nouns|Room|غرفة
+nouns|Door|باب
+nouns|Window|نافذة
+nouns|Street|شارع
+nouns|Road|طريق
+nouns|Car|سيارة
+nouns|Bus|حافلة
+nouns|Train|قطار
+nouns|School|مدرسة
+nouns|University|جامعة
+nouns|Office|مكتب
+nouns|Job|وظيفة
+nouns|Money|مال
+nouns|Price|سعر
+nouns|Food|طعام
+nouns|Water|ماء
+nouns|Coffee|قهوة
+nouns|Tea|شاي
+nouns|Breakfast|فطور
+nouns|Lunch|غداء
+nouns|Dinner|عشاء
+nouns|Hand|يد
+nouns|Head|رأس
+nouns|Face|وجه
+nouns|Eye|عين
+nouns|Ear|أذن
+nouns|Mouth|فم
+nouns|Body|جسم
+nouns|Heart|قلب
+nouns|Mind|عقل
+nouns|Thing|شيء
+nouns|Stuff|أشياء / أغراض
+nouns|Way|طريقة
+nouns|Part|جزء
+nouns|Side|جانب
+nouns|End|نهاية
+nouns|Beginning|بداية
+nouns|Problem|مشكلة
+nouns|Question|سؤال
+nouns|Idea|فكرة
+nouns|Reason|سبب
+nouns|Result|نتيجة
+nouns|Example|مثال
+nouns|Story|قصة
+nouns|Word|كلمة
+nouns|Language|لغة
+nouns|English|الإنجليزية
+nouns|Book|كتاب
+nouns|Phone|هاتف
+nouns|Computer|حاسوب
+nouns|Internet|إنترنت
+nouns|Message|رسالة
+nouns|Email|بريد إلكتروني
+nouns|Picture|صورة
+nouns|Video|فيديو
+nouns|Music|موسيقى
+nouns|Movie|فيلم
+nouns|Game|لعبة
+nouns|Team|فريق
+nouns|Group|مجموعة
+nouns|Company|شركة
+nouns|Business|عمل تجاري
+nouns|Meeting|اجتماع
+nouns|Plan|خطة
+nouns|Goal|هدف
+nouns|Chance|فرصة
+nouns|Choice|اختيار
+nouns|Point|نقطة
+nouns|Fact|حقيقة
+nouns|Information|معلومات
+nouns|News|أخبار
+nouns|Experience|خبرة / تجربة
+nouns|Mistake|خطأ
+nouns|Difference|اختلاف
+nouns|Number|رقم
+nouns|Line|خط
+nouns|List|قائمة
+nouns|Level|مستوى
+nouns|Type|نوع
+nouns|Kind|نوع
+nouns|Order|طلب / ترتيب
+nouns|Service|خدمة
+nouns|Shop|متجر
+nouns|Store|متجر
+nouns|Market|سوق
+nouns|Hospital|مستشفى
+nouns|Doctor|طبيب
+nouns|Teacher|مدرس
+nouns|Student|طالب
+nouns|Class|فصل / حصة
+nouns|Lesson|درس
+nouns|Test|اختبار
+nouns|Course|دورة
+nouns|Feeling|شعور
+nouns|Health|صحة
+nouns|Weather|طقس
+nouns|Air|هواء
+nouns|Light|ضوء
+nouns|Sound|صوت
+nouns|Voice|صوت بشري
+nouns|Color|لون
+nouns|Clothes|ملابس
+nouns|Bag|حقيبة
+nouns|Bed|سرير
+nouns|Chair|كرسي
+nouns|Table|طاولة
+nouns|Kitchen|مطبخ
+nouns|Bathroom|حمام
+nouns|Trip|رحلة
+nouns|Holiday|إجازة
+nouns|Moment|لحظة
+nouns|Situation|موقف
+nouns|Truth|حقيقة
+nouns|Fun|متعة
+nouns|Advice|نصيحة
+nouns|Opportunity|فرصة
+nouns|Rest|راحة
+adverbs|Always|دائمًا
+adverbs|Never|أبدًا
+adverbs|Usually|عادةً
+adverbs|Often|غالبًا
+adverbs|Sometimes|أحيانًا
+adverbs|Rarely|نادرًا
+adverbs|Again|مرة أخرى
+adverbs|Already|بالفعل
+adverbs|Still|لا يزال
+adverbs|Yet|حتى الآن / بعد
+adverbs|Just|فقط / للتو
+adverbs|Even|حتى
+adverbs|Only|فقط
+adverbs|Also|أيضًا
+adverbs|Too|أيضًا / أكثر من اللازم
+adverbs|Very|جدًا
+adverbs|Really|حقًا
+adverbs|Actually|في الحقيقة
+adverbs|Literally|حرفيًا
+adverbs|Probably|على الأرجح
+adverbs|Maybe|ربما
+adverbs|Perhaps|ربما
+adverbs|Definitely|بالتأكيد
+adverbs|Certainly|بالتأكيد
+adverbs|Exactly|بالضبط
+adverbs|Almost|تقريبًا
+adverbs|Quite|إلى حد ما
+adverbs|Rather|نوعًا ما / بالأحرى
+adverbs|Completely|تمامًا
+adverbs|Especially|خصوصًا
+adverbs|Basically|بشكل أساسي
+adverbs|Generally|عمومًا
+adverbs|Finally|أخيرًا
+adverbs|Suddenly|فجأة
+adverbs|Recently|مؤخرًا
+adverbs|Soon|قريبًا
+adverbs|Now|الآن
+adverbs|Then|حينها / ثم
+adverbs|Later|لاحقًا
+adverbs|Before|قبل
+adverbs|After|بعد
+adverbs|Together|معًا
+adverbs|Alone|بمفرده
+adverbs|Here|هنا
+adverbs|There|هناك
+adverbs|Everywhere|في كل مكان
+adverbs|Somewhere|في مكان ما
+adverbs|Anywhere|في أي مكان
+adverbs|Away|بعيدًا
+adverbs|Back|إلى الخلف
+adverbs|Inside|بالداخل
+adverbs|Outside|بالخارج
+adverbs|Upstairs|في الطابق العلوي
+adverbs|Downstairs|في الطابق السفلي
+adverbs|Slowly|ببطء
+adverbs|Quickly|بسرعة
+adverbs|Easily|بسهولة
+adverbs|Carefully|بحذر
+adverbs|Well|جيدًا
+adverbs|Better|بشكل أفضل
+adverbs|Best|الأفضل
+adverbs|Worse|أسوأ
+adverbs|Instead|بدلًا من ذلك
+adverbs|Anyway|على أي حال
+adverbs|Otherwise|وإلا
+adverbs|However|ومع ذلك
+adverbs|Therefore|لذلك
+adverbs|Honestly|بصراحة
+adverbs|Luckily|لحسن الحظ
+adverbs|Unfortunately|لسوء الحظ
+grammar|I|أنا
+grammar|You|أنت
+grammar|He|هو
+grammar|She|هي
+grammar|It|هو / هي لغير العاقل
+grammar|We|نحن
+grammar|They|هم
+grammar|Me|إياي
+grammar|Him|إياه
+grammar|Her|إياها / لها
+grammar|Us|إيانا
+grammar|Them|إياهم
+grammar|My|الخاص بي
+grammar|Your|الخاص بك
+grammar|His|الخاص به
+grammar|Our|الخاص بنا
+grammar|Their|الخاص بهم
+grammar|Mine|ملكي
+grammar|Yours|ملكك
+grammar|Myself|نفسي
+grammar|Yourself|نفسك
+grammar|This|هذا
+grammar|That|ذلك
+grammar|These|هؤلاء
+grammar|Those|أولئك
+grammar|Something|شيء ما
+grammar|Anything|أي شيء
+grammar|Nothing|لا شيء
+grammar|Everything|كل شيء
+grammar|Someone|شخص ما
+grammar|Anyone|أي شخص
+grammar|Everyone|الجميع
+grammar|Nobody|لا أحد
+grammar|What|ماذا
+grammar|Where|أين
+grammar|When|متى
+grammar|Why|لماذا
+grammar|Who|من
+grammar|Which|أي
+grammar|How|كيف
+grammar|And|و
+grammar|But|لكن
+grammar|Or|أو
+grammar|Because|لأن
+grammar|So|لذلك
+grammar|If|إذا
+grammar|Although|رغم أن
+grammar|While|بينما
+grammar|Unless|إلا إذا
+grammar|Until|حتى
+grammar|Since|منذ / لأن
+grammar|As|كما / باعتبار
+grammar|Than|من للمقارنة
+grammar|Can|يستطيع
+grammar|Could|كان يستطيع / يمكن
+grammar|Should|ينبغي
+grammar|Must|يجب
+grammar|Will|سوف
+grammar|Would|سوف / صيغة شرطية
+grammar|May|قد
+grammar|Might|ربما
+grammar|The|أداة تعريف
+grammar|A|أداة تنكير
+grammar|An|أداة تنكير
+grammar|Some|بعض
+grammar|Any|أي
+grammar|All|الكل
+grammar|Each|كل واحد
+grammar|Every|كل
+prepositions|In|في
+prepositions|On|على
+prepositions|At|عند
+prepositions|To|إلى
+prepositions|From|من
+prepositions|For|لأجل
+prepositions|With|مع
+prepositions|Without|بدون
+prepositions|About|عن
+prepositions|Of|من / لـ
+prepositions|By|بواسطة / بجوار
+prepositions|Into|إلى الداخل
+prepositions|Over|فوق
+prepositions|Under|تحت
+prepositions|Between|بين
+prepositions|Among|وسط
+prepositions|Around|حول
+prepositions|Through|من خلال
+prepositions|Across|عبر
+prepositions|Against|ضد
+prepositions|During|أثناء
+prepositions|Near|بالقرب
+prepositions|Behind|خلف
+prepositions|Beyond|ما وراء
+prepositions|Up|لأعلى
+prepositions|Down|لأسفل
+prepositions|More|أكثر
+prepositions|Less|أقل
+prepositions|Much|كثير
+prepositions|Many|العديد

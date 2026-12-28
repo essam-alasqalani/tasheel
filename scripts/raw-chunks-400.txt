@@ -1,0 +1,358 @@
+everyday|What's up?|إيه الأخبار؟
+everyday|Long time no see.|من زمان مشوفتكش
+everyday|What have you been up to?|كنت مشغول بإيه الفترة دي؟
+everyday|Nothing much.|مفيش جديد
+everyday|Same as usual.|زي العادي
+everyday|So far, so good.|لحد دلوقتي كله تمام
+everyday|How was your day?|يومك كان عامل إيه؟
+everyday|It's been a long day.|كان يوم طويل ومتعب
+everyday|Never mind.|خلاص ولا يهمك
+everyday|That's all right.|عادي مفيش مشكلة
+everyday|Sounds good to me.|تمام بالنسبالي
+everyday|See you around.|أشوفك على خير
+everyday|Keep in touch.|خلينا على تواصل
+everyday|Have a good one.|أتمنالك يوم حلو
+opinions|I think that...|أنا شايف إن...
+opinions|I don't think so.|مش شايف كده
+opinions|From my point of view...|من وجهة نظري...
+opinions|I strongly believe that...|أنا مقتنع جدًا إن...
+opinions|I would say that...|أقدر أقول إن...
+opinions|It seems to me that...|بيتهيألي إن...
+opinions|I couldn't agree more.|متفق معاك جدًا
+opinions|I see your point.|فاهم وجهة نظرك
+opinions|That's a good point.|دي نقطة كويسة
+opinions|I'm not sure about that.|مش متأكد من كده
+opinions|I beg to differ.|اسمحلي أختلف معاك
+opinions|It depends on the situation.|على حسب الموقف
+questions|What do you mean?|تقصد إيه؟
+questions|What do you think?|إيه رأيك؟
+questions|What do you mean by that?|تقصد إيه بكلامك ده؟
+questions|How come?|إزاي كده؟
+questions|What's the matter?|في إيه؟
+questions|What's the difference?|إيه الفرق؟
+questions|What's the point?|إيه الفايدة؟
+questions|How does it work?|ده بيشتغل إزاي؟
+questions|How do you know?|عرفت إزاي؟
+questions|Are you sure about that?|إنت متأكد من كده؟
+questions|What happened next?|إيه اللي حصل بعد كده؟
+questions|Could you explain that?|ممكن تشرح ده؟
+questions|Could you repeat that?|ممكن تعيد اللي قلته؟
+questions|What are you trying to say?|إنت بتحاول تقول إيه؟
+questions|What makes you think that?|إيه اللي خلاك تفكر كده؟
+questions|What do you suggest?|إنت تقترح إيه؟
+questions|What are you looking for?|بتدور على إيه؟
+questions|Is there anything else?|في أي حاجة تانية؟
+questions|Do you have any idea?|عندك أي فكرة؟
+opinions|I'm feeling down.|نفسيتي مش أحسن حاجة
+opinions|I'm in a good mood.|مزاجي حلو
+opinions|I'm in a bad mood.|مزاجي وحش
+opinions|I'm really excited about it.|متحمس جدًا للموضوع
+opinions|I'm looking forward to it.|مستنيه بفارغ الصبر
+opinions|I'm fed up with this.|زهقت من الموضوع ده
+opinions|I'm sick and tired of it.|خلاص طفح الكيل
+opinions|I'm under a lot of pressure.|واقع تحت ضغط كبير
+opinions|I can't stand it anymore.|مش قادر أستحمل أكتر
+opinions|It drives me crazy.|ده بيجنني
+opinions|It gets on my nerves.|ده بيستفزني
+opinions|I'm afraid of...|خايف من...
+opinions|I'm proud of myself.|فخور بنفسي
+opinions|I'm disappointed in myself.|محبط من نفسي
+opinions|I feel much better now.|حاسس إني أحسن بكتير دلوقتي
+opinions|I'm not in the mood.|مليش مزاج
+opinions|I have mixed feelings.|عندي مشاعر متضاربة
+opinions|I can't help feeling that...|مش قادر أمنع نفسي من الإحساس إن...
+everyday|Get up early.|يصحى بدري
+everyday|Stay up late.|يسهر لوقت متأخر
+everyday|Get ready for...|يجهز لـ...
+everyday|Get dressed.|يلبس هدومه
+everyday|Have a quick shower.|ياخد دش سريع
+everyday|Grab a bite to eat.|ياكل أي حاجة بسرعة
+everyday|Head out.|يخرج أو يتحرك
+everyday|Get back home.|يرجع البيت
+everyday|Take a break.|ياخد استراحة
+everyday|Have a rest.|يرتاح شوية
+everyday|Go for a walk.|يخرج يتمشى
+everyday|Hang out with friends.|يخرج مع صحابه
+everyday|Spend time with family.|يقضي وقت مع عيلته
+everyday|Catch up on sleep.|يعوض النوم اللي فاته
+everyday|Do the laundry.|يغسل الهدوم
+everyday|Run some errands.|يخلص مشاوير
+everyday|Get some fresh air.|يخرج يشم هوا
+everyday|Call it a day.|يخلص شغل النهارده
+everyday|Get some sleep.|ينام شوية
+everyday|Fall asleep.|يغلبه النوم
+everyday|From time to time.|من وقت للتاني
+everyday|Once in a while.|كل فترة كده
+everyday|Every now and then.|من حين لآخر
+everyday|Sooner or later.|عاجلًا أم آجلًا
+everyday|For the time being.|في الوقت الحالي مؤقتًا
+everyday|In the meantime.|في الوقت ده / لحد ما
+everyday|At the moment.|في اللحظة الحالية
+everyday|As soon as possible.|في أسرع وقت ممكن
+everyday|At the last minute.|في آخر لحظة
+everyday|Ahead of time.|قبل المعاد
+everyday|Right on time.|في المعاد بالظبط
+everyday|From now on.|من دلوقتي ورايح
+everyday|In the long run.|على المدى البعيد
+everyday|In the short term.|على المدى القصير
+everyday|Make time for...|يخصص وقت لـ...
+everyday|Set aside some time.|يخصص شوية وقت
+everyday|Stick to the plan.|يلتزم بالخطة
+everyday|Change of plans.|تغيير في الخطط
+everyday|I'm running out of time.|الوقت بيخلص مني
+everyday|Let's see how it goes.|نشوف الأمور هتمشي إزاي
+questions|Would you mind helping me?|ممكن تساعدني؟
+questions|Could you give me a hand?|ممكن تساعدني؟
+questions|Can I ask you something?|ممكن أسألك عن حاجة؟
+questions|I'd really appreciate it.|هكون ممتن جدًا
+questions|If you don't mind...|لو مش هتضايق...
+questions|Whenever you get a chance.|لما تلاقي فرصة
+questions|Feel free to ask.|اسأل براحتك
+questions|Let me know.|عرفني
+questions|Keep me posted.|خليني متابع الجديد
+questions|Don't hesitate to ask.|متترددش تسأل
+questions|Would it be possible to...?|هل ممكن إن...؟
+questions|I was wondering if...|كنت عايز أعرف لو...
+questions|Could you please...?|ممكن من فضلك...؟
+questions|I'd be happy to help.|يسعدني أساعدك
+questions|It's my pleasure.|ده من دواعي سروري
+questions|You're more than welcome.|العفو، تحت أمرك
+questions|Sorry to bother you.|آسف إني بزعجك
+questions|Thanks in advance.|شكرًا مقدمًا
+questions|I owe you one.|ليك عندي جميلة
+opinions|You're absolutely right.|إنت صح تمامًا
+opinions|That's exactly what I mean.|ده بالظبط اللي أقصده
+opinions|We're on the same page.|إحنا متفقين وفاهمين بعض
+opinions|I agree with you to some extent.|متفق معاك لحد معين
+opinions|You have a point.|كلامك فيه وجهة نظر
+opinions|That's true, but...|ده صح، بس...
+opinions|I don't see it that way.|أنا مش شايفها كده
+opinions|I see things differently.|أنا شايف الأمور بشكل مختلف
+opinions|I wouldn't say that.|مش هقول كده
+opinions|You've got a point there.|عندك حق في النقطة دي
+opinions|I completely disagree.|مختلف تمامًا
+opinions|Let's agree to disagree.|نتفق إننا مختلفين
+opinions|You might be right.|ممكن تكون صح
+opinions|I get where you're coming from.|فاهم إنت بتفكر كده ليه
+opinions|That's a matter of opinion.|دي مسألة وجهات نظر
+opinions|I couldn't have said it better.|مكنتش هقدر أعبر عنها أحسن من كده
+opinions|Let's leave it at that.|خلينا نقفل الموضوع هنا
+work|What's wrong?|إيه المشكلة؟
+work|I'm having trouble with...|عندي مشكلة في...
+work|I can't figure it out.|مش عارف أفهمها أو أحلها
+work|I have no idea what to do.|معنديش فكرة أعمل إيه
+work|Let's work it out.|نحل الموضوع سوا
+work|We'll figure something out.|هنلاقي حل
+work|There's no easy way out.|مفيش حل سهل للخروج من الموضوع
+work|It's worth a try.|تستاهل التجربة
+work|Give it another shot.|جرب تاني
+work|Learn from your mistakes.|اتعلم من أخطائك
+work|Take it one step at a time.|خدها خطوة بخطوة
+work|Things will work out.|الأمور هتتحل
+work|It's not the end of the world.|مش نهاية الدنيا
+work|There's nothing we can do.|مفيش حاجة نقدر نعملها
+work|We have no choice but to...|معندناش اختيار غير إننا...
+work|Let's come up with a solution.|نطلع بحل
+work|We need to sort this out.|لازم نحل الموضوع ده
+work|I'm dealing with...|أنا بتعامل مع...
+work|I'm currently studying...|أنا حاليًا بدرس...
+work|I have a lot on my plate.|ورايا حاجات كتير
+work|Catch up on work.|يعوض الشغل المتراكم
+work|Meet the deadline.|يسلم في المعاد
+work|Miss the deadline.|يفوّت معاد التسليم
+work|Get the job done.|ينجز الشغل
+work|Make progress.|يحقق تقدم
+work|Put in the effort.|يبذل مجهود
+work|Focus on the task.|يركز في المهمة
+work|Take notes.|يدوّن ملاحظات
+work|Go over the material.|يراجع المادة
+work|Hand in the assignment.|يسلم الواجب
+work|Get feedback on...|ياخد ملاحظات وتقييم على...
+work|Keep up the good work.|كمل الشغل الحلو ده
+podcasts|You know what?|عارف إيه؟
+podcasts|You know what I mean?|فاهم قصدي؟
+podcasts|I mean...|قصدي إن...
+podcasts|Here's the thing...|بص الموضوع كالتالي...
+podcasts|To tell you the truth...|أقولك الحقيقة...
+podcasts|Believe it or not...|صدق أو لا تصدق...
+podcasts|Guess what?|تخيل إيه اللي حصل؟
+podcasts|Speaking of which...|وبما إننا جبنا سيرة الموضوع...
+podcasts|Anyway, as I was saying...|المهم زي ما كنت بقول...
+podcasts|What I'm trying to say is...|اللي بحاول أقوله إن...
+podcasts|Let me put it this way.|خليني أوضحها بطريقة تانية
+podcasts|How should I put it?|أقولها إزاي؟
+podcasts|If that makes sense.|لو كلامي واضح
+podcasts|Now that I think about it...|دلوقتي لما بفكر فيها...
+podcasts|Come to think of it...|لما جيت أفكر في الموضوع...
+podcasts|As a matter of fact...|في الحقيقة...
+podcasts|That's pretty much it.|ده تقريبًا كل الموضوع
+opinions|Make a decision.|ياخد قرار
+opinions|Make up your mind.|يحدد قراره
+opinions|Change your mind.|يغير رأيه
+opinions|Think it over.|يفكر في الموضوع كويس
+opinions|Give it some thought.|يفكر فيه شوية
+opinions|Weigh the pros and cons.|يوازن المميزات والعيوب
+opinions|Take your chances.|يجرب حظه
+opinions|Take a risk.|يخاطر
+opinions|Play it safe.|يمشي في المضمون
+opinions|Go for it.|اتوكل وجرب
+opinions|It's your call.|إنت صاحب القرار
+opinions|I'd rather not.|أفضل إني معملش كده
+opinions|I have no other option.|معنديش اختيار تاني
+opinions|I'm torn between...|محتار بين...
+opinions|I've made up my mind.|خلاص خدت قراري
+opinions|On second thought...|بعد ما فكرت تاني...
+opinions|I'll take my chances.|هجرب حظي
+opinions|There's no turning back.|مفيش رجوع بعد كده
+questions|Get along with someone.|يتفاهم مع حد
+questions|Get to know someone.|يتعرف على حد
+questions|Have a lot in common.|عندهم حاجات مشتركة كتير
+questions|Hit it off.|ينسجموا مع بعض بسرعة
+questions|Make new friends.|يكون أصحاب جداد
+questions|Stay in touch.|يفضلوا على تواصل
+questions|Lose touch with someone.|ينقطع التواصل مع حد
+questions|Fall out with someone.|يتخانق مع حد وتبوظ العلاقة
+questions|Make up with someone.|يتصالح مع حد
+questions|Count on someone.|يعتمد على حد
+questions|Be there for someone.|يقف جنب حد
+questions|Look up to someone.|يعتبر حد قدوة ليه
+questions|Let someone down.|يخيّب أمل حد
+questions|Open up to someone.|يفضفض لحد
+questions|Keep a secret.|يحافظ على سر
+questions|Break someone's trust.|يخون ثقة حد
+questions|Give someone space.|يدي حد مساحته
+questions|Set healthy boundaries.|يحط حدود صحية
+questions|Be on good terms.|يكون على علاقة كويسة
+questions|Have a heart-to-heart talk.|يتكلموا بصراحة من القلب
+everyday|Book a flight.|يحجز طيارة
+everyday|Make a reservation.|يعمل حجز
+everyday|Check in at the hotel.|يسجل وصوله للفندق
+everyday|Check out of the hotel.|يسلم الأوضة ويغادر الفندق
+everyday|Get around the city.|يتنقل جوه المدينة
+everyday|Get lost.|يتوه
+everyday|Ask for directions.|يسأل عن الطريق
+everyday|Take public transport.|يركب مواصلات عامة
+everyday|Catch a bus.|يلحق الأتوبيس
+everyday|Miss the train.|يفوّت القطر
+everyday|Get stuck in traffic.|يتعطل في الزحمة
+everyday|Hit the road.|يبدأ الرحلة أو يتحرك
+everyday|Go sightseeing.|يزور المعالم السياحية
+everyday|Explore new places.|يكتشف أماكن جديدة
+everyday|Try local food.|يجرب الأكل المحلي
+everyday|Travel on a budget.|يسافر بميزانية محدودة
+everyday|Pack your bags.|يجهز شنطه
+everyday|Have a safe trip.|رحلة سعيدة وآمنة
+everyday|Enjoy your stay.|استمتع بإقامتك
+everyday|It's worth visiting.|يستاهل الزيارة
+everyday|How much does it cost?|بكام؟
+everyday|That's too expensive.|ده غالي أوي
+everyday|It's a good deal.|دي صفقة كويسة
+everyday|It's a waste of money.|دي فلوس على الفاضي
+everyday|It's worth the money.|يستاهل فلوسه
+everyday|Can I try it on?|ممكن أقيسه؟
+everyday|Do you have it in another size?|عندك مقاس تاني؟
+everyday|I'm just looking.|أنا بتفرج بس
+everyday|Is there a discount?|في خصم؟
+everyday|Pay in cash.|يدفع كاش
+everyday|Pay by card.|يدفع بالبطاقة
+everyday|Save up for something.|يحوش لحاجة
+everyday|Cut down on expenses.|يقلل المصاريف
+everyday|Live within your means.|يعيش على قد إمكانياته
+everyday|Make ends meet.|يكفي مصاريفه بالعافية
+everyday|Be short of money.|يكون معاه فلوس قليلة
+everyday|Get a refund.|يسترد فلوسه
+everyday|Compare prices.|يقارن الأسعار
+everyday|Get your money's worth.|ياخد قيمة مقابل فلوسه
+study|Step out of your comfort zone.|اخرج من منطقة راحتك
+study|Keep moving forward.|كمل لقدام
+study|Make the most of...|استفيد لأقصى درجة من...
+study|Make an effort to...|ابذل مجهود عشان...
+study|Get better at...|يتحسن في...
+study|Work on your weaknesses.|اشتغل على نقاط ضعفك
+study|Build your confidence.|ابني ثقتك بنفسك
+study|Develop a new skill.|اتعلم مهارة جديدة
+study|Set realistic goals.|حدد أهداف واقعية
+study|Stay motivated.|حافظ على حماسك
+study|Stay consistent.|خليك مستمر ومنتظم
+study|Keep track of your progress.|تابع تقدمك
+study|Practice makes perfect.|الممارسة بتوصل للإتقان
+study|Learn the hard way.|يتعلم بالطريقة الصعبة
+study|Learn from experience.|يتعلم من التجربة
+study|Get out of your comfort zone.|اطلع بره منطقة الراحة
+study|Take things seriously.|خد الأمور بجدية
+study|Never stop learning.|متوقفش تعلم
+study|It takes time and effort.|الموضوع محتاج وقت ومجهود
+anime|It all started when...|كل الموضوع بدأ لما...
+anime|A few days ago...|من كام يوم...
+anime|Back in the day...|زمان...
+anime|At first, I thought...|في الأول افتكرت إن...
+anime|Before I knew it...|فجأة ومن غير ما أحس...
+anime|Out of nowhere...|من حيث لا أتوقع...
+anime|All of a sudden...|فجأة...
+anime|To my surprise...|والمفاجأة بالنسبة لي...
+anime|The next thing I knew...|وبعدها لقيت نفسي فجأة...
+anime|As time went by...|مع مرور الوقت...
+anime|Little did I know...|ومكنتش أعرف وقتها إن...
+anime|At that point...|في اللحظة دي...
+anime|In the middle of...|في نص...
+anime|For some reason...|لسبب ما...
+anime|One thing led to another.|حاجة جابت حاجة
+anime|Looking back...|لما ببص على اللي فات...
+anime|Long story short...|المهم، اختصارًا للكلام...
+podcasts|It's out of my hands.|الموضوع مش بإيدي
+podcasts|It's not worth it.|مش مستاهلة
+podcasts|It's worth considering.|يستاهل نفكر فيه
+podcasts|It's a matter of time.|مسألة وقت
+podcasts|It's not as simple as that.|الموضوع مش بالبساطة دي
+podcasts|That's beside the point.|ده بعيد عن صلب الموضوع
+podcasts|That's the last thing I need.|دي آخر حاجة ناقصاني
+podcasts|There's no point in arguing.|مفيش فايدة من الجدال
+podcasts|There's no harm in trying.|مفيش ضرر من التجربة
+podcasts|I can't afford to...|مقدرش أتحمل تكلفة أو عواقب...
+podcasts|I can't be bothered to...|مليش نفس أو مش عايز أتعب نفسي عشان...
+podcasts|I tend to...|أنا عادةً بميل إني...
+podcasts|I'm not used to...|أنا مش متعود على...
+podcasts|I'm likely to...|غالبًا هعمل...
+podcasts|To begin with...|في البداية...
+podcasts|In addition to that...|بالإضافة لكده...
+podcasts|Not only that, but...|مش بس كده، ده كمان...
+podcasts|Despite the fact that...|رغم حقيقة إن...
+podcasts|That's why...|وعشان كده...
+podcasts|For this reason...|للسبب ده...
+podcasts|For instance...|على سبيل المثال...
+podcasts|In most cases...|في أغلب الحالات...
+podcasts|To some extent...|إلى حد ما...
+podcasts|Taking everything into account...|لو أخدنا كل حاجة في الاعتبار...
+podcasts|To sum things up...|عشان نلخص الموضوع...
+everyday|It rings a bell.|الاسم أو الموضوع مألوف لي
+everyday|I'm all ears.|سامعك ومركز معاك
+everyday|You nailed it.|عملتها صح جدًا
+everyday|That's on me.|المسؤولية عليا
+everyday|I'll take care of it.|أنا هتولى الموضوع
+everyday|Leave it to me.|سيبها عليا
+everyday|Don't get me wrong.|متفهمنيش غلط
+everyday|Don't take it personally.|متاخدش الموضوع بشكل شخصي
+everyday|You never know.|محدش عارف ممكن يحصل إيه
+everyday|It is what it is.|خلاص ده الواقع
+everyday|Better late than never.|متأخر أحسن من أبدًا
+everyday|Easier said than done.|أسهل في الكلام من الفعل
+everyday|Let's get straight to the point.|خلينا ندخل في الموضوع على طول
+everyday|Let's get it over with.|خلينا نخلص منه
+everyday|I'm not buying it.|مش مصدق الكلام ده
+everyday|That doesn't add up.|الكلام ده مش راكب على بعضه
+everyday|You can say that again.|عندك حق جدًا
+everyday|I couldn't care less.|مش فارق معايا خالص
+everyday|Get ready|استعد
+everyday|Get home|أصل للبيت
+everyday|Get better|أتحسن
+everyday|I get it|فهمت
+everyday|Take a break|خد استراحة
+everyday|Take care|خلي بالك
+everyday|Make sure|اتأكد
+everyday|Make a decision|خد قرار
+everyday|Make sense|يكون منطقي
+everyday|Have a look|ألقي نظرة
+everyday|Have fun|استمتع
+everyday|Have to|يجب أن
+everyday|I don't mind|معنديش مانع
+everyday|I mean it|أنا بتكلم بجد

@@ -1,0 +1,600 @@
+everyday|How's it going?|هاوز إت جوينج؟|بتسلم على حد بشكل طبيعي: الدنيا معاك إيه؟
+everyday|What are you up to?|وات آر يو أپ تو؟|بتسأل حد بيعمل إيه حاليًا أو مشغول بإيه
+everyday|How was your...?|هاو واز يور...؟|بتسأل عن يومه أو امتحانه أو شغله بعد ما خلص
+everyday|I've been busy with...|آيف بِن بيزي وِذ...|بتوضح إنك مشغول بحاجة الفترة دي
+everyday|I'm about to...|آيم أباوت تو...|خلاص على وشك تعمل حاجة دلوقتي
+everyday|I'm on my way.|آيم أون ماي واي|إنت اتحركت وفي الطريق بالفعل
+everyday|I'll be right back.|آيل بي رايت باك|هتغيب فترة قصيرة وترجع
+everyday|Give me a second.|جيف مي أ سِكند|محتاج لحظة قبل ما ترد أو تعمل حاجة
+everyday|Take your time.|تيك يور تايم|بتقول لحد مفيش استعجال، خد راحتك
+everyday|Here you go.|هير يو جو|بتسلم حاجة لحد: اتفضل
+everyday|I feel like...|آي فيل لايك...|نفسي أعمل أو آكل أو أتفرج على حاجة
+everyday|I don't feel like...|آي دونت فيل لايك...|ماليش نفس أعمل حاجة
+everyday|I'd rather...|آيد راذَر...|بفضّل أعمل حاجة بدل حاجة تانية
+everyday|I'm in the mood for...|آيم إن ذَ مود فور...|جايلي مزاج لحاجة معينة
+everyday|I'm not really into...|آيم نوت ريلي إنتو...|الحاجة دي مش من اهتماماتي أوي
+everyday|I'm used to...|آيم يوست تو...|متعود على حاجة أو طريقة معينة
+everyday|I'm getting used to...|آيم جِتينج يوست تو...|لسه بتأقلم على حاجة جديدة
+everyday|I can't stand...|آي كانت ستاند...|مش طايق حاجة خالص
+everyday|I'm looking for...|آيم لوكينج فور...|بتدور على حاجة أو شخص
+everyday|I'm trying to...|آيم ترايينج تو...|بتحاول تحقق حاجة، ولسه في مرحلة المحاولة
+everyday|I'm planning to...|آيم پلانينج تو...|عامل خطة إنك تعمل حاجة قدام
+everyday|I'm thinking of...|آيم ثينكينج أُف...|بتفكر تعمل حاجة لكن لسه مقررتش
+everyday|I haven't decided yet.|آي هافِنت ديسايدِد يِت|محتار ولسه ماخدتش قرار
+everyday|I'll let you know.|آيل لِت يو نو|هقولك أول ما أعرف أو أقرر
+everyday|Something came up.|سَمثينج كيم أپ|حصل ظرف مفاجئ غيّر خطتك
+everyday|I'm running late.|آيم رَنينج ليت|اتأخرت عن المعاد أو هتتأخر
+everyday|I made it on time.|آي ميد إت أون تايم|لحقت المعاد وماتأخرتش
+everyday|Let's call it a day.|لِتس كول إت أ داي|كفاية شغل أو مذاكرة لحد كده النهارده
+everyday|I'll get back to...|آيل جِت باك تو...|هرجع للموضوع أو هرد على الشخص لاحقًا
+everyday|As soon as...|أز سون أز...|أول ما حاجة تحصل، هتعمل حاجة بعدها
+everyday|What's going on?|واتس جوينج أون؟|بتسأل إيه اللي بيحصل، خصوصًا لو فيه حاجة غريبة
+everyday|What's wrong with...?|واتس رونج وِذ...؟|بتسأل إيه المشكلة في حاجة أو شخص
+everyday|I ran out of...|آي ران آوت أُف...|حاجة عندك خلصت، زي فلوس أو وقت أو بطارية
+everyday|I can't find...|آي كانت فايند...|بتدور على حاجة ومش لاقيها
+everyday|I forgot to...|آي فورجات تو...|نسيت تعمل حاجة كان المفروض تعملها
+everyday|I didn't mean to...|آي ديدِنت مين تو...|عملت حاجة من غير قصد
+everyday|It doesn't matter.|إت دازِنت ماتَر|الموضوع مش فارق أو مش مهم
+everyday|No worries.|نو وَريز|بتطمن حد: ولا يهمك
+everyday|My bad.|ماي باد|بتعترف بسرعة إن الغلطة غلطتك
+everyday|I'll figure it out.|آيل فيجيَر إت آوت|مش عارف الحل دلوقتي، بس هتصرف
+everyday|I need to get...|آي نيد تو جِت...|محتاج تجيب أو تحصل على حاجة
+everyday|I'm supposed to...|آيم سَپوزد تو...|فيه حاجة مطلوب منك تعملها أو متوقع إنك تعملها
+everyday|I ended up...|آي إندِد أپ...|في الآخر حصلت نتيجة غير اللي كنت مخطط لها
+everyday|I managed to...|آي مانِجد تو...|قدرت تعمل حاجة رغم صعوبتها
+everyday|I was going to...|آي واز جونا...|كنت ناوي تعمل حاجة، وغالبًا الخطة اتغيرت
+everyday|I have to deal with...|آي هاف تو ديل وِذ...|مضطر تتعامل مع مشكلة أو مسؤولية
+everyday|I came across...|آي كيم أكروس...|صادفت حاجة بالصدفة، زي فيديو أو مقال
+everyday|I got rid of...|آي جات رِد أُف...|اتخلصت من حاجة مش محتاجها
+everyday|I messed up.|آي مِست أپ|بوظت حاجة أو عملت غلطة
+everyday|It worked out.|إت وِركت آوت|الموضوع ظبط في الآخر
+everyday|It turns out...|إت تيرنز آوت...|اكتشفت إن الحقيقة مختلفة عن اللي كنت فاكره
+everyday|It looks like...|إت لوكس لايك...|من اللي ظاهر قدامك، غالبًا حاجة بتحصل
+everyday|It sounds like...|إت ساوندز لايك...|استنتجت حاجة من كلام سمعته
+everyday|As long as...|أز لونج أز...|بتحدد شرط لازم يتحقق
+everyday|In case...|إن كيس...|بتتكلم عن احتمال وبتستعدله
+everyday|Even though...|إيفِن ذو...|رغم إن حاجة حصلت، فيه حاجة عكس المتوقع
+everyday|Instead of...|إنستِد أُف...|بتستبدل حاجة أو تصرف بحاجة تانية
+everyday|On top of that...|أون تاپ أُف ذات...|بتضيف حاجة تانية على الكلام، غالبًا لزيادة التأثير
+everyday|It depends on...|إت ديپِندز أون...|الإجابة بتتغير حسب عامل معين
+everyday|It's up to...|إتس أپ تو...|القرار أو المسؤولية راجعة لشخص معين
+opinions|I think...|آي ثينك...|بتقول رأيك بشكل عادي من غير تأكيد قوي
+opinions|I believe...|آي بِليف...|بتعبّر عن اعتقاد أو رأي إنت مقتنع بيه
+opinions|I guess...|آي جِس...|بتخمّن أو بتقول رأيك وإنت مش متأكد
+opinions|In my opinion...|إن ماي أپينيَن...|بتوضح إن الكلام وجهة نظرك الشخصية
+opinions|From my perspective...|فرَم ماي پِرسبِكتِف...|بتعرض الموضوع من الزاوية اللي إنت شايفها
+opinions|As far as I know...|أز فار أز آي نو...|بتقول معلومة على حد علمك، وممكن تكون ناقصة
+opinions|As far as I'm concerned...|أز فار أز آيم كَنسيرند...|بتوضح موقفك الشخصي من موضوع
+opinions|The way I see it...|ذَ واي آي سي إت...|بتقدم تفسيرك أو رؤيتك للموقف
+opinions|I'd say...|آيد ساي...|بتدي تقدير أو رأي بشكل طبيعي ومش قطعي
+opinions|I'm pretty sure...|آيم پريتي شور...|شبه متأكد من حاجة
+opinions|I totally agree.|آي توتَلي أجري|متفق تمامًا مع الكلام
+opinions|You've got a point.|يوڤ جات أ پوينت|عندك حق في نقطة معينة
+opinions|That makes sense.|ذات ميكس سِنس|التفسير منطقي ومفهوم
+opinions|Fair enough.|فير إناف|بتقبل كلام أو قرار حد حتى لو مش اختيارك
+opinions|I see your point, but...|آي سي يور پوينت بَت...|فاهم وجهة نظرك، بس عندي اعتراض
+opinions|I don't think that's true.|آي دونت ثينك ذاتس ترو|شايف إن الكلام ده مش صحيح
+opinions|I'm not convinced.|آيم نوت كَنڤِنست|الأدلة أو التفسير لسه مش مقنعين ليك
+opinions|Not necessarily.|نوت نِسِسيرَلي|بتقول إن النتيجة دي مش شرط تحصل
+opinions|That's not always the case.|ذاتس نوت أولويز ذَ كيس|الكلام ده مش بينطبق على كل الحالات
+opinions|I have to disagree.|آي هاف تو ديسأجري|بتختلف مع حد بأدب لكن بوضوح
+opinions|I'm excited about...|آيم إكسايتِد أباوت...|متحمس لحاجة جاية
+opinions|I'm worried about...|آيم وَريد أباوت...|قلقان من حاجة معينة
+opinions|I'm tired of...|آيم تايرد أُف...|زهقت من حاجة بتتكرر
+opinions|I'm proud of...|آيم پراود أُف...|فخور بإنجاز أو بشخص
+opinions|I'm disappointed in...|آيم ديسأپوينتِد إن...|محبط من تصرف شخص أو أدائه
+opinions|I'm stressed out.|آيم سترِست آوت|مضغوط نفسيًا جدًا
+opinions|I feel overwhelmed.|آي فيل أوڤَروِلمد|حاسس إن المسؤوليات أو المعلومات أكتر من طاقتك
+opinions|I feel left out.|آي فيل لِفت آوت|حاسس إن الناس سايباك بره الموضوع
+opinions|I feel relieved.|آي فيل رِليڤد|ارتحت بعد ما القلق أو المشكلة انتهت
+opinions|I can't help feeling...|آي كانت هِلپ فيلينج...|مش قادر أمنع نفسي من إحساس معين
+opinions|I doubt that...|آي داوت ذات...|بتشك إن حاجة صحيحة أو هتحصل
+opinions|I'm not sure whether...|آيم نوت شور وِذَر...|محتار بين احتمالين
+opinions|I have a feeling that...|آي هاف أ فيلينج ذات...|عندك إحساس إن حاجة هتحصل من غير دليل قوي
+opinions|I assume...|آي أسوم...|بتفترض حاجة بناءً على المتاح
+opinions|I expected...|آي إكسبِكتِد...|كنت مستني نتيجة معينة
+opinions|I didn't expect...|آي ديدِنت إكسبِكت...|اللي حصل كان مفاجأة ليك
+opinions|I was hoping that...|آي واز هوپينج ذات...|كنت بتتمنى إن حاجة تحصل
+opinions|I wouldn't be surprised if...|آي وودِنت بي سَرپرايزد إِف...|بتقول إن احتمال معين مش هيستغربك
+opinions|There's a chance that...|ذيرز أ تشانس ذات...|فيه احتمال إن حاجة تحصل
+opinions|Chances are...|تشانسِز آر...|بتتوقع إن حاجة غالبًا هتحصل
+opinions|That's impressive.|ذاتس إمپريسِف|منبهر بمستوى حاجة أو إنجاز
+opinions|That's a shame.|ذاتس أ شيم|متضايق إن حاجة وحشة حصلت
+opinions|That's ridiculous.|ذاتس رِديكيولَس|شايف الموقف سخيف أو غير معقول
+opinions|That's understandable.|ذاتس أندَرستاندَبُل|متفهم ليه حد حس أو تصرف بالشكل ده
+opinions|That's a relief.|ذاتس أ رِليف|خبر طمّنك بعد قلق
+opinions|That's not a big deal.|ذاتس نوت أ بِج ديل|المشكلة مش كبيرة زي ما حد متخيل
+opinions|What a coincidence!|وات أ كوأِنسيدِنس!|حاجة حصلت بالصدفة بشكل غريب
+opinions|I didn't see that coming.|آي ديدِنت سي ذات كَمينج|حصلت مفاجأة مكنتش متوقعها
+opinions|It caught me off guard.|إت كوت مي أوف جارد|الموقف فاجأك وإنت مش مستعد
+opinions|That's easier said than done.|ذاتس إيزيَر سِد ذان دَن|الكلام سهل، لكن تنفيذه صعب
+opinions|To be fair...|تو بي فير...|بتذكر جانب منصف ممكن الناس تتجاهله
+opinions|To be honest...|تو بي آنِست...|بتقول رأيك بصراحة
+opinions|If you ask me...|إِف يو آسك مي...|لو عايز تعرف رأيي الشخصي
+opinions|What matters most is...|وات ماتَرز موست إز...|بتحدد أهم عنصر في الموضوع
+opinions|The problem is that...|ذَ پرابلِم إز ذات...|بتشرح فين المشكلة الأساسية
+opinions|The thing is...|ذَ ثينج إز...|بتبدأ تشرح السبب الحقيقي أو النقطة المهمة
+opinions|What I mean is...|وات آي مين إز...|بتعيد توضيح قصدك
+opinions|I find it hard to...|آي فايند إت هارد تو...|بتوضح إن حاجة معينة صعبة عليك
+opinions|I have mixed feelings about...|آي هاف ميكست فيلينجز أباوت...|عندك رأيين أو مشاعر متعارضة تجاه حاجة
+opinions|I'm leaning towards...|آيم لينينج تَووردز...|بدأت تميل لاختيار، لكن لسه مش قرار نهائي
+questions|What do you mean by...?|وات دو يو مين باي...؟|بتطلب تفسير كلمة أو فكرة
+questions|What's the difference between...?|واتس ذَ ديفرِنس بِتوين...؟|بتطلب مقارنة بين حاجتين
+questions|How come...?|هاو كَم...؟|بتسأل ليه حصلت حاجة، غالبًا باستغراب
+questions|What makes you think...?|وات ميكس يو ثينك...؟|بتسأل عن السبب اللي خلاه يعتقد حاجة
+questions|How did you find out?|هاو دِد يو فايند آوت؟|عرفت المعلومة دي إزاي؟
+questions|What happened to...?|وات هاپِند تو...؟|بتسأل إيه اللي حصل لحاجة أو شخص
+questions|What does ... stand for?|وات داز ... ستاند فور؟|بتسأل اختصار زي API معناه إيه
+questions|How does ... work?|هاو داز ... وِرك؟|بتسأل عن طريقة عمل نظام أو فكرة
+questions|What's the point of...?|واتس ذَ پوينت أُف...؟|بتسأل عن فائدة أو هدف حاجة
+questions|What's the best way to...?|واتس ذَ بِست واي تو...؟|بتدور على أنسب طريقة لعمل حاجة
+questions|Could you help me with...?|كود يو هِلپ مي وِذ...؟|بتطلب مساعدة في مهمة معينة
+questions|Can you show me how to...?|كان يو شو مي هاو تو...؟|عايز حد يوريك الخطوات عمليًا
+questions|Could you explain...?|كود يو إكسبلين...؟|بتطلب شرح فكرة أو موضوع
+questions|Can you give me an example?|كان يو جيف مي أن إجزامپُل؟|محتاج مثال يوضح الكلام
+questions|Could you say that again?|كود يو ساي ذات أجين؟|مسمعتش أو مفهمتش الكلام وعايز يتعاد
+questions|Did I get that right?|دِد آي جِت ذات رايت؟|بتتأكد إنك فهمت صح
+questions|Am I missing something?|آم آي ميسينج سَمثينج؟|حاسس إن فيه معلومة أو تفصيلة فاتتك
+questions|Just to make sure...|جَست تو ميك شور...|بتراجع معلومة عشان تتجنب الغلط
+questions|What exactly do you mean?|وات إجزاكتلي دو يو مين؟|محتاج معنى أدق للكلام
+questions|Let me get this straight.|لِت مي جِت ذِس ستريت|بتلخص اللي فهمته عشان تتأكد
+questions|Do you mind if I...?|دو يو مايند إِف آي...؟|بتستأذن تعمل حاجة بأدب
+questions|Would it be okay if...?|وود إت بي أوكي إِف...؟|بتطلب السماح بحاجة بشكل مهذب
+questions|Is it possible to...?|إز إت پاسِبُل تو...؟|بتسأل عن إمكانية عمل حاجة
+questions|Could you do me a favor?|كود يو دو مي أ فيڤَر؟|بتطلب خدمة من حد
+questions|Would you mind ...ing?|وود يو مايند ...؟|بتطلب حاجة بأدب؛ بعدها فعل بـing
+questions|Can I borrow...?|كان آي بارو...؟|عايز تستعير حاجة وترجعها
+questions|Do you happen to know...?|دو يو هاپِن تو نو...؟|بتسأل بأدب لو الشخص يعرف معلومة
+questions|Is there any way to...?|إز ذير إني واي تو...؟|بتدور على أي حل ممكن
+questions|Would you be able to...?|وود يو بي إيبُل تو...؟|بتسأل إذا حد يقدر يساعدك أو ينفذ حاجة
+questions|Let me know if you need anything.|لِت مي نو إِف يو نيد إنيثينج|بتعرض المساعدة لو احتاجها
+questions|Do you want to...?|دو يو وانت تو...؟|بتعرض على حد تعملوا حاجة
+questions|Are you down to...?|آر يو داون تو...؟|بتسأل بشكل كاجوال لو موافق يشاركك
+questions|How about...?|هاو أباوت...؟|بتقترح فكرة أو بديل
+questions|Why don't we...?|واي دونت وي...؟|اقتراح إنكم تعملوا حاجة سوا
+questions|Let's go for...|لِتس جو فور...|بتختار حاجة من البدائل، زي مطعم أو فيلم
+questions|Does ... work for you?|داز ... وِرك فور يو؟|بتسأل هل المعاد أو الخطة مناسب ليه
+questions|Are you free on...?|آر يو فري أون...؟|بتسأل عن التفرغ في يوم معين
+questions|What time works best for you?|وات تايم وِركس بِست فور يو؟|بتخليه يختار المعاد الأنسب
+questions|Count me in.|كاونت مي إن|موافق أشارك معاكم
+questions|I'll have to pass.|آيل هاف تو پاس|بتعتذر عن دعوة بشكل لطيف
+questions|What about you?|وات أباوت يو؟|بترجع نفس السؤال للطرف التاني
+questions|How about that?|هاو أباوت ذات؟|بتلفت انتباه حد لحاجة مفاجئة أو مثيرة
+questions|Tell me more about...|تِل مي مور أباوت...|مهتم تسمع تفاصيل أكتر
+questions|What was it like?|وات واز إت لايك؟|بتسأل عن تجربة شخص عاشها
+questions|How did it go?|هاو دِد إت جو؟|بتسأل عن نتيجة حدث أو مقابلة
+questions|And then what happened?|أند ذِن وات هاپِند؟|بتشجع حد يكمل حكاية
+questions|Speaking of...|سپيكينج أُف...|بتفتح موضوع مرتبط بحاجة اتذكرت
+questions|That reminds me of...|ذات رِمايندز مي أُف...|حاجة فكرتك بموقف أو شخص
+questions|By the way...|باي ذَ واي...|بتغير الموضوع أو بتضيف حاجة جانبية
+questions|Before I forget...|بِفور آي فورجِت...|بتقول حاجة مهمة قبل ما تنساها
+questions|It's nice to meet you.|إتس نايس تو ميت يو|أول مرة تتعرف على شخص
+questions|It's been a while.|إتس بِن أ وايل|بتشوف شخص بعد فترة طويلة
+questions|I appreciate your help.|آي أپريشييت يور هِلپ|بتشكر حد على مساعدته بصدق
+questions|Sorry for bothering you.|ساري فور باذَرينج يو|بتعتذر لو عطلت حد
+questions|I didn't mean it that way.|آي ديدِنت مين إت ذات واي|كلامك اتفهم بشكل غير اللي قصدته
+questions|I hope you don't mind.|آي هوپ يو دونت مايند|بتتمنى إن اللي عملته أو طلبته مش مضايقه
+questions|I'd prefer not to...|آيد پريفير نوت تو...|بترفض حاجة بهدوء ومن غير حدة
+questions|I'd rather not talk about...|آيد راذَر نوت توك أباوت...|مش حابب تتكلم في موضوع شخصي
+questions|Let's keep in touch.|لِتس كيپ إن تَتش|بتقترح تفضلوا على تواصل
+questions|It was nice talking to you.|إت واز نايس توكينج تو يو|بتقفل محادثة بشكل لطيف
+work|I'm working on...|آيم وِركينج أون...|شغال على مهمة أو مشروع حاليًا
+work|I'm responsible for...|آيم رِسپونسِبُل فور...|بتوضح الجزء اللي إنت مسؤول عنه
+work|I'm in charge of...|آيم إن تشارج أُف...|إنت المسؤول عن إدارة حاجة أو فريق
+work|I need to finish...|آي نيد تو فينِش...|فيه مهمة لازم تخلصها
+work|I'm done with...|آيم دَن وِذ...|خلصت مهمة أو جزء من الشغل
+work|I'm still working on it.|آيم ستِل وِركينج أون إت|المهمة لسه تحت التنفيذ
+work|I haven't started yet.|آي هافِنت ستارتِد يِت|لسه مبدأتش المهمة
+work|I'm almost done.|آيم أولموست دَن|فاضل حاجة بسيطة وتخلص
+work|I'm making progress.|آيم ميكينج پراجرِس|فيه تقدم حقيقي حتى لو لسه مخلصتش
+work|I'm falling behind.|آيم فولينج بِهايند|بدأت أتأخر عن المطلوب مني
+work|Let's get started.|لِتس جِت ستارتِد|بتبدأ اجتماع أو مهمة
+work|Let's go over...|لِتس جو أوڤَر...|نراجع أو نشرح حاجة مع بعض
+work|Let's focus on...|لِتس فوكس أون...|بتحدد النقطة اللي لازم نهتم بيها
+work|Let's move on to...|لِتس موڤ أون تو...|ننتقل للنقطة اللي بعدها
+work|Let's take a closer look at...|لِتس تيك أ كلوسَر لوك أت...|ندرس حاجة بتفصيل أكبر
+work|I'd like to point out...|آيد لايك تو پوينت آوت...|عايز تلفت الانتباه لنقطة مهمة
+work|Can I add something?|كان آي آد سَمثينج؟|عايز تضيف نقطة أثناء النقاش
+work|Let's hear from...|لِتس هير فرَم...|بتدي فرصة لشخص يعرض رأيه
+work|Let's wrap things up.|لِتس راپ ثينجز أپ|نخلص الاجتماع أو النقاش
+work|Here's what we agreed on.|هيرز وات وي أجريد أون|بتلخص القرارات اللي اتفقتوا عليها
+work|Here's a quick update.|هيرز أ كويك أپديت|بتقدم ملخص سريع لآخر التطورات
+work|So far, we've...|سو فار ويڤ...|بتشرح اللي أنجزتوه لحد دلوقتي
+work|We're on track.|وير أون تراك|الشغل ماشي حسب الخطة
+work|We're running behind schedule.|وير رَنينج بِهايند سْكِجول|المشروع متأخر عن الجدول
+work|We ran into an issue.|وي ران إنتو أن إيشو|قابلتنا مشكلة أثناء التنفيذ
+work|We're looking into it.|وير لوكينج إنتو إت|بنحقق في المشكلة أو بندرسها
+work|It's taking longer than expected.|إتس تيكينج لونجَر ذان إكسبِكتِد|التنفيذ واخد وقت أكتر من المتوقع
+work|Everything is going smoothly.|إڤريثينج إز جوينج سموذلي|الشغل ماشي من غير مشاكل
+work|We're making good progress.|وير ميكينج جود پراجرِس|الفريق بيتقدم بشكل كويس
+work|I'll keep you updated.|آيل كيپ يو أپديتِد|هبلغك بأي تطورات جديدة
+work|What's the deadline for...?|واتس ذَ دِدلاين فور...؟|بتسأل آخر معاد لتسليم مهمة
+work|We need to prioritize...|وي نيد تو پرايورِتايز...|لازم ندي حاجة أولوية عن الباقي
+work|Let's break it down.|لِتس بريك إت داون|نقسم الموضوع لأجزاء أصغر
+work|We should plan ahead.|وي شُد پلان أهِد|لازم نستعد قبلها بوقت
+work|We're short on time.|وير شورت أون تايم|الوقت المتاح قليل
+work|We need to catch up.|وي نيد تو كاتش أپ|لازم نعوض التأخير
+work|Let's set a deadline.|لِتس سِت أ دِدلاين|نحدد ميعاد نهائي للتسليم
+work|Let's stick to the schedule.|لِتس ستيك تو ذَ سْكِجول|نلتزم بالجدول المتفق عليه
+work|We need more time to...|وي نيد مور تايم تو...|محتاجين وقت إضافي لمهمة معينة
+work|What's the next step?|واتس ذَ نِكست ستِپ؟|بتسأل هنعمل إيه بعد كده
+work|Let's work together on...|لِتس وِرك توجِذَر أون...|بتقترح التعاون في مهمة
+work|Can you take care of...?|كان يو تيك كير أُف...؟|بتطلب من حد يتولى مسؤولية حاجة
+work|I'll handle...|آيل هاندُل...|بتقول إنك هتتولى مهمة بنفسك
+work|Could you take a look at...?|كود يو تيك أ لوك أت...؟|بتطلب من حد يراجع شغلك
+work|I'd appreciate your feedback.|آيد أپريشييت يور فيدباك|عايز رأي أو تقييم يساعدك تتحسن
+work|There's room for improvement.|ذيرز روم فور إمپروڤمِنت|الشغل كويس لكن ممكن يتحسن
+work|We need to make some changes.|وي نيد تو ميك سَم تشينجِز|لازم نعدل أجزاء من الشغل
+work|That works for me.|ذات وِركس فور مي|الاقتراح أو المعاد مناسب ليا
+work|Let's find a better solution.|لِتس فايند أ بِتَر سَلوشَن|الحل الحالي مش الأفضل وعايزين بديل
+work|Thanks for bringing that up.|ثانكس فور برينجينج ذات أپ|بتشكر حد إنه لفت نظرك لنقطة
+work|We've achieved...|ويڤ أتشيفد...|حققنا نتيجة أو هدف
+work|We failed to...|وي فيلد تو...|مقدرناش نحقق نتيجة معينة
+work|We need to improve...|وي نيد تو إمپروڤ...|لازم نرفع مستوى حاجة
+work|We should avoid...|وي شُد أڤويد...|لازم نبعد عن خطأ أو مخاطرة
+work|The main challenge is...|ذَ مين تشالِنج إز...|بتحدد أصعب عقبة
+work|One possible solution is...|وَن پاسِبُل سَلوشَن إز...|بتقدم حل مقترح مش بالضرورة النهائي
+work|The results show that...|ذَ ريزَلتس شو ذات...|بتشرح الاستنتاج اللي بتدعمه النتائج
+work|We need to follow up on...|وي نيد تو فالو أپ أون...|لازم نتابع موضوع بعد خطوة سابقة
+work|Let's make sure we...|لِتس ميك شور وي...|بتأكد على ضرورة تنفيذ خطوة
+work|I'll take it from here.|آيل تيك إت فرَم هير|هكمل أنا المسؤولية من النقطة دي
+study|I'm learning how to...|آيم ليرنينج هاو تو...|بتتعلم تعمل مهارة جديدة
+study|I'm struggling with...|آيم سترَجلينج وِذ...|عندك صعوبة في فهم أو تنفيذ حاجة
+study|I'm getting better at...|آيم جِتينج بِتَر أت...|مستواك بيتحسن في مهارة
+study|I find ... confusing.|آي فايند ... كَنڤيوزينج|موضوع معين ملخبطك
+study|I have trouble understanding...|آي هاف ترَبُل أندَرستاندينج...|بتواجه مشكلة في استيعاب موضوع
+study|I'm trying to understand...|آيم ترايينج تو أندَرستاند...|بتحاول تستوعب الفكرة مش تحفظها
+study|I'm starting to understand...|آيم ستارتينج تو أندَرستاند...|بدأت الفكرة توضح في دماغك
+study|I'm familiar with...|آيم فَميليَر وِذ...|عندك معرفة سابقة بموضوع
+study|I'm new to...|آيم نيو تو...|لسه مبتدئ في المجال ده
+study|I've learned a lot from...|آيف ليرند أ لوت فرَم...|استفدت واتعلمت كتير من مصدر معين
+study|I don't quite get...|آي دونت كوايت جِت...|مش فاهم الموضوع بالكامل
+study|I'm confused about...|آيم كَنڤيوزد أباوت...|مش واضحلك جزء معين
+study|Can you walk me through...?|كان يو ووك مي ثرو...؟|عايز شرح خطوة بخطوة
+study|Could you break it down?|كود يو بريك إت داون؟|بتطلب تبسيط فكرة معقدة
+study|Let's start with the basics.|لِتس ستارت وِذ ذَ بيسِكس|نبدأ بالأساسيات قبل التفاصيل
+study|What's the main idea behind...?|واتس ذَ مين آيديا بِهايند...؟|عايز تفهم الفكرة الأساسية وراء الموضوع
+study|How is ... related to...?|هاو إز ... رِليتِد تو...؟|بتسأل عن العلاقة بين مفهومين
+study|Can you clarify this part?|كان يو كلارِفاي ذِس پارت؟|محتاج توضيح للجزء ده تحديدًا
+study|Could you go into more detail?|كود يو جو إنتو مور ديتيل؟|عايز شرح أعمق
+study|I think I get it now.|آي ثينك آي جِت إت ناو|غالبًا فهمت الفكرة دلوقتي
+study|I need to review...|آي نيد تو رِڤيو...|محتاج تراجع موضوع ذاكرته
+study|I have to catch up on...|آي هاف تو كاتش أپ أون...|عندك دروس متراكمة ولازم تلحقها
+study|I'm preparing for...|آيم پرِپيرينج فور...|بتستعد لامتحان أو اختبار أو مقابلة
+study|I'm focusing on...|آيم فوكَسينج أون...|مركز على مهارة أو موضوع معين
+study|I'm trying to memorize...|آيم ترايينج تو مِمَرايز...|بتحاول تحفظ معلومة
+study|I need more practice with...|آي نيد مور پراكتِس وِذ...|محتاج تدريب إضافي على حاجة
+study|I'm going over my notes.|آيم جوينج أوڤَر ماي نوتس|بتراجع الملاحظات اللي كتبتها
+study|I lost track of...|آي لوست تراك أُف...|فقدت متابعة ترتيب أو تقدم حاجة
+study|I'm falling behind in...|آيم فولينج بِهايند إن...|متأخر في مادة أو كورس
+study|I need to work on my...|آي نيد تو وِرك أون ماي...|محتاج تحسّن مهارة عندك
+study|I have an assignment due...|آي هاف أن أساينمِنت دو...|عندك واجب أو مهمة موعد تسليمها قريب
+study|I'm studying for...|آيم ستَديينج فور...|بتذاكر عشان امتحان معين
+study|I passed the exam.|آي پاست ذي إجزام|نجحت في الامتحان
+study|I barely passed.|آي بيرلي پاست|نجحت بالعافية
+study|I didn't do as well as I expected.|آي ديدِنت دو أز وِل أز آي إكسبِكتِد|نتيجتك كانت أقل من توقعاتك
+study|I need to hand in...|آي نيد تو هاند إن...|لازم تسلم واجب أو مشروع
+study|I'm behind on my assignments.|آيم بِهايند أون ماي أساينمِنتس|متأخر في تسليم الواجبات
+study|I have a lot to catch up on.|آي هاف أ لوت تو كاتش أپ أون|متراكم عليك مذاكرة أو شغل كتير
+study|I need to meet the requirements.|آي نيد تو ميت ذَ رِكوايرمِنتس|لازم تحقق الشروط المطلوبة
+study|I'm ready to give it a try.|آيم رِدي تو جيف إت أ تراي|مستعد تجرب حتى لو مش واثق تمامًا
+study|Let me think about it.|لِت مي ثينك أباوت إت|محتاج وقت تفكر قبل ما تجاوب
+study|Let's think it through.|لِتس ثينك إت ثرو|نفكر في كل جوانب القرار
+study|I came up with an idea.|آي كيم أپ وِذ أن آيديا|جتلك فكرة أو حل جديد
+study|I figured out how to...|آي فيجيَرد آوت هاو تو...|اكتشفت طريقة تعمل بيها حاجة
+study|I realized that...|آي ريالاِيزد ذات...|فهمت أو أدركت حقيقة بعد تفكير
+study|I noticed that...|آي نوتِست ذات...|لاحظت تفصيلة أثناء الشرح أو التجربة
+study|I made a mistake in...|آي ميد أ مِستيك إن...|بتحدد الجزء اللي غلطت فيه
+study|I learned from my mistake.|آي ليرند فرَم ماي مِستيك|استفدت من الغلطة
+study|I need to approach this differently.|آي نيد تو أپروتش ذِس ديفرِنتلي|محتاج طريقة تفكير أو حل مختلفة
+study|Let's try another approach.|لِتس تراي أنَذَر أپروتش|نجرب طريقة بديلة
+study|In this lesson, we'll...|إن ذِس لِسَن ويل...|مدرس بيشرح هتتعلموا إيه في الدرس
+study|Let's take an example.|لِتس تيك أن إجزامپُل|الشارح هيستخدم مثال للتوضيح
+study|Keep in mind that...|كيپ إن مايند ذات...|خليك فاكر معلومة مهمة أثناء الشرح
+study|Pay attention to...|پاي أتِنشَن تو...|ركز في جزء أو تفصيلة معينة
+study|The key takeaway is...|ذَ كي تيك أواي إز...|أهم حاجة المفروض تخرج بيها من الشرح
+study|This is based on...|ذِس إز بيست أون...|المعلومة مبنية على دليل أو فكرة معينة
+study|It has to do with...|إت هاز تو دو وِذ...|الموضوع ليه علاقة بحاجة معينة
+study|Let's put it into practice.|لِتس پُت إت إنتو پراكتِس|نطبق اللي اتعلمناه عمليًا
+study|Let's recap what we've learned.|لِتس ريكاپ وات ويڤ ليرند|نراجع باختصار اللي اتعلمناه
+study|That brings us to...|ذات برينجز أَس تو...|بننتقل للنقطة التالية في الشرح
+programming|Let's build...|لِتس بيلد...|يلا ننفذ برنامج أو Feature أو مشروع
+programming|Let's create...|لِتس كريييت...|هننشئ عنصر أو ملف أو Component جديد
+programming|We need to define...|وي نيد تو ديفاين...|لازم نعرّف متغير أو دالة أو مفهوم
+programming|Let's set up...|لِتس سِت أپ...|نجهز البيئة أو الإعدادات
+programming|We can use ... to...|وي كان يوز ... تو...|بنوضح أداة هنستخدمها لتحقيق وظيفة
+programming|This allows us to...|ذِس ألاوز أَس تو...|بيشرح الميزة اللي بيوفرها الكود
+programming|This is used to...|ذِس إز يوزد تو...|بيشرح وظيفة شيء في البرنامج
+programming|We need to pass...|وي نيد تو پاس...|لازم نمرر قيمة أو Argument
+programming|Let's return...|لِتس رِتيرن...|هنرجّع قيمة من الدالة
+programming|Let's store ... in...|لِتس ستور ... إن...|هنخزن قيمة في متغير أو مكان معين
+programming|This function takes...|ذِس فانكشَن تيكس...|الدالة بتستقبل إيه كمدخلات
+programming|It returns...|إت رِتيرنز...|الدالة بترجع إيه كنتيجة
+programming|It checks whether...|إت تشِكس وِذَر...|الكود بيتحقق إذا شرط معين متحقق
+programming|It depends on the value of...|إت ديپِندز أون ذَ ڤاليو أُف...|سلوك الكود بيتغير حسب قيمة متغير
+programming|It triggers...|إت تريجَرز...|حدث أو إجراء بيبدأ حاجة تانية
+programming|It updates...|إت أپديتس...|الكود بيغيّر قيمة أو حالة
+programming|It keeps track of...|إت كيپس تراك أُف...|النظام بيتابع حالة أو بيانات
+programming|It handles...|إت هاندُلز...|جزء من الكود مسؤول عن حالة أو عملية
+programming|It prevents...|إت پرِڤِنتس...|الكود بيمنع خطأ أو سلوك غير مرغوب
+programming|It makes sure that...|إت ميكس شور ذات...|بيتأكد إن شرط أو قاعدة متحققة
+programming|I'm getting an error.|آيم جِتينج أن إيرَر|الكود بيظهر رسالة خطأ
+programming|Something went wrong.|سَمثينج وِنت رونج|حصلت مشكلة، ولسه مش عارف سببها
+programming|It doesn't work as expected.|إت دازِنت وِرك أز إكسبِكتِد|الكود بيشتغل لكن سلوكه مش المطلوب
+programming|I can't reproduce the issue.|آي كانت ريپرَديوس ذي إيشو|مش قادر أكرر المشكلة عشان أفحصها
+programming|Let's debug this.|لِتس ديبَج ذِس|نفحص الكود ونحدد سبب المشكلة
+programming|Let's check the console.|لِتس تشِك ذَ كونسول|نبص على رسائل الأخطاء والمعلومات
+programming|Let's trace the execution.|لِتس تريس ذي إكسيكيوشَن|نتابع تنفيذ البرنامج خطوة بخطوة
+programming|I found the root cause.|آي فاوند ذَ روت كوز|عرفت السبب الأساسي للمشكلة
+programming|The issue occurs when...|ذي إيشو أكيرز وِن...|المشكلة بتحصل تحت شرط معين
+programming|That should fix the issue.|ذات شُد فيكس ذي إيشو|التعديل ده غالبًا هيحل المشكلة
+programming|Let's render...|لِتس رِندَر...|نعرض عنصر أو Component على الشاشة
+programming|We need to update the state.|وي نيد تو أپديت ذَ ستيت|لازم نغيّر الـState عشان الواجهة تتحدث
+programming|The component re-renders when...|ذَ كَمپونِنت ري رِندَرز وِن...|الـComponent بيعيد العرض تحت ظروف معينة
+programming|Let's pass it as a prop.|لِتس پاس إت أز أ پراپ|هنمرر قيمة للـComponent عن طريق Prop
+programming|We need to handle the event.|وي نيد تو هاندُل ذي إڤِنت|لازم نحدد رد فعل البرنامج للحدث
+programming|Let's add a condition.|لِتس آد أ كَنديشَن|هنضيف شرط يحدد سلوك أو عرض حاجة
+programming|We should separate the logic.|وي شُد سِپَريت ذَ لوجِك|نفصل منطق التنفيذ عن أجزاء تانية
+programming|Let's make it reusable.|لِتس ميك إت رييوزَبُل|نخلي الجزء ينفع يتستخدم في أماكن مختلفة
+programming|We can refactor this.|وي كان ريفاكتَر ذِس|ننظم الكود داخليًا من غير تغيير سلوكه
+programming|This improves readability.|ذِس إمپروڤز ريدَبيليتي|التعديل بيخلي الكود أسهل في القراءة والفهم
+programming|Let's test it out.|لِتس تِست إت آوت|نجرب التنفيذ ونشوف النتيجة
+programming|It works as intended.|إت وِركس أز إنتِندِد|النتيجة مطابقة للسلوك المطلوب
+programming|We need to cover this case.|وي نيد تو كَڤَر ذِس كيس|لازم نختبر الحالة دي
+programming|What happens if...?|وات هاپِنز إِف...؟|بنفكر في سيناريو مختلف أو Edge Case
+programming|Let's make sure it works.|لِتس ميك شور إت وِركس|نتأكد من صحة التنفيذ
+programming|It breaks when...|إت بريكس وِن...|البرنامج بيفشل تحت شرط معين
+programming|The test is failing.|ذَ تِست إز فيلينج|الاختبار مش بيحقق النتيجة المتوقعة
+programming|All tests are passing.|أول تِستس آر پاسينج|كل الاختبارات نجحت
+programming|Let's push the changes.|لِتس پُش ذَ تشينجِز|نرفع التعديلات للـRemote Repository
+programming|Let's deploy the app.|لِتس ديپلوي ذي آپ|ننشر التطبيق على بيئة تشغيل
+programming|The main reason is...|ذَ مين ريزَن إز...|بتشرح سبب اختيار تقني
+programming|The trade-off is...|ذَ تْريد أوف إز...|بتوضح المكسب اللي قصاده تنازل
+programming|This approach works better for...|ذِس أپروتش وِركس بِتَر فور...|الطريقة دي أنسب لسيناريو معين
+programming|We should consider...|وي شُد كَنسيدَر...|لازم نفكر في عامل قبل القرار
+programming|It might cause...|إت مايت كوز...|التعديل ممكن يسبب مشكلة
+programming|This could lead to...|ذِس كود ليد تو...|بتوضح نتيجة محتملة لقرار
+programming|We need to optimize...|وي نيد تو آپتِمايز...|لازم نحسن أداء أو كفاءة حاجة
+programming|This is a common pattern.|ذِس إز أ كامَن پاتَرن|دي طريقة تصميم متكررة في البرمجة
+programming|It comes down to...|إت كَمز داون تو...|القرار في النهاية بيعتمد على عامل أساسي
+programming|Let's keep it simple.|لِتس كيپ إت سيمپُل|بلاش تعقيد تقني مش ضروري
+gaming|Are you down for a game?|آر يو داون فور أ جيم؟|فاضي وتحب نلعب ماتش؟
+gaming|Let's queue up.|لِتس كيو أپ|ندخل طابور البحث عن ماتش
+gaming|Invite me to the party.|إنڤايت مي تو ذَ پارتي|ابعتلي دعوة أدخل فريقك
+gaming|I'm ready when you are.|آيم رِدي وِن يو آر|أنا جاهز، مستنيك تبدأ
+gaming|Let's run it back.|لِتس رَن إت باك|نلعب ماتش تاني أو نكرر المحاولة
+gaming|One more game?|وَن مور جيم؟|نلعب ماتش كمان؟
+gaming|I need to warm up.|آي نيد تو وورم أپ|محتاج أسخن قبل اللعب الجاد
+gaming|I'm a bit rusty.|آيم أ بِت رَستي|مستوايا واقع شوية عشان مبَلعبش من فترة
+gaming|My game is lagging.|ماي جيم إز لاجينج|اللعبة بتهنج بسبب تأخير أو اتصال
+gaming|I got disconnected.|آي جات ديسكَنِكتِد|الاتصال اتقطع وخرجت من اللعبة
+gaming|Stick together.|ستيك توجِذَر|خليكوا قريبين من بعض
+gaming|Watch your back.|واتش يور باك|خلي بالك من وراك
+gaming|I've got your back.|آيف جات يور باك|أنا هغطيك وأحميك
+gaming|Fall back!|فول باك!|ارجع ورا / انسحب
+gaming|Push forward!|پُش فورْوَرد!|اتقدموا واضغطوا على الخصم
+gaming|Hold your position.|هولد يور پَزيشَن|اثبت في مكانك
+gaming|Cover me!|كَڤَر مي!|غطيني وأنا بتحرك
+gaming|They're coming from...|ذير كَمينج فرَم...|العدو جاي من اتجاه معين
+gaming|I need backup.|آي نيد باك أپ|محتاج حد يساعدني
+gaming|Let's play it safe.|لِتس پلي إت سيف|نلعب بحذر من غير مخاطرة
+gaming|I'm out of ammo.|آيم آوت أُف آمو|الذخيرة خلصت
+gaming|I need to reload.|آي نيد تو ريلود|لازم أغير المخزن
+gaming|I spotted an enemy.|آي سپاتِد أن إِنَمي|شوفت عدو وحددت مكانه
+gaming|He's one shot.|هيز وَن شات|فاضله ضربة واحدة تقريبًا ويموت
+gaming|I got him.|آي جات هِم|قدرت أقتله أو أمسكه
+gaming|I'm low on health.|آيم لو أون هِلث|صحتي قليلة
+gaming|I'm taking damage.|آيم تيكينج دامِج|بتضرب وبخسر صحة
+gaming|Let's rotate to...|لِتس روتيت تو...|نغيّر مكان الفريق لمنطقة تانية
+gaming|They're flanking us.|ذير فلانكينج أَس|الخصم بيلف حوالينا من الجنب
+gaming|We need to defend...|وي نيد تو ديفِند...|لازم نحمي المكان أو الهدف
+gaming|Nice try!|نايس تراي!|محاولة كويسة حتى لو فشلت
+gaming|Well played!|وِل پليد!|لعب ممتاز
+gaming|That was close!|ذات واز كلوس!|كنا قريبين جدًا من الفوز أو الخسارة
+gaming|We got destroyed.|وي جات دِسترويد|اتغلبنا بشكل كبير
+gaming|We pulled it off.|وي پُلد إت أوف|قدرنا نكسب أو ننجح رغم الصعوبة
+gaming|I carried the team.|آي كاريد ذَ تيم|أنا اللي شلت الفريق بأدائي
+gaming|I got carried.|آي جات كاريد|الفريق كسبني رغم إن أدائي كان ضعيف
+gaming|I played terribly.|آي پليد تيرَبلي|لعبت وحش جدًا
+gaming|We made a comeback.|وي ميد أ كَمباك|رجعنا بعد ما كنا خسرانين
+gaming|That was insane!|ذات واز إنسين!|اللي حصل كان جامد بشكل مش طبيعي
+gaming|Are you kidding me?|آر يو كيدينج مي؟|مستغرب أو مصدوم من اللي حصل
+gaming|No way that just happened!|نو واي ذات جَست هاپِند!|مش مصدق اللي حصل دلوقتي
+gaming|That makes no sense.|ذات ميكس نو سِنس|اللي حصل مش منطقي
+gaming|I swear...|آي سوير...|بتأكد كلامك بقوة في دردشة غير رسمية
+gaming|My internet is acting up.|ماي إنتَرنِت إز آكتينج أپ|الإنترنت بيعمل مشاكل
+gaming|I can't hear you.|آي كانت هير يو|صوتك مش واصل في الشات الصوتي
+gaming|Your mic is muted.|يور مايك إز ميوتِد|المايك عندك مقفول
+gaming|You're cutting out.|يور كَتينج آوت|صوتك بيقطع
+gaming|I'm lagging behind.|آيم لاجينج بِهايند|متأخر عن باقي الفريق أو الحركة
+gaming|My game just crashed.|ماي جيم جَست كراشت|اللعبة قفلت فجأة
+gaming|I need to improve my aim.|آي نيد تو إمپروڤ ماي إيم|محتاج أحسن دقة التصويب
+gaming|My timing was off.|ماي تايمينج واز أوف|نفذت الحركة في توقيت غلط
+gaming|I wasn't paying attention.|آي وازِنت پايينج أتِنشَن|كنت مش مركز في اللي بيحصل
+gaming|I got caught off guard.|آي جات كوت أوف جارد|الخصم فاجئني وأنا مش مستعد
+gaming|Let's change our strategy.|لِتس تشينج آوَر ستراتِجي|نغيّر خطة اللعب
+gaming|We need better coordination.|وي نيد بِتَر كوأوردِنيشَن|لازم ننسق حركتنا بشكل أحسن
+gaming|Don't rush in.|دونت رَش إن|متدخلش على الخصم بتهور
+gaming|Wait for the right moment.|ويت فور ذَ رايت مومِنت|استنى التوقيت المناسب
+gaming|Let's save our resources.|لِتس سيف آوَر ريسورسِز|نحافظ على الموارد أو الأدوات للجولة الجاية
+gaming|We need to adapt.|وي نيد تو أداپت|نغيّر أسلوب لعبنا حسب الموقف
+anime|Have you watched...?|هاف يو واتشت...؟|بتسأل حد شاف أنمي أو فيلم معين
+anime|I'm currently watching...|آيم كَرِنتلي واتشينج...|بتتكلم عن مسلسل أو أنمي بتتابعه حاليًا
+anime|I'm really into...|آيم ريلي إنتو...|معجب جدًا بعمل أو نوع معين
+anime|I'm hooked on...|آيم هوكت أون...|متعلق بحاجة ومش قادر تبطل تتابعها
+anime|It's worth watching.|إتس وِرث واتشينج|العمل يستاهل تتفرج عليه
+anime|It's not for everyone.|إتس نوت فور إڤريوَن|العمل مش هيعجب كل الناس
+anime|It lives up to the hype.|إت لِڤز أپ تو ذَ هايپ|العمل طلع فعلًا بمستوى الضجة اللي عليه
+anime|It's way overrated.|إتس واي أوڤَريتِد|الناس مكبّرة الموضوع أكتر من قيمته
+anime|It deserves more attention.|إت دِزيرڤز مور أتِنشَن|العمل يستاهل شهرة أو اهتمام أكتر
+anime|I highly recommend it.|آي هايلي ريكَمِند إت|برشحه بقوة
+anime|He's the main character.|هيز ذَ مين كارِكتَر|ده الشخصية الأساسية في القصة
+anime|He plays a major role.|هي پليز أ ميجَر رول|الشخصية ليها تأثير كبير على الأحداث
+anime|I can relate to...|آي كان رِليت تو...|شايف جزء من نفسك أو تجاربك في شخصية
+anime|He reminds me of...|هي رِمايندز مي أُف...|الشخصية بتفكرك بشخص أو شخصية تانية
+anime|He looks up to...|هي لوكس أپ تو...|بيحترم شخص وبيعتبره قدوة
+anime|He looks down on...|هي لوكس داون أون...|بيحتقر شخص أو شايف نفسه أحسن منه
+anime|He cares deeply about...|هي كيرز ديپلي أباوت...|مهتم جدًا بشخص أو حاجة
+anime|He has a soft spot for...|هي هاز أ سوفت سپات فور...|عنده مشاعر خاصة أو تعاطف تجاه شخص
+anime|He turned against...|هي تيرند أجينست...|انقلب على شخص أو فريق كان معاه
+anime|He betrayed...|هي بِتريد...|خان شخص أو مجموعة
+anime|The story takes place in...|ذَ ستوري تيكس پليس إن...|بتحدد مكان أو زمن أحداث القصة
+anime|It starts off with...|إت ستارتس أوف وِذ...|القصة بتبدأ بحدث معين
+anime|The plot revolves around...|ذَ پلوت رِڤولڤز أراوند...|القصة محورها الأساسي موضوع أو شخصية
+anime|Things take a turn when...|ثينجز تيك أ تيرن وِن...|الأحداث بتتغير فجأة بسبب حاجة
+anime|It turns out that...|إت تيرنز آوت ذات...|الحقيقة اللي اتكشفت مختلفة عن المتوقع
+anime|There's a plot twist.|ذيرز أ پلوت تويست|حصلت مفاجأة كبيرة غيّرت فهمك للقصة
+anime|The story builds up to...|ذَ ستوري بيلدز أپ تو...|الأحداث بتتصاعد لحد لحظة مهمة
+anime|It all comes down to...|إت أول كَمز داون تو...|كل الأحداث بقت معتمدة على حاجة حاسمة
+anime|The ending caught me off guard.|ذي إندينج كوت مي أوف جارد|النهاية فاجئتني تمامًا
+anime|It leaves you wondering...|إت ليڤز يو وَندَرينج...|النهاية أو الحدث بيخليك تفكر في سؤال مفتوح
+anime|What's gotten into you?|واتس جاتِن إنتو يو؟|مالك؟ إيه اللي خلاك تتصرف كده؟
+anime|Stay out of this.|ستاي آوت أُف ذِس|متدخلش في الموضوع ده
+anime|You have no idea what...|يو هاف نو آيديا وات...|إنت مش متخيل حجم أو حقيقة حاجة
+anime|Don't get in my way.|دونت جِت إن ماي واي|متقفش في طريقي أو تعطلني
+anime|I won't let you...|آي وونت لِت يو...|مش هسمحلك تعمل حاجة
+anime|You can count on me.|يو كان كاونت أون مي|تقدر تعتمد عليا
+anime|I won't let you down.|آي وونت لِت يو داون|مش هخيب أملك فيا
+anime|I have nothing to lose.|آي هاف نَثينج تو لوز|معنديش حاجة أخسرها
+anime|It's none of your business.|إتس نَن أُف يور بيزنِس|الموضوع ميخصكش؛ تعبير حاد
+anime|You crossed the line.|يو كروست ذَ لاين|إنت تجاوزت حدودك
+anime|I have no choice but to...|آي هاف نو تشويس بَت تو...|معنديش حل غير إني أعمل حاجة
+anime|I'm willing to...|آيم ويلينج تو...|مستعد تعمل حاجة حتى لو فيها تضحية
+anime|I refuse to...|آي رِفيوز تو...|رافض تعمل حاجة بشكل واضح
+anime|I won't give up on...|آي وونت جيف أپ أون...|مش هتخلى عن شخص أو هدف
+anime|I'll do whatever it takes.|آيل دو واتِڤَر إت تيكس|هعمل كل اللي لازم عشان أنجح
+anime|I can't afford to lose.|آي كانت أفورد تو لوز|الخسارة عواقبها كبيرة ومش هقدر أتحملها
+anime|I need to prove myself.|آي نيد تو پروڤ مايسِلف|عايز أثبت قدراتي
+anime|I won't make the same mistake again.|آي وونت ميك ذَ سيم مِستيك أجين|اتعلمت من غلطتي ومش هكررها
+anime|I've come a long way.|آيف كَم أ لونج واي|اتطورت جدًا مقارنة ببدايتي
+anime|This is just the beginning.|ذِس إز جَست ذَ بِجينينج|اللي حصل مجرد بداية للي جاي
+anime|The pacing feels slow.|ذَ پيسينج فيلز سلو|الأحداث بتمشي ببطء
+anime|The animation is stunning.|ذي أنيميشن إز ستَنينج|جودة التحريك مبهرة
+anime|The character development is...|ذَ كارِكتَر دِڤيلَپمِنت إز...|بتقيّم تطور الشخصية خلال الأحداث
+anime|The writing is inconsistent.|ذَ رايتينج إز إنكَنسِستِنت|مستوى الكتابة مش ثابت
+anime|The soundtrack fits the scene.|ذَ ساوندتراك فيتس ذَ سين|الموسيقى مناسبة جدًا للمشهد
+anime|The fight scenes are intense.|ذَ فايت سينز آر إنتِنس|مشاهد القتال مليانة حماس وتوتر
+anime|The story feels rushed.|ذَ ستوري فيلز رَشت|الأحداث اتسرعت ومخدتش وقتها
+anime|The ending felt satisfying.|ذي إندينج فِلت ساتِسفايينج|النهاية كانت مُرضية
+anime|It has a deeper meaning.|إت هاز أ ديپَر مينينج|العمل وراه مغزى أكبر من الأحداث الظاهرة
+anime|It makes you question...|إت ميكس يو كويستشَن...|بيخليك تعيد التفكير في فكرة أو اعتقاد
+sports|I'm heading to the gym.|آيم هِدينج تو ذَ جيم|رايح الجيم دلوقتي
+sports|I'm working out today.|آيم وِركينج آوت توداي|هتمرن النهارده
+sports|What are you training today?|وات آر يو ترينينج توداي؟|هتمرن عضلات إيه النهارده؟
+sports|I'm training my...|آيم ترينينج ماي...|بتحدد العضلة أو الجزء اللي بتتمرنه
+sports|I need to warm up first.|آي نيد تو وورم أپ فيرست|لازم أسخن قبل التمرين
+sports|Let's do one more set.|لِتس دو وَن مور سِت|نعمل مجموعة كمان
+sports|How many reps do you have left?|هاو مِني رِپس دو يو هاف لِفت؟|فاضلك كام عدة؟
+sports|I'm increasing the weight.|آيم إنكريسينج ذَ ويت|هزود الوزن في التمرين
+sports|I need to work on my form.|آي نيد تو وِرك أون ماي فورم|محتاج أظبط طريقة أداء التمرين
+sports|I'm pushing myself harder.|آيم پُشينج مايسِلف هاردَر|بزود المجهود والتحدي في التمرين
+sports|I'm trying to build muscle.|آيم ترايينج تو بيلد مَسُل|هدفي أزود الكتلة العضلية
+sports|I'm trying to lose fat.|آيم ترايينج تو لوز فات|هدفي أقلل الدهون
+sports|I'm trying to stay in shape.|آيم ترايينج تو ستاي إن شيپ|بحاول أحافظ على لياقتي
+sports|I'm seeing some progress.|آيم سيينج سَم پراجرِس|بدأت ألاحظ تحسن في مستوايا
+sports|I've hit a plateau.|آيف هِت أ پلاتو|تقدمي وقف أو بقى بطيء لفترة
+sports|I'm getting stronger.|آيم جِتينج سترونجَر|قوتي بتزيد
+sports|My stamina has improved.|ماي ستامِنا هاز إمپروڤد|قدرتي على التحمل اتحسنت
+sports|I need to be more consistent.|آي نيد تو بي مور كَنسِستِنت|محتاج ألتزم بانتظام أكتر
+sports|I'm taking a rest day.|آيم تيكينج أ رِست داي|النهارده يوم راحة من التمرين
+sports|I need time to recover.|آي نيد تايم تو رِكَڤَر|محتاج وقت أستعيد فيه طاقتي بعد المجهود
+sports|I'm not feeling well.|آيم نوت فيلينج وِل|مش حاسس إني كويس صحيًا
+sports|I feel a bit dizzy.|آي فيل أ بِت ديزي|حاسس بدوخة بسيطة
+sports|My muscles are sore.|ماي مَسُلز آر سور|عضلاتي وجعاني بعد التمرين
+sports|I have a headache.|آي هاف أ هِديك|عندي صداع
+sports|I feel exhausted.|آي فيل إجزوستِد|مرهق جدًا
+sports|I'm feeling much better.|آيم فيلينج مَتش بِتَر|صحتي أو حالتي اتحسنت كتير
+sports|I need to get some rest.|آي نيد تو جِت سَم رِست|محتاج أرتاح شوية
+sports|I haven't been sleeping well.|آي هافِنت بِن سليپينج وِل|نومي مش كويس الفترة دي
+sports|I'm trying to eat healthier.|آيم ترايينج تو إيت هِلثيَر|بحاول أخلي أكلي صحي أكتر
+sports|I need to take better care of myself.|آي نيد تو تيك بِتَر كير أُف مايسِلف|محتاج أهتم بصحتي ونفسي أكتر
+sports|Who are you rooting for?|هو آر يو روتينج فور؟|بتشجع مين في الماتش؟
+sports|Who's winning?|هوز وينينج؟|مين متقدم في النتيجة؟
+sports|What's the score?|واتس ذَ سكور؟|النتيجة كام؟
+sports|They're in the lead.|ذير إن ذَ ليد|الفريق ده متقدم
+sports|They're falling behind.|ذير فولينج بِهايند|الفريق بدأ يتأخر في النتيجة
+sports|They tied the game.|ذاي تايد ذَ جيم|عادلوا النتيجة
+sports|They took the lead.|ذاي توك ذَ ليد|تقدموا في النتيجة
+sports|They dominated the match.|ذاي دامِنيتِد ذَ ماتش|سيطروا على أغلب المباراة
+sports|They almost scored.|ذاي أولموست سكورد|كانوا قريبين جدًا من التسجيل
+sports|They deserved to win.|ذاي دِزيرڤد تو وِن|أداؤهم كان يستحق الفوز
+sports|He's in great form.|هيز إن جريت فورم|اللاعب مستواه ممتاز الفترة دي
+sports|He's out of form.|هيز آوت أُف فورم|مستواه الحالي أقل من المعتاد
+sports|He's under pressure.|هيز أندَر پرِشَر|اللاعب أو الفريق تحت ضغط كبير
+sports|He's making a comeback.|هيز ميكينج أ كَمباك|بيرجع للمنافسة أو لمستواه بعد تراجع
+sports|He's struggling to keep up.|هيز سترَجلينج تو كيپ أپ|مش قادر يواكب سرعة أو مستوى المنافسين
+sports|He's giving it his all.|هيز جيڤينج إت هِز أول|بيبذل أقصى مجهود عنده
+sports|He's at the top of his game.|هيز أت ذَ تاپ أُف هِز جيم|في قمة مستواه
+sports|He stepped up when it mattered.|هي ستيپت أپ وِن إت ماتَرد|قدم أداء قوي في اللحظة المهمة
+sports|He made a huge difference.|هي ميد أ هيوج ديفرِنس|كان ليه تأثير كبير على النتيجة
+sports|He was completely outplayed.|هي واز كَمپليتلي آوتپليد|منافسه كان أفضل منه بوضوح
+sports|Keep it up!|كيپ إت أپ!|كمل على المستوى ده
+sports|Don't give up.|دونت جيف أپ|متستسلمش
+sports|You got this!|يو جات ذِس!|إنت قدها وتقدر تعملها
+sports|Push through it.|پُش ثرو إت|كمّل رغم الصعوبة
+sports|Trust the process.|ترَست ذَ پراسِس|ثق في الخطة والتقدم التدريجي
+sports|Focus on your progress.|فوكس أون يور پراجرِس|ركز على تطورك بدل المقارنات
+sports|Don't be too hard on yourself.|دونت بي تو هارد أون يورسِلف|متضغطش على نفسك بزيادة
+sports|Small steps add up.|سمول ستِپس آد أپ|الخطوات الصغيرة بتعمل نتيجة كبيرة مع الوقت
+sports|Consistency is key.|كَنسِستِنسي إز كي|الاستمرار والانتظام أساس النجاح
+sports|Progress takes time.|پراجرِس تيكس تايم|التطور محتاج وقت
+podcasts|Today we're going to talk about...|توداي وير جونا توك أباوت...|مقدم بودكاست أو فيديو بيفتح موضوع الحلقة
+podcasts|Let's dive into...|لِتس دايڤ إنتو...|نبدأ نتعمق في موضوع
+podcasts|I want to touch on...|آي وانت تو تَتش أون...|عايز أتناول نقطة بسرعة من غير تفاصيل كتير
+podcasts|Let's take a step back.|لِتس تيك أ ستِپ باك|نرجع نبص على الصورة الكبيرة أو السياق
+podcasts|First of all...|فيرست أُف أول...|بتبدأ أول نقطة في شرحك
+podcasts|When it comes to...|وِن إت كَمز تو...|لما نيجي نتكلم عن مجال أو موضوع معين
+podcasts|In terms of...|إن تيرمز أُف...|من ناحية جانب محدد في الموضوع
+podcasts|In the context of...|إن ذَ كونتِكست أُف...|بتناقش حاجة داخل ظروف أو مجال معين
+podcasts|One thing to consider is...|وَن ثينج تو كَنسيدَر إز...|بتلفت الانتباه لعامل مهم
+podcasts|Let's put things into perspective.|لِتس پُت ثينجز إنتو پِرسبِكتِف|نفهم حجم الموضوع الحقيقي مقارنة بباقي الأمور
+podcasts|The reason why ... is...|ذَ ريزَن واي ... إز...|بتشرح السبب وراء حدث أو تصرف
+podcasts|This is mainly because...|ذِس إز مينلي بِكوز...|بتوضح السبب الرئيسي
+podcasts|One of the reasons is...|وَن أُف ذَ ريزَنز إز...|بتذكر سبب من عدة أسباب
+podcasts|This explains why...|ذِس إكسبلينز واي...|معلومة بتفسر ليه حاجة حصلت
+podcasts|This means that...|ذِس مينز ذات...|بتوضح النتيجة أو المعنى المستنتج
+podcasts|In other words...|إن أذَر وِردز...|بتعيد نفس الفكرة بطريقة أوضح
+podcasts|To put it simply...|تو پُت إت سيمپلي...|بتبسط فكرة معقدة
+podcasts|What I'm getting at is...|وات آيم جِتينج أت إز...|بتوضح النقطة اللي بتحاول توصلها
+podcasts|This has a lot to do with...|ذِس هاز أ لوت تو دو وِذ...|بتقول إن حاجة مرتبطة بقوة بعامل معين
+podcasts|It all comes back to...|إت أول كَمز باك تو...|بترجع النقاش للسبب أو الفكرة الأساسية
+podcasts|On the one hand...|أون ذَ وَن هاند...|بتبدأ تعرض جانب من الموضوع
+podcasts|On the other hand...|أون ذي أذَر هاند...|بتعرض الجانب المقابل
+podcasts|Compared to...|كَمپيرد تو...|بتقارن حاجة بحاجة تانية
+podcasts|Unlike...|أنلايك...|بتوضح اختلاف حاجة عن غيرها
+podcasts|Whereas...|ويرآز...|بتقارن بين حقيقتين مختلفتين
+podcasts|In contrast to...|إن كونتراست تو...|بتبرز الفرق الواضح بين حاجتين
+podcasts|The main difference is...|ذَ مين ديفرِنس إز...|بتحدد أهم فرق
+podcasts|They have ... in common.|ذاي هاف ... إن كامَن|بتوضح الحاجة المشتركة بينهم
+podcasts|It's similar to...|إتس سيميلَر تو...|بتشرح إن فكرة تشبه فكرة تانية
+podcasts|There's a big difference between...|ذيرز أ بِج ديفرِنس بِتوين...|بتأكد إن فيه اختلاف مهم بين حاجتين
+podcasts|It raises the question of...|إت ريزِز ذَ كويستشَن أُف...|الموضوع بيفتح سؤال أو قضية جديدة
+podcasts|It makes me wonder whether...|إت ميكس مي وَندَر وِذَر...|بيخليني أتساءل إذا حاجة صحيحة
+podcasts|We tend to...|وي تِند تو...|كبشر أو كمجموعة، غالبًا بنعمل حاجة
+podcasts|We're more likely to...|وير مور لايكلي تو...|احتمالية إننا نعمل حاجة أكبر
+podcasts|We often overlook...|وي أوفِن أوڤَرلوك...|كتير بنتجاهل أو مش بناخد بالنا من حاجة
+podcasts|We take ... for granted.|وي تيك ... فور جرانتِد|متعودين على نعمة أو ميزة لدرجة مش بنقدّرها
+podcasts|It challenges the idea that...|إت تشالِنجِز ذي آيديا ذات...|الفكرة دي بتعارض اعتقاد شائع
+podcasts|There's more to ... than...|ذيرز مور تو ... ذان...|الموضوع أعمق أو أكبر من مجرد جانب واحد
+podcasts|It goes beyond...|إت جوز بيوند...|الموضوع بيتجاوز حدود أو فكرة معينة
+podcasts|It comes at the cost of...|إت كَمز أت ذَ كوست أُف...|حاجة بتتحقق لكن مقابل خسارة أو تضحية
+podcasts|As a result...|أز أ ريزَلت...|بتعرض نتيجة حصلت بسبب حاجة قبلها
+podcasts|This leads to...|ذِس ليدز تو...|حاجة بتؤدي لنتيجة معينة
+podcasts|This can result in...|ذِس كان ريزَلت إن...|بتوضح نتيجة محتملة
+podcasts|It has an impact on...|إت هاز أن إمپاكت أون...|حاجة بتأثر على مجال أو أشخاص
+podcasts|It plays a role in...|إت پليز أ رول إن...|حاجة بتساهم في حدوث نتيجة
+podcasts|It depends largely on...|إت ديپِندز لارجلي أون...|النتيجة معتمدة بدرجة كبيرة على عامل
+podcasts|There's no guarantee that...|ذيرز نو جارَنتي ذات...|مفيش ضمان إن نتيجة معينة هتحصل
+podcasts|It's only a matter of time before...|إتس أونلي أ ماتَر أُف تايم بِفور...|متوقع إن حاجة تحصل، والمسألة مسألة وقت
+podcasts|The more ..., the more...|ذَ مور ... ذَ مور...|كل ما حاجة تزيد، حاجة تانية بتزيد
+podcasts|Unless...|أنلِس...|بتحدد شرط لو متحققش، النتيجة هتختلف
+podcasts|At the end of the day...|أت ذي إند أُف ذَ داي...|في النهاية، لما نركز على أهم حاجة
+podcasts|All things considered...|أول ثينجز كَنسيدَرد...|بعد ما ناخد كل العوامل في الاعتبار
+podcasts|For the most part...|فور ذَ موست پارت...|في أغلب الحالات، لكن مش كلها
+podcasts|Generally speaking...|جِنَرَلي سپيكينج...|بتتكلم بشكل عام مش عن كل استثناء
+podcasts|It boils down to...|إت بويلز داون تو...|الموضوع في جوهره بيرجع لحاجة بسيطة
+podcasts|The bottom line is...|ذَ باتَم لاين إز...|الخلاصة المهمة أو النتيجة النهائية
+podcasts|It's worth noting that...|إتس وِرث نوتينج ذات...|فيه معلومة مهمة تستحق الذكر
+podcasts|With that being said...|وِذ ذات بيينج سِد...|بعد ما قلت ده، هضيف نقطة أو تحفظ مهم
+podcasts|That being the case...|ذات بيينج ذَ كيس...|بما إن الوضع كده، فالنتيجة المنطقية هي...
+podcasts|That's what it comes down to.|ذاتس وات إت كَمز داون تو|دي خلاصة الموضوع أو العامل الحاسم
