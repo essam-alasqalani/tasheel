@@ -5,7 +5,6 @@ import {
   Brain,
   Flame,
   Home,
-  Languages,
   Library,
   Play,
   Plus,
@@ -14,7 +13,6 @@ import {
 } from 'lucide-react';
 import { AddCardModal } from './components/AddCardModal';
 import { CardLibraryView } from './components/CardLibraryView';
-import { EnglishHub } from './components/english/EnglishHub';
 import { ModeIcon } from './components/ModeBadge';
 import { OnboardingHelpButton, OnboardingModal } from './components/OnboardingModal';
 import { QuranHub } from './components/quran/QuranHub';
@@ -35,7 +33,6 @@ import {
 
 type ActiveTab =
   | 'dashboard'
-  | 'english-hub'
   | 'quran-hub'
   | 'review'
   | 'library'
@@ -53,7 +50,7 @@ export function App() {
   const [preferredEnglishMode, setPreferredEnglishMode] =
     useState<PreferredEnglishMode>('auto');
   const [showAddModal, setShowAddModal] = useState(false);
-  const [addInitialMode, setAddInitialMode] = useState<StudyMode>('english');
+  const [addInitialMode, setAddInitialMode] = useState<StudyMode>('quran');
   const [showOnboarding, setShowOnboarding] = useState(() => {
     try {
       return localStorage.getItem('tasheel_onboarding_seen_v1') !== '1';
@@ -112,10 +109,8 @@ export function App() {
     setTab('review');
   };
 
-  const openAddForMode = (mode: StudyMode) => {
-    setAddInitialMode(mode);
-    setShowAddModal(true);
-  };
+  const quranCards = useMemo(() => cards.filter((c) => c.mode === 'quran'), [cards]);
+  const dueQuranCards = useMemo(() => dueCards.filter((c) => c.mode === 'quran'), [dueCards]);
 
   if (loading) {
     return (
@@ -149,7 +144,6 @@ export function App() {
           <nav className="hidden md:flex items-center gap-1 bg-slate-900/90 border border-slate-800 p-1 rounded-xl">
             {[
               { id: 'dashboard', label: 'الرئيسية', icon: Home },
-              { id: 'english-hub', label: 'الإنجليزي', icon: Languages },
               { id: 'quran-hub', label: 'القرآن والذكر', icon: BookOpen },
               { id: 'library', label: 'المكتبة', icon: Library },
               { id: 'stats', label: 'الإحصائيات', icon: BarChart3 },
@@ -189,50 +183,51 @@ export function App() {
       <main className="max-w-5xl mx-auto px-4 py-6 space-y-6">
         {tab === 'dashboard' && (
           <>
-            {/* Hero / 50-Item Smart Daily Cap */}
-            <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950/90 via-slate-900 to-slate-900 border border-indigo-500/30 p-6 sm:p-8">
+            {/* Hero */}
+            <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/30 p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="space-y-2 max-w-xl">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 text-xs font-semibold border border-indigo-500/30">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      جدولة ذكية (FSRS v6)
-                    </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold border border-emerald-500/30">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      حفظ وتثبيت القرآن الكريم (FSRS)
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 text-xs font-semibold border border-indigo-500/30">
                       إنجاز اليوم: {reviewedToday} / {settings.dailyReviewLimit || 50}
                     </span>
                   </div>
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
-                    {dueCards.length > 0
-                      ? `لديك ${dueCards.length} عنصر مستحق — كل قسم منفصل`
-                      : 'أنت مواكب لجدولك بالكامل اليوم!'}
+                    {dueQuranCards.length > 0
+                      ? `لديك ${dueQuranCards.length} آية مستحقة للمراجعة اليوم`
+                      : 'جاهز لجلستك القرآنية اليوم!'}
                   </h1>
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    تم فصل تسميع كل قسم عن الآخر (الإنجليزي، القرآن، البرمجة، المعلومات العامة)؛ اختر القسم الذي تريد مراجعته الآن:
+                    افتح قسم القرآن والذكر لبدء جلسة الحفظ أو التسميع الموزع أو مراجعة الآيات الصعبة.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 shrink-0">
-                  {(Object.keys(MODE_CONFIG) as StudyMode[]).map((m) => {
-                    const cnt = dueCards.filter((c) => c.mode === m).length;
-                    return (
-                      <button
-                        key={m}
-                        onClick={() => startModeReview(m)}
-                        disabled={cnt === 0}
-                        className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 font-bold text-xs text-white flex items-center justify-center gap-1.5 transition"
-                      >
-                        <Play className="w-3.5 h-3.5" />
-                        {MODE_CONFIG[m].shortLabel} ({cnt})
-                      </button>
-                    );
-                  })}
+                <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+                  <button
+                    onClick={() => setTab('quran-hub')}
+                    className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-extrabold text-sm text-white flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/30 transition"
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    دخول القرآن والذكر
+                  </button>
+                  <button
+                    onClick={() => startModeReview('quran')}
+                    disabled={dueQuranCards.length === 0}
+                    className="px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 font-bold text-xs text-white flex items-center justify-center gap-1.5 transition"
+                  >
+                    <Play className="w-3.5 h-3.5" />
+                    مراجعة المستحق ({dueQuranCards.length})
+                  </button>
                 </div>
               </div>
             </section>
 
             {/* Daily Streak & Weekly Summary Bar */}
-            <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-4 rounded-2xl bg-slate-900/75 border border-rose-500/25 flex items-center justify-between">
                 <div>
                   <div className="text-[11px] text-slate-400">سلسلة الالتزام</div>
@@ -248,12 +243,6 @@ export function App() {
                   {streakStats.weeklyQuran} آية
                 </div>
               </div>
-              <div className="p-4 rounded-2xl bg-slate-900/75 border border-sky-500/25">
-                <div className="text-[11px] text-slate-400">الإنجليزي هذا الأسبوع</div>
-                <div className="text-xl font-extrabold text-sky-300 mt-0.5">
-                  {streakStats.weeklyEnglish} بطاقة
-                </div>
-              </div>
               <div className="p-4 rounded-2xl bg-slate-900/75 border border-amber-500/25">
                 <div className="text-[11px] text-slate-400">أيام النشاط (7 أيام)</div>
                 <div className="text-xl font-extrabold text-amber-300 mt-0.5">
@@ -262,86 +251,41 @@ export function App() {
               </div>
             </section>
 
-            {/* 4 Modes Grid */}
-            <section className="space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-slate-200">أوضاع المذاكرة والحفظ المتخصصة</h2>
-                <span className="text-xs text-slate-400">اختر وضعاً لفتح أدواته أو مراجعته</span>
+            {/* Quran Card Summary */}
+            <section className="p-5 rounded-2xl bg-slate-900/75 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className={`p-3 rounded-xl border ${MODE_CONFIG.quran.badgeClass}`}>
+                  <ModeIcon mode="quran" className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-base text-white">بطاقات الاسترجاع القرآني</h3>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    إجمالي البطاقات المحفوظة: <strong className="text-white">{quranCards.length}</strong> | مستحقة الآن:{' '}
+                    <strong className="text-amber-300">{dueQuranCards.length}</strong>
+                  </p>
+                </div>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {(Object.keys(MODE_CONFIG) as StudyMode[]).map((m) => {
-                  const meta = MODE_CONFIG[m];
-                  const modeTotal = cards.filter((c) => c.mode === m).length;
-                  const modeDue = dueCards.filter((c) => c.mode === m).length;
-                  const hasHub = m === 'english' || m === 'quran';
-
-                  return (
-                    <div
-                      key={m}
-                      className={`p-5 rounded-2xl bg-slate-900/75 border transition flex flex-col justify-between gap-4 ${meta.borderClass}`}
-                    >
-                      <div className="flex items-start gap-3">
-                        <div className={`p-3 rounded-xl border ${meta.badgeClass}`}>
-                          <ModeIcon mode={m} className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <h3 className="font-bold text-base text-white">{meta.label}</h3>
-                          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                            {meta.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-between pt-3 border-t border-slate-800/80">
-                        <div className="text-xs text-slate-400">
-                          الكل: <span className="text-slate-200 font-bold">{modeTotal}</span> | مستحقة:{' '}
-                          <span className="text-amber-300 font-bold">{modeDue}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => openAddForMode(m)}
-                            className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs"
-                            title="إضافة بطاقة"
-                          >
-                            <Plus className="w-4 h-4" />
-                          </button>
-                          {hasHub ? (
-                            <button
-                              onClick={() =>
-                                setTab(m === 'english' ? 'english-hub' : 'quran-hub')
-                              }
-                              className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
-                            >
-                              دخول القسم
-                            </button>
-                          ) : (
-                            <button
-                              onClick={() => startModeReview(m)}
-                              disabled={modeDue === 0}
-                              className="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 disabled:opacity-40 text-xs font-semibold text-white transition flex items-center gap-1.5"
-                            >
-                              <Play className="w-3.5 h-3.5" />
-                              مراجعة ({modeDue})
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    setAddInitialMode('quran');
+                    setShowAddModal(true);
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white flex items-center gap-1.5"
+                >
+                  <Plus className="w-4 h-4" />
+                  إضافة آية
+                </button>
+                <button
+                  onClick={() => setTab('stats')}
+                  className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5"
+                >
+                  <BarChart3 className="w-4 h-4" />
+                  الإحصائيات
+                </button>
               </div>
             </section>
           </>
-        )}
-
-        {tab === 'english-hub' && (
-          <EnglishHub
-            cards={cards}
-            settings={settings}
-            onStartReview={startCustomReview}
-            onSaved={loadAllData}
-          />
         )}
 
         {tab === 'quran-hub' && (
@@ -389,9 +333,9 @@ export function App() {
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex items-center justify-around py-2">
         {[
           { id: 'dashboard', label: 'الرئيسية', icon: Home },
-          { id: 'english-hub', label: 'إنجليزي', icon: Languages },
-          { id: 'quran-hub', label: 'قرآن', icon: BookOpen },
+          { id: 'quran-hub', label: 'القرآن', icon: BookOpen },
           { id: 'library', label: 'المكتبة', icon: Library },
+          { id: 'stats', label: 'الإحصائيات', icon: BarChart3 },
           { id: 'settings', label: 'إعدادات', icon: Settings },
         ].map((item) => {
           const Icon = item.icon;

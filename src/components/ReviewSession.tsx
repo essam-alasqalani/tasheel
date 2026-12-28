@@ -36,9 +36,7 @@ import {
   type WordDiffItem,
 } from '../utils/textMatch';
 import { ModeBadge } from './ModeBadge';
-import { EnglishLeechDrill } from './english/EnglishLeechDrill';
 import { recordDailyActivity } from '../utils/streakTracker';
-import { getArabicPhonetic } from '../utils/englishPhonetics';
 
 export type PreferredEnglishMode = 'auto' | 'ar-to-en' | 'en-to-ar' | 'cloze' | 'dictation';
 
@@ -94,7 +92,6 @@ export function ReviewSession({
     missingPoints: string[];
   } | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
-  const [leechDrillCard, setLeechDrillCard] = useState<RecallCard | null>(null);
   const [pendingAdvanceAfterLeech, setPendingAdvanceAfterLeech] = useState(false);
   const [sessionMisses, setSessionMisses] = useState<Record<number, number>>({});
   const [quickDrillCard, setQuickDrillCard] = useState<RecallCard | null>(null);
@@ -454,9 +451,9 @@ export function ReviewSession({
                 <p dir="ltr" className="text-xl sm:text-2xl font-bold text-white leading-relaxed">
                   {c.sentence}
                 </p>
-                {getArabicPhonetic(c.sentence, c.phonetic) && (
+                {c.phonetic && (
                   <span className="px-3 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sm font-bold text-sky-300">
-                    النطق: {getArabicPhonetic(c.sentence, c.phonetic)}
+                    النطق: {c.phonetic}
                   </span>
                 )}
               </div>
@@ -546,9 +543,9 @@ export function ReviewSession({
                       <p dir="ltr" className="text-xl font-bold text-white">
                         {c.sentence}
                       </p>
-                      {getArabicPhonetic(c.sentence, c.phonetic) && (
+                      {c.phonetic && (
                         <span className="px-3 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sm font-bold text-sky-300">
-                          النطق: {getArabicPhonetic(c.sentence, c.phonetic)}
+                          النطق: {c.phonetic}
                         </span>
                       )}
                     </div>
@@ -563,7 +560,7 @@ export function ReviewSession({
                     type="button"
                     onClick={() => {
                       setPendingAdvanceAfterLeech(false);
-                      setLeechDrillCard(currentCard);
+                      setQuickDrillCard(currentCard);
                     }}
                     className="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold shrink-0"
                   >
@@ -972,30 +969,6 @@ export function ReviewSession({
         )}
       </div>
 
-      {leechDrillCard && (
-        <EnglishLeechDrill
-          card={leechDrillCard}
-          settings={settings}
-          onComplete={(updated) => {
-            onCardReviewed(updated);
-            setLeechDrillCard(null);
-            if (pendingAdvanceAfterLeech) {
-              setPendingAdvanceAfterLeech(false);
-              if (index + 1 < sessionQueue.length) setIndex((i) => i + 1);
-              else onFinishSession();
-            }
-          }}
-          onClose={() => {
-            setLeechDrillCard(null);
-            if (pendingAdvanceAfterLeech) {
-              setPendingAdvanceAfterLeech(false);
-              if (index + 1 < sessionQueue.length) setIndex((i) => i + 1);
-              else onFinishSession();
-            }
-          }}
-        />
-      )}
-
       {quickDrillCard && quickDrillCard.content.mode === 'english' && (
         (() => {
           const eng = quickDrillCard.content;
@@ -1018,17 +991,6 @@ export function ReviewSession({
                   <span className="text-sm font-extrabold text-amber-300 flex items-center gap-2">
                     <Sparkles className="w-4 h-4" /> جولة تثبيت سريعة (بعد نسيان مرتين)
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const cardRef = quickDrillCard;
-                      setQuickDrillCard(null);
-                      setLeechDrillCard(cardRef);
-                    }}
-                    className="text-xs text-indigo-300 hover:underline"
-                  >
-                    تثبيت عميق (4 خطوات)
-                  </button>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2 text-center">
@@ -1038,9 +1000,9 @@ export function ReviewSession({
 
                 <div className="p-4 rounded-xl bg-sky-950/30 border border-sky-500/30 space-y-2 text-center" dir="ltr">
                   <p className="text-xl font-extrabold text-white">{expected}</p>
-                  {getArabicPhonetic(expected, eng.phonetic) && (
+                  {eng.phonetic && (
                     <p className="text-sm text-sky-300" dir="rtl">
-                      النطق: {getArabicPhonetic(expected, eng.phonetic)}
+                      النطق: {eng.phonetic}
                     </p>
                   )}
                   <button

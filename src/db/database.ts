@@ -1,5 +1,4 @@
 import Dexie, { type Table } from 'dexie';
-import englishPack from '../data/englishPack.json';
 import quran114 from '../data/quran114.json';
 import { createNewFsrsCard } from '../engine/fsrsEngine';
 import {
@@ -186,89 +185,6 @@ export async function seedStarterDataIfEmpty(): Promise<void> {
       { name: 'لا إله إلا الله', durationMs: 1500, totalCount: 0, todayCount: 0, lastDate: today, createdAt: now },
       { name: 'أستغفر الله العظيم', durationMs: 1300, totalCount: 0, todayCount: 0, lastDate: today, createdAt: now },
     ]);
-  }
-
-  const existingEnglish = await db.cards.where('mode').equals('english').toArray();
-  const packMap = new Map(
-    (englishPack as Array<{
-      deckName: string;
-      subType: 'word' | 'chunk';
-      sentence: string;
-      targetWord?: string;
-      meaningAr: string;
-      phonetic?: string;
-      notes?: string;
-      imageUrl?: string;
-      hints?: string[];
-    }>).map((item) => [item.sentence.trim().toLowerCase(), item])
-  );
-
-  if (existingEnglish.length < 100) {
-    const existingEnKeys = new Set(
-      existingEnglish.map((c) =>
-        c.content.mode === 'english' ? c.content.sentence.trim().toLowerCase() : ''
-      )
-    );
-    const baseTime = Date.now();
-    const toInsert: Omit<RecallCard, 'id'>[] = [];
-    let idx = 0;
-    for (const [key, item] of packMap.entries()) {
-      idx++;
-      if (existingEnKeys.has(key)) continue;
-      toInsert.push({
-        mode: 'english',
-        deckName: item.deckName,
-        studied: false,
-        createdAt: baseTime + idx,
-        updatedAt: baseTime + idx,
-        fsrsCard: createNewFsrsCard(new Date(baseTime)),
-        content: {
-          mode: 'english',
-          subType: item.subType,
-          sentence: item.sentence,
-          targetWord: item.targetWord,
-          meaningAr: item.meaningAr,
-          phonetic: item.phonetic,
-          notes: item.notes,
-          imageUrl: item.imageUrl,
-          hints: item.hints,
-        },
-      });
-    }
-    if (toInsert.length > 0) {
-      await db.cards.bulkAdd(toInsert);
-    }
-  } else {
-    // Sync unstudied pack cards with updated situational Arabic, syllable phonetics, and SVGs
-    const updates: RecallCard[] = [];
-    for (const card of existingEnglish) {
-      if (card.content.mode !== 'english') continue;
-      const packItem = packMap.get(card.content.sentence.trim().toLowerCase());
-      if (!packItem) continue;
-      const needsStudiedFlag = card.studied === undefined && card.fsrsCard.reps === 0;
-      const needsContentSync =
-        card.content.meaningAr !== packItem.meaningAr ||
-        card.content.phonetic !== packItem.phonetic ||
-        card.content.imageUrl !== packItem.imageUrl;
-
-      if (needsStudiedFlag || needsContentSync) {
-        updates.push({
-          ...card,
-          studied: needsStudiedFlag ? false : (card.studied ?? true),
-          content: {
-            ...card.content,
-            meaningAr: packItem.meaningAr,
-            phonetic: packItem.phonetic,
-            notes: packItem.notes,
-            imageUrl: packItem.imageUrl,
-            hints: packItem.hints,
-          },
-        });
-      }
-    }
-    if (updates.length > 0) {
-      await db.cards.bulkPut(updates);
-    }
   }
 
   const existingSurahs = await db.surahs.toArray();

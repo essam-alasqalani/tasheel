@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   HelpCircle,
-  Languages,
   Layers,
   Link2,
   Scissors,
@@ -39,7 +38,7 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
       id: 'welcome',
       badge: 'مرحباً بك في تسهيل',
       title: 'تسهيل — رفيقك الذكي للحفظ والمراجعة',
-      subtitle: 'نظام عملي لحفظ القرآن الكريم وتثبيته + إتقان الإنجليزية بالاسترجاع النشط',
+      subtitle: 'نظام عملي لحفظ القرآن الكريم ومراجعته وتثبيته بالاسترجاع النشط',
       icon: <Sparkles className="w-5 h-5 text-emerald-300" />,
       content: (
         <div className="space-y-4">
@@ -73,9 +72,9 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
               </p>
             </div>
             <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
-              <div className="font-bold text-indigo-300">🗣️ الإنجليزية</div>
+              <div className="font-bold text-indigo-300">🔗 الربط والمراجعة</div>
               <p className="text-slate-400 leading-relaxed">
-                تعلّم الجمل الجاهزة (Chunks) بالنطق العربي، فاحص الجمل بالـ AI، وتدريب الطلاقة.
+                تثبيت الانتقال بين الآيات، معالجة الآيات والأجزاء الصعبة، ومراجعة ذكية (FSRS).
               </p>
             </div>
             <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
@@ -107,14 +106,9 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
             desc="قلب التطبيق للقرآن: السور الكاملة، الحفظ، التسميع الموزع، الآيات الصعبة، والربط الصعب."
           />
           <GuideRow
-            pill="🗣️ الإنجليزي"
-            pillClass="bg-violet-600 text-white"
-            desc="مذاكرة الكلمات والتشانكس، المراجعة المتباعدة، فاحص الجمل بالذكاء الاصطناعي، والمحادثة."
-          />
-          <GuideRow
             pill="📊 الإحصائيات"
             pillClass="bg-sky-600 text-white"
-            desc="تقارير أسبوعية وشهرية دقيقة لإنجازك في القرآن والإنجليزي ونسبة تقدمك في حفظ المصحف."
+            desc="تقارير أسبوعية وشهرية دقيقة لإنجازك في القرآن ونسبة تقدمك في حفظ المصحف."
           />
           <GuideRow
             pill="📚 المكتبة و ⚙️ الإعدادات"
@@ -300,38 +294,26 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
       ),
     },
     {
-      id: 'english-stats',
-      badge: 'الخطوة 6: الإنجليزي والإحصائيات',
-      title: 'تعلّم الإنجليزية بذكاء وتابع تقدمك الأسبوعي والشهري',
-      subtitle: 'نظام متكامل للفهم والتحدث بدون حشو نظري',
+      id: 'stats-summary',
+      badge: 'الخطوة 6: الإحصائيات والمتابعة',
+      title: 'تابع تقدمك الأسبوعي والشهري بدقة',
+      subtitle: 'اعرف عدد الآيات المحفوظة والمسمّعة وسلسلة التزامك اليومية',
       icon: <BarChart3 className="w-5 h-5 text-indigo-300" />,
       content: (
         <div className="space-y-2.5 text-xs">
-          <div className="p-3 rounded-xl bg-slate-950/75 border border-slate-800 space-y-1.5">
-            <div className="font-bold text-indigo-300 flex items-center gap-1.5">
-              <Languages className="w-4 h-4" /> قسم الإنجليزي
-            </div>
-            <ul className="space-y-1 text-slate-300 list-disc list-inside leading-relaxed">
-              <li>
-                <strong>المذاكرة:</strong> تشرح لك الموقف بالمصري مع النطق العربي، وتثبتها بالكتابة 3 مرات.
-              </li>
-              <li>
-                <strong>المراجعة الذكية:</strong> 70% عربي ← إنجليزي (لتستخدمها في الكلام)، 20% إنجليزي ← عربي، 10% إكمال جمل.
-              </li>
-              <li>
-                <strong>فاحص الجمل بالـ AI:</strong> اكتب أي جملة في بالك وسيخبرك ماذا سيفهم الأجنبي، يصححها لك، ويسجّل أخطاءك المتكررة لتتجاوزها.
-              </li>
-            </ul>
-          </div>
-
           <div className="p-3 rounded-xl bg-slate-950/75 border border-slate-800 space-y-1">
             <div className="font-bold text-sky-300 flex items-center gap-1.5">
               <BarChart3 className="w-4 h-4" /> صفحة الإحصائيات
             </div>
             <p className="text-slate-300 leading-relaxed">
               تعرض لك رسماً بيانياً يومياً لأداء آخر <strong>7 أيام</strong> أو آخر{' '}
-              <strong>30 يوماً</strong> مع مقارنة بالفترة السابقة، وإجمالي الآيات المحفوظة من المصحف.
+              <strong>30 يوماً</strong> مع مقارنة بالفترة السابقة، وإجمالي الآيات المحفوظة من
+              المصحف (من 6236 آية) والسور المكتملة.
             </p>
+          </div>
+          <div className="p-3 rounded-xl bg-slate-950/75 border border-emerald-500/30 text-emerald-200">
+            نصيحة: استخدم زر <strong>؟ جولة الأزرار</strong> داخل قسم القرآن إذا أردت رؤية شرح كل
+            زر في مكانه.
           </div>
         </div>
       ),
