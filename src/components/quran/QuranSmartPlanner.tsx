@@ -28,6 +28,7 @@ interface QuranSmartPlannerProps {
   onGoMultiSurahRecite: (slices: MultiSurahSlice[]) => void;
   onGoMemorizeSurah: (surah: QuranSurahDeck) => void;
   onPhaseTimeUp?: (endedPhase: 0 | 1 | 2, nextPhase: 0 | 1 | 2 | null) => void;
+  onEndSession?: () => void;
 }
 
 interface SelectedPlannerModes {
@@ -82,6 +83,7 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
       onGoMultiSurahRecite,
       onGoMemorizeSurah,
       onPhaseTimeUp,
+      onEndSession,
     },
     ref
   ) {
@@ -387,6 +389,14 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
 
     const currentPhaseObj = phases.find((p) => p.id === activePhase);
 
+    useEffect(() => {
+      if (activePhase !== null && !currentPhaseObj) {
+        setActivePhase(null);
+        setSecondsLeft(0);
+        setPaused(false);
+      }
+    }, [activePhase, currentPhaseObj]);
+
     return (
       <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 border border-emerald-500/30 rounded-2xl p-5 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -547,6 +557,18 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
                 className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white"
               >
                 افتح القسم الآن
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActivePhase(null);
+                  setSecondsLeft(0);
+                  setPaused(false);
+                  onEndSession?.();
+                }}
+                className="px-3.5 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 text-rose-300 border border-rose-500/40 text-xs font-bold"
+              >
+                إنهاء الجلسة
               </button>
             </div>
           </div>

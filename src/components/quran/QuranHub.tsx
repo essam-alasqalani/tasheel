@@ -672,6 +672,9 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
         surahs={surahs}
         hardAyahs={hardAyahs}
         onGoHardAyahs={() => setSubTab('hard')}
+        onEndSession={() => {
+          setShowSessionSummaryModal(true);
+        }}
         onPhaseTimeUp={(ended, next) => {
           if (next === null) {
             setShowSessionSummaryModal(true);
