@@ -12,6 +12,7 @@ import {
   Plus,
   Settings,
   Sparkles,
+  User as UserIcon,
 } from 'lucide-react';
 import { AddCardModal } from './components/AddCardModal';
 import {
@@ -106,8 +107,19 @@ export function App() {
   useEffect(() => {
     getCloudUser().then(setAuthUser).catch(() => {});
     const client = getSupabaseClient();
-    const sub = client?.auth.onAuthStateChange((_evt, session) => {
-      setAuthUser(session?.user ?? null);
+    const sub = client?.auth.onAuthStateChange((evt, session) => {
+      const nextUser = session?.user ?? null;
+      setAuthUser(nextUser);
+      if (nextUser && (evt === 'SIGNED_IN' || evt === 'INITIAL_SESSION')) {
+        if (window.location.hash.includes('access_token') || window.location.search.includes('code=')) {
+          window.history.replaceState({}, '', window.location.pathname);
+        }
+        smartInitialCloudSync()
+          .then((res) => {
+            if (res === 'pulled') loadAllData();
+          })
+          .catch(() => {});
+      }
     });
 
     loadAllData().then(() => {
@@ -196,10 +208,10 @@ export function App() {
     <div className="min-h-screen bg-slate-950 text-slate-100 pb-24 md:pb-10 touch-manipulation">
       {/* Header */}
       <header className="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
-        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
           <button
             onClick={() => setTab('dashboard')}
-            className="flex items-center gap-2.5 text-right"
+            className="flex items-center gap-2 text-right shrink-0"
           >
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
               <Brain className="w-5 h-5 text-white" />
@@ -213,7 +225,7 @@ export function App() {
           </button>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1 bg-slate-900/90 border border-slate-800 p-1 rounded-xl">
+          <nav className="hidden lg:flex items-center gap-1 bg-slate-900/90 border border-slate-800 p-1 rounded-xl shrink-0">
             {[
               { id: 'dashboard', label: 'الرئيسية', icon: Home },
               { id: 'quran-hub', label: 'القرآن والذكر', icon: BookOpen },
@@ -238,7 +250,7 @@ export function App() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <OnboardingHelpButton onClick={() => setShowOnboarding(true)} />
             {authUser ? (
               <button
@@ -293,13 +305,32 @@ export function App() {
       <main className="max-w-5xl mx-auto px-4 py-6 space-y-6">
         {tab === 'dashboard' && (
           <>
-            {!authUser && (
+            {authUser ? (
+              <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-emerald-200">
+                  مرحباً{' '}
+                  <strong>
+                    {(authUser.user_metadata?.full_name as string | undefined)?.trim() ||
+                      authUser.email?.split('@')[0]}
+                  </strong>{' '}
+                  — حسابك متصل ومزامَن مع السحابة ✓
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setTab('profile')}
+                  className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white flex items-center gap-1.5"
+                >
+                  <UserIcon className="w-3.5 h-3.5" />
+                  الملف الشخصي
+                </button>
+              </div>
+            ) : (
               <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs text-amber-200">
                   أنت تتصفح كزائر — <strong>سجّل الدخول</strong> لحفظ تقدمك ومزامنته بين الموبايل
                   والكمبيوتر.
                 </p>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => {
@@ -405,7 +436,7 @@ export function App() {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   onClick={() => {
                     setAddInitialMode('quran');
@@ -505,14 +536,16 @@ export function App() {
         )}
       </main>
 
-      {/* Mobile Bottom Nav */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex items-center justify-around py-2">
+      {/* Mobile / Tablet Bottom Nav */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex items-center justify-around py-2">
         {[
           { id: 'dashboard', label: 'الرئيسية', icon: Home },
           { id: 'quran-hub', label: 'القرآن', icon: BookOpen },
-          { id: 'library', label: 'المكتبة', icon: Library },
           { id: 'stats', label: 'الإحصائيات', icon: BarChart3 },
           { id: 'settings', label: 'إعدادات', icon: Settings },
+          authUser
+            ? { id: 'profile', label: 'حسابي', icon: UserIcon }
+            : { id: 'auth', label: 'دخول', icon: LogIn },
         ].map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
