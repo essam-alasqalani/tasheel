@@ -89,40 +89,6 @@ export async function seedStarterDataIfEmpty(): Promise<void> {
     const now = Date.now();
     const starterCards: Omit<RecallCard, 'id'>[] = [
       {
-        mode: 'english',
-        deckName: 'تشانكس يومية',
-        createdAt: now,
-        updatedAt: now,
-        fsrsCard: createNewFsrsCard(new Date(now)),
-        content: {
-          mode: 'english',
-          subType: 'chunk',
-          sentence: 'To make a long story short',
-          meaningAr: 'وباختصار شديد / خلاصة القول',
-          hints: ['تستخدم لاختصار قصة طويلة', 'تبدأ بـ To make a long...'],
-        },
-      },
-      {
-        mode: 'english',
-        deckName: 'كلمات أساسية',
-        createdAt: now,
-        updatedAt: now,
-        fsrsCard: createNewFsrsCard(new Date(now)),
-        content: {
-          mode: 'english',
-          subType: 'word',
-          sentence: 'Resilient',
-          targetWord: 'Resilient',
-          meaningAr: 'مرن / قادر على التعافي بسرعة',
-          phonetic: '/rɪˈzɪl.jənt/',
-          examples: [
-            'She is remarkably resilient in the face of adversity.',
-            'Resilient systems recover quickly from failures.',
-          ],
-          hints: ['صفة تعني القدرة على النهوض بعد الصعوبات', 'تبدأ بحرف R'],
-        },
-      },
-      {
         mode: 'quran',
         deckName: 'جزء عمّ',
         createdAt: now,
@@ -136,39 +102,6 @@ export async function seedStarterDataIfEmpty(): Promise<void> {
             'وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ',
           tafsirHint: 'أربعة شروط للنجاة من الخسران: الإيمان، العمل الصالح، التواصي بالحق، التواصي بالصبر.',
           hints: ['تبدأ بالقسم بالزمان', 'تختم بالتواصي بالحق والصبر'],
-        },
-      },
-      {
-        mode: 'programming',
-        deckName: 'JavaScript & React',
-        createdAt: now,
-        updatedAt: now,
-        fsrsCard: createNewFsrsCard(new Date(now)),
-        content: {
-          mode: 'programming',
-          prompt: 'ما الفرق بين useMemo و useCallback في React؟',
-          language: 'tsx',
-          codeSnippet: `const memoizedValue = useMemo(() => compute(a, b), [a, b]);\nconst memoizedFn = useCallback(() => doSomething(a), [a]);`,
-          explanation:
-            'useMemo تحفظ قيمة ناتجة عن دالة، بينما useCallback تحفظ مرجع الدالة نفسها لمنع إعادة إنشائها في كل render.',
-          pitfall: 'الإفراط في استخدامهما دون قياس الأداء قد يزيد استهلاك الذاكرة بلا فائدة.',
-          hints: ['واحدة تحفظ قيمة والأخرى تحفظ دالة'],
-        },
-      },
-      {
-        mode: 'general',
-        deckName: 'علوم التعلم',
-        createdAt: now,
-        updatedAt: now,
-        fsrsCard: createNewFsrsCard(new Date(now)),
-        content: {
-          mode: 'general',
-          question: 'ما هو الاسترجاع النشط (Active Recall) ولماذا يتفوق على إعادة القراءة؟',
-          answer:
-            'هو إجبار الدماغ على استخراج المعلومة من الذاكرة دون النظر للمصدر، مما يقوي المسارات العصبية ويقلل وهم الإتقان.',
-          keyPoints: 'اختبار النفس، تغذية راجعة فورية، FSRS',
-          source: 'Make It Stick',
-          hints: ['يعتمد على اختبار نفسك بدلاً من القراءة السلبية'],
         },
       },
     ];

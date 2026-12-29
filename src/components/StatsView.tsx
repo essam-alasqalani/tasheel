@@ -18,7 +18,6 @@ import {
   type QuranSurahDeck,
   type RecallCard,
   type ReviewHistoryLog,
-  type StudyMode,
 } from '../types/recall';
 import {
   getBestStreakDays,
@@ -138,7 +137,7 @@ export function StatsView({ cards, logs, settings }: StatsViewProps) {
             إحصائيات الأداء والتقدم الدقيقة
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            متابعة نشاط القرآن والإنجليزي والالتزام اليومي مقارنة بالفترة السابقة
+            متابعة نشاط حفظ ومراجعة القرآن الكريم والالتزام اليومي مقارنة بالفترة السابقة
           </p>
         </div>
 
@@ -178,13 +177,13 @@ export function StatsView({ cards, logs, settings }: StatsViewProps) {
         />
         <StatCard
           icon={<Brain className="w-5 h-5 text-indigo-400" />}
-          label={period === 'week' ? 'نشاط الإنجليزي (أسبوعي)' : 'نشاط الإنجليزي (شهري)'}
-          value={`${periodStats.totalEnglish} عنصر`}
-          sub={
+          label="دقة التذكر في المراجعة"
+          value={
             cardStats.periodAccuracy !== null
-              ? `دقة التذكر: ${cardStats.periodAccuracy}%`
-              : `متوسط الذاكرة: ${cardStats.avgRetention}%`
+              ? `${cardStats.periodAccuracy}%`
+              : `${cardStats.avgRetention}%`
           }
+          sub={`بطاقات مستحقة الآن: ${cardStats.dueCount}`}
         />
         <StatCard
           icon={<Calendar className="w-5 h-5 text-amber-400" />}
@@ -212,18 +211,8 @@ export function StatsView({ cards, logs, settings }: StatsViewProps) {
             <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-1">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block" />
-                قرآن
+                إنجاز القرآن اليومي (حفظ وتسميع)
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-indigo-500 inline-block" />
-                إنجليزي
-              </span>
-              {periodStats.totalOther > 0 && (
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block" />
-                  أخرى
-                </span>
-              )}
             </div>
           </div>
 
@@ -345,38 +334,33 @@ export function StatsView({ cards, logs, settings }: StatsViewProps) {
         </div>
       </div>
 
-      {/* Per-mode breakdown */}
+      {/* Quran Cards Summary */}
       <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-slate-200">توزيع بطاقات المراجعة ({cards.length})</h3>
+          <h3 className="text-sm font-bold text-slate-200">بطاقات الاسترجاع القرآني</h3>
           <span className="text-xs text-slate-400">مستحقة الآن: {cardStats.dueCount}</span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {(Object.keys(MODE_CONFIG) as StudyMode[]).map((m) => {
-            const meta = MODE_CONFIG[m];
-            const modeCards = cards.filter((c) => c.mode === m);
-            const modeDue = modeCards.filter((c) => isCardDue(c.fsrsCard, now)).length;
-            return (
-              <div
-                key={m}
-                className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between"
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`p-2.5 rounded-xl border ${meta.badgeClass}`}>
-                    <ModeIcon mode={m} className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-sm text-white">{meta.label}</div>
-                    <div className="text-xs text-slate-400">{modeCards.length} بطاقة</div>
-                  </div>
+        {(() => {
+          const meta = MODE_CONFIG.quran;
+          const modeCards = cards.filter((c) => c.mode === 'quran');
+          const modeDue = modeCards.filter((c) => isCardDue(c.fsrsCard, now)).length;
+          return (
+            <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className={`p-2.5 rounded-xl border ${meta.badgeClass}`}>
+                  <ModeIcon mode="quran" className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">
-                  {modeDue} مستحقة
-                </span>
+                <div>
+                  <div className="font-bold text-sm text-white">{meta.label}</div>
+                  <div className="text-xs text-slate-400">{modeCards.length} بطاقة</div>
+                </div>
               </div>
-            );
-          })}
-        </div>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">
+                {modeDue} مستحقة
+              </span>
+            </div>
+          );
+        })()}
       </div>
     </div>
   );
