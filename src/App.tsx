@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
 import {
   BarChart3,
   BookOpen,
@@ -6,12 +7,19 @@ import {
   Flame,
   Home,
   Library,
+  LogIn,
   Play,
   Plus,
   Settings,
   Sparkles,
 } from 'lucide-react';
 import { AddCardModal } from './components/AddCardModal';
+import {
+  AuthPages,
+  GuestSyncWarningModal,
+  type AuthMode,
+} from './components/auth/AuthPages';
+import { ProfileView } from './components/auth/ProfileView';
 import { CardLibraryView } from './components/CardLibraryView';
 import { ModeIcon } from './components/ModeBadge';
 import { OnboardingHelpButton, OnboardingModal } from './components/OnboardingModal';
@@ -22,6 +30,8 @@ import { StatsView } from './components/StatsView';
 import { db, getSettings, seedStarterDataIfEmpty } from './db/database';
 import { getReviewedTodayCount, isRecallCardDue } from './engine/fsrsEngine';
 import {
+  getCloudUser,
+  getSupabaseClient,
   pushCloudSync,
   scheduleAutoSync,
   smartInitialCloudSync,
@@ -42,7 +52,9 @@ type ActiveTab =
   | 'review'
   | 'library'
   | 'stats'
-  | 'settings';
+  | 'settings'
+  | 'auth'
+  | 'profile';
 
 export function App() {
   const [tab, setTab] = useState<ActiveTab>('dashboard');
@@ -56,6 +68,11 @@ export function App() {
     useState<PreferredEnglishMode>('auto');
   const [showAddModal, setShowAddModal] = useState(false);
   const [addInitialMode, setAddInitialMode] = useState<StudyMode>('quran');
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authMode, setAuthMode] = useState<AuthMode>('login');
+  const [guestAcked, setGuestAcked] = useState(false);
+  const [showGuestWarning, setShowGuestWarning] = useState(false);
+  const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
   const [showOnboarding, setShowOnboarding] = useState(() => {
     try {
       return localStorage.getItem('tasheel_onboarding_seen_v1') !== '1';
@@ -87,6 +104,12 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    getCloudUser().then(setAuthUser).catch(() => {});
+    const client = getSupabaseClient();
+    const sub = client?.auth.onAuthStateChange((_evt, session) => {
+      setAuthUser(session?.user ?? null);
+    });
+
     loadAllData().then(() => {
       smartInitialCloudSync()
         .then((res) => {
@@ -94,6 +117,10 @@ export function App() {
         })
         .catch(() => {});
     });
+
+    return () => {
+      sub?.data.subscription.unsubscribe();
+    };
   }, [loadAllData]);
 
   useEffect(() => {
@@ -116,14 +143,33 @@ export function App() {
   const reviewedToday = useMemo(() => getReviewedTodayCount(logs, now), [logs]);
   const streakStats = useMemo(() => getStreakAndWeeklyStats(), [cards, logs]);
 
+  const requireAuthOrGuest = (action: () => void) => {
+    if (authUser || guestAcked) {
+      action();
+      return;
+    }
+    setPendingAction(() => action);
+    setShowGuestWarning(true);
+  };
+
+  const navigateTab = (nextTab: ActiveTab) => {
+    if (nextTab === 'quran-hub' || nextTab === 'review') {
+      requireAuthOrGuest(() => setTab(nextTab));
+      return;
+    }
+    setTab(nextTab);
+  };
+
   const startModeReview = (mode: StudyMode) => {
-    const target = dueCards
-      .filter((c) => c.mode === mode)
-      .sort((a, b) => new Date(a.fsrsCard.due).getTime() - new Date(b.fsrsCard.due).getTime())
-      .slice(0, settings.dailyReviewLimit || 50);
-    setPreferredEnglishMode('auto');
-    setReviewQueue(target);
-    setTab('review');
+    requireAuthOrGuest(() => {
+      const target = dueCards
+        .filter((c) => c.mode === mode)
+        .sort((a, b) => new Date(a.fsrsCard.due).getTime() - new Date(b.fsrsCard.due).getTime())
+        .slice(0, settings.dailyReviewLimit || 50);
+      setPreferredEnglishMode('auto');
+      setReviewQueue(target);
+      setTab('review');
+    });
   };
 
   const startCustomReview = (
@@ -180,7 +226,7 @@ export function App() {
               return (
                 <button
                   key={item.id}
-                  onClick={() => setTab(item.id as ActiveTab)}
+                  onClick={() => navigateTab(item.id as ActiveTab)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
                     active ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
                   }`}
@@ -194,12 +240,50 @@ export function App() {
 
           <div className="flex items-center gap-2">
             <OnboardingHelpButton onClick={() => setShowOnboarding(true)} />
+            {authUser ? (
+              <button
+                type="button"
+                onClick={() => setTab('profile')}
+                className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-2 transition ${
+                  tab === 'profile'
+                    ? 'bg-emerald-600 text-white border-emerald-500'
+                    : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-800'
+                }`}
+                title="الملف الشخصي"
+              >
+                <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-[10px] font-extrabold text-white">
+                  {(
+                    (authUser.user_metadata?.full_name as string | undefined)?.trim() ||
+                    authUser.email ||
+                    'ت'
+                  )
+                    .slice(0, 2)
+                    .toUpperCase()}
+                </span>
+                <span className="hidden sm:inline max-w-[90px] truncate">
+                  {(authUser.user_metadata?.full_name as string | undefined)?.trim() ||
+                    authUser.email?.split('@')[0]}
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMode('login');
+                  setTab('auth');
+                }}
+                className="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold flex items-center gap-1.5 transition"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>دخول</span>
+              </button>
+            )}
             <button
-              onClick={() => setShowAddModal(true)}
-              className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 shadow-lg shadow-indigo-600/25 transition"
+              onClick={() => requireAuthOrGuest(() => setShowAddModal(true))}
+              className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white flex items-center gap-1 shadow-lg shadow-indigo-600/25 transition"
             >
               <Plus className="w-4 h-4" />
-              <span>إضافة بطاقة</span>
+              <span className="hidden sm:inline">إضافة</span>
             </button>
           </div>
         </div>
@@ -209,6 +293,36 @@ export function App() {
       <main className="max-w-5xl mx-auto px-4 py-6 space-y-6">
         {tab === 'dashboard' && (
           <>
+            {!authUser && (
+              <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-amber-200">
+                  أنت تتصفح كزائر — <strong>سجّل الدخول</strong> لحفظ تقدمك ومزامنته بين الموبايل
+                  والكمبيوتر.
+                </p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthMode('login');
+                      setTab('auth');
+                    }}
+                    className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white"
+                  >
+                    تسجيل الدخول
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthMode('register');
+                      setTab('auth');
+                    }}
+                    className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white"
+                  >
+                    حساب جديد
+                  </button>
+                </div>
+              </div>
+            )}
             {/* Hero */}
             <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/30 p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
@@ -234,7 +348,7 @@ export function App() {
 
                 <div className="flex flex-col sm:flex-row gap-2 shrink-0">
                   <button
-                    onClick={() => setTab('quran-hub')}
+                    onClick={() => navigateTab('quran-hub')}
                     className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-extrabold text-sm text-white flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/30 transition"
                   >
                     <BookOpen className="w-4 h-4" />
@@ -353,6 +467,42 @@ export function App() {
             onDataImported={loadAllData}
           />
         )}
+
+        {tab === 'auth' && (
+          <AuthPages
+            key={authMode}
+            initialMode={authMode}
+            onSuccess={async (user, syncAction) => {
+              setAuthUser(user);
+              if (syncAction === 'pulled') {
+                await loadAllData();
+              }
+              if (pendingAction) {
+                const act = pendingAction;
+                setPendingAction(null);
+                act();
+              } else {
+                setTab('dashboard');
+              }
+            }}
+            onCancel={() => {
+              setPendingAction(null);
+              setTab('dashboard');
+            }}
+          />
+        )}
+
+        {tab === 'profile' && authUser && (
+          <ProfileView
+            user={authUser}
+            onUserUpdated={setAuthUser}
+            onDataSynced={loadAllData}
+            onSignedOut={() => {
+              setAuthUser(null);
+              setTab('dashboard');
+            }}
+          />
+        )}
       </main>
 
       {/* Mobile Bottom Nav */}
@@ -369,7 +519,7 @@ export function App() {
           return (
             <button
               key={item.id}
-              onClick={() => setTab(item.id as ActiveTab)}
+              onClick={() => navigateTab(item.id as ActiveTab)}
               className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold ${
                 active ? 'text-indigo-400' : 'text-slate-400'
               }`}
@@ -391,6 +541,28 @@ export function App() {
       )}
 
       <OnboardingModal isOpen={showOnboarding} onClose={handleCloseOnboarding} />
+
+      <GuestSyncWarningModal
+        isOpen={showGuestWarning}
+        onGoAuth={(mode) => {
+          setShowGuestWarning(false);
+          setAuthMode(mode);
+          setTab('auth');
+        }}
+        onContinueAsGuest={() => {
+          setGuestAcked(true);
+          setShowGuestWarning(false);
+          if (pendingAction) {
+            const act = pendingAction;
+            setPendingAction(null);
+            act();
+          }
+        }}
+        onClose={() => {
+          setShowGuestWarning(false);
+          setPendingAction(null);
+        }}
+      />
     </div>
   );
 }
