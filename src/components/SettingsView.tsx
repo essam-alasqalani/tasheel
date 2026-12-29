@@ -1,6 +1,17 @@
-import { useRef, useState } from 'react';
-import { Download, KeyRound, Save, Sliders, Upload } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
+import { Cloud, Download, KeyRound, LogOut, RefreshCw, Save, Sliders, Upload } from 'lucide-react';
 import { exportBackupJSON, importBackupJSON, saveSettings } from '../db/database';
+import {
+  getCloudUser,
+  getLastCloudSyncAt,
+  getSupabaseClient,
+  getSupabaseConfig,
+  pullCloudSync,
+  pushCloudSync,
+  saveLocalSupabaseConfig,
+  smartInitialCloudSync,
+} from '../services/supabaseSync';
 import type { AppSettings } from '../types/recall';
 
 interface SettingsViewProps {
@@ -22,6 +33,98 @@ export function SettingsView({
   const [speechRate, setSpeechRate] = useState(settings.speechRate);
   const [statusMsg, setStatusMsg] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const initialSb = getSupabaseConfig();
+  const [sbUrl, setSbUrl] = useState(initialSb.url);
+  const [sbAnonKey, setSbAnonKey] = useState(initialSb.anonKey);
+  const [cloudUser, setCloudUser] = useState<User | null>(null);
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [cloudBusy, setCloudBusy] = useState(false);
+  const [cloudMsg, setCloudMsg] = useState('');
+  const [lastSyncAt, setLastSyncAt] = useState<number | null>(() => getLastCloudSyncAt());
+
+  useEffect(() => {
+    getCloudUser().then(setCloudUser);
+  }, []);
+
+  const handleSaveSupabaseKeys = () => {
+    saveLocalSupabaseConfig(sbUrl, sbAnonKey);
+    setCloudMsg('تم حفظ مفاتيح Supabase على هذا الجهاز.');
+  };
+
+  const handleCloudAuth = async (mode: 'signin' | 'signup') => {
+    const client = getSupabaseClient();
+    if (!client) {
+      setCloudMsg('أدخل رابط Supabase ومفتاح Anon Key أولاً.');
+      return;
+    }
+    if (!authEmail.trim() || authPassword.length < 6) {
+      setCloudMsg('اكتب البريد الإلكتروني وكلمة مرور (6 أحرف على الأقل).');
+      return;
+    }
+    setCloudBusy(true);
+    setCloudMsg('');
+    try {
+      const res =
+        mode === 'signin'
+          ? await client.auth.signInWithPassword({
+              email: authEmail.trim(),
+              password: authPassword,
+            })
+          : await client.auth.signUp({
+              email: authEmail.trim(),
+              password: authPassword,
+            });
+      if (res.error) {
+        setCloudMsg(res.error.message);
+      } else if (res.data.user) {
+        setCloudUser(res.data.user);
+        const action = await smartInitialCloudSync();
+        setLastSyncAt(getLastCloudSyncAt());
+        if (action === 'pulled') {
+          onDataImported();
+          setCloudMsg('✓ تم تسجيل الدخول واسترجاع تقدمك من السحابة!');
+        } else if (action === 'pushed') {
+          setCloudMsg('✓ تم تسجيل الدخول ورفع تقدمك الحالي إلى السحابة!');
+        } else {
+          setCloudMsg('✓ تم تسجيل الدخول بنجاح.');
+        }
+      }
+    } finally {
+      setCloudBusy(false);
+    }
+  };
+
+  const handleCloudPush = async () => {
+    setCloudBusy(true);
+    const res = await pushCloudSync();
+    setLastSyncAt(getLastCloudSyncAt());
+    setCloudMsg(res.ok ? '✓ تم رفع أحدث تقدم إلى السحابة.' : res.error || 'تعذّر الرفع.');
+    setCloudBusy(false);
+  };
+
+  const handleCloudPull = async () => {
+    setCloudBusy(true);
+    const res = await pullCloudSync();
+    setLastSyncAt(getLastCloudSyncAt());
+    if (res.ok && res.hasData) {
+      onDataImported();
+      setCloudMsg('✓ تم استرجاع التقدم من السحابة بنجاح.');
+    } else if (res.ok) {
+      setCloudMsg('لا توجد بيانات محفوظة في السحابة بعد.');
+    } else {
+      setCloudMsg(res.error || 'تعذّر الاسترجاع.');
+    }
+    setCloudBusy(false);
+  };
+
+  const handleCloudSignOut = async () => {
+    const client = getSupabaseClient();
+    if (client) await client.auth.signOut();
+    setCloudUser(null);
+    setCloudMsg('تم تسجيل الخروج.');
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,6 +172,147 @@ export function SettingsView({
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
+      <div className="bg-slate-900/70 border border-emerald-500/30 rounded-2xl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div className="flex items-center gap-2">
+            <Cloud className="w-5 h-5 text-emerald-400" />
+            <h2 className="text-base font-extrabold text-white">
+              المزامنة السحابية بين الموبايل والكمبيوتر
+            </h2>
+          </div>
+          {cloudUser && (
+            <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
+              متصل ✓
+            </span>
+          )}
+        </div>
+
+        {!initialSb.fromEnv && (
+          <div className="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2.5">
+            <div className="text-xs font-bold text-amber-300">
+              إعداد اتصال Supabase (مرة واحدة أو عبر ملف .env)
+            </div>
+            <div className="grid grid-cols-1 gap-2">
+              <input
+                type="text"
+                value={sbUrl}
+                onChange={(e) => setSbUrl(e.target.value)}
+                placeholder="Project URL (https://xxxx.supabase.co)"
+                dir="ltr"
+                className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"
+              />
+              <input
+                type="password"
+                value={sbAnonKey}
+                onChange={(e) => setSbAnonKey(e.target.value)}
+                placeholder="Anon Public Key"
+                dir="ltr"
+                className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={handleSaveSupabaseKeys}
+              className="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white"
+            >
+              حفظ مفاتيح الاتصال
+            </button>
+          </div>
+        )}
+
+        {cloudUser ? (
+          <div className="space-y-3">
+            <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div className="text-slate-400">الحساب المسجّل:</div>
+                <div className="font-bold text-white" dir="ltr">
+                  {cloudUser.email}
+                </div>
+              </div>
+              {lastSyncAt && (
+                <div className="text-[11px] text-emerald-300">
+                  آخر مزامنة: {new Date(lastSyncAt).toLocaleTimeString('ar-EG')}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={cloudBusy}
+                onClick={handleCloudPush}
+                className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-xs font-extrabold text-white flex items-center justify-center gap-1.5"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${cloudBusy ? 'animate-spin' : ''}`} />
+                رفع التقدم الآن
+              </button>
+              <button
+                type="button"
+                disabled={cloudBusy}
+                onClick={handleCloudPull}
+                className="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-xs font-extrabold text-white flex items-center justify-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                استرجاع من السحابة
+              </button>
+              <button
+                type="button"
+                onClick={handleCloudSignOut}
+                className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-xs font-bold text-slate-300 flex items-center gap-1"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                خروج
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <p className="text-xs text-slate-400">
+              سجّل دخول بنفس الحساب على الموبايل والكمبيوتر لتتم مزامنة حفظك وتسميعك والآيات الصعبة
+              تلقائياً بين الجهازين.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                type="email"
+                value={authEmail}
+                onChange={(e) => setAuthEmail(e.target.value)}
+                placeholder="البريد الإلكتروني"
+                dir="ltr"
+                className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white"
+              />
+              <input
+                type="password"
+                value={authPassword}
+                onChange={(e) => setAuthPassword(e.target.value)}
+                placeholder="كلمة المرور (6+ أحرف)"
+                dir="ltr"
+                className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white"
+              />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={cloudBusy}
+                onClick={() => handleCloudAuth('signin')}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-xs font-extrabold text-white"
+              >
+                تسجيل الدخول
+              </button>
+              <button
+                type="button"
+                disabled={cloudBusy}
+                onClick={() => handleCloudAuth('signup')}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-xs font-extrabold text-white"
+              >
+                إنشاء حساب جديد
+              </button>
+            </div>
+          </div>
+        )}
+
+        {cloudMsg && <p className="text-xs font-bold text-emerald-300 text-center">{cloudMsg}</p>}
+      </div>
+
       <form
         onSubmit={handleSave}
         className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 space-y-5"

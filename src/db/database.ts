@@ -233,7 +233,24 @@ export async function importBackupJSON(jsonString: string): Promise<{ importedCa
       await db.dhikrs.bulkAdd(parsed.dhikrs.map((d: DhikrItem) => ({ ...d, id: undefined })));
     }
     if (Array.isArray(parsed.surahs)) {
-      await db.surahs.bulkAdd(parsed.surahs.map((s: QuranSurahDeck) => ({ ...s, id: undefined })));
+      const existing = await db.surahs.toArray();
+      const byNum = new Map(existing.filter((s) => s.surahNumber).map((s) => [s.surahNumber!, s]));
+      const byName = new Map(existing.map((s) => [s.name, s]));
+      for (const s of parsed.surahs as QuranSurahDeck[]) {
+        const match = (s.surahNumber ? byNum.get(s.surahNumber) : undefined) || byName.get(s.name);
+        if (match?.id) {
+          await db.surahs.update(match.id, {
+            currentIndex: s.currentIndex,
+            reciteIndex: s.reciteIndex,
+            targetEndIndex: s.targetEndIndex,
+            memorizedIndices: s.memorizedIndices || [],
+            isMemorizedFull: s.isMemorizedFull,
+            lastRecitedAt: s.lastRecitedAt,
+          });
+        } else {
+          await db.surahs.add({ ...s, id: undefined });
+        }
+      }
     }
   });
 

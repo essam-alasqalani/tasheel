@@ -21,6 +21,11 @@ import { SettingsView } from './components/SettingsView';
 import { StatsView } from './components/StatsView';
 import { db, getSettings, seedStarterDataIfEmpty } from './db/database';
 import { getReviewedTodayCount, isRecallCardDue } from './engine/fsrsEngine';
+import {
+  pushCloudSync,
+  scheduleAutoSync,
+  smartInitialCloudSync,
+} from './services/supabaseSync';
 import { getStreakAndWeeklyStats } from './utils/streakTracker';
 import {
   DEFAULT_SETTINGS,
@@ -82,7 +87,28 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    loadAllData();
+    loadAllData().then(() => {
+      smartInitialCloudSync()
+        .then((res) => {
+          if (res === 'pulled') loadAllData();
+        })
+        .catch(() => {});
+    });
+  }, [loadAllData]);
+
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') {
+        pushCloudSync().catch(() => {});
+      }
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => document.removeEventListener('visibilitychange', onHide);
+  }, []);
+
+  const handleDataChanged = useCallback(async () => {
+    await loadAllData();
+    scheduleAutoSync();
   }, [loadAllData]);
 
   const now = new Date();
@@ -292,7 +318,7 @@ export function App() {
           <QuranHub
             cards={cards}
             onStartReview={startCustomReview}
-            onSaved={loadAllData}
+            onSaved={handleDataChanged}
           />
         )}
 
@@ -301,9 +327,9 @@ export function App() {
             queue={reviewQueue}
             settings={settings}
             preferredEnglishMode={preferredEnglishMode}
-            onCardReviewed={loadAllData}
+            onCardReviewed={handleDataChanged}
             onFinishSession={() => {
-              loadAllData();
+              handleDataChanged();
               setTab('dashboard');
             }}
           />
