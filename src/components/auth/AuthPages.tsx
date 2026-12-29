@@ -623,16 +623,19 @@ export function GuestSyncWarningModal({
           <div>
             <h3 className="text-base font-extrabold text-white">لم تسجّل الدخول بعد</h3>
             <p className="text-xs text-amber-300 font-semibold">
-              تقدمك لن يُحفظ على السحابة إذا واصلت كزائر
+              تقدمك لن يُحفظ إذا واصلت كزائر
             </p>
           </div>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          للحفاظ على كل ما تحفظه وتسمّعه والآيات الصعبة ومزامنتها بين الموبايل والكمبيوتر، يُفضّل
-          تسجيل الدخول أو إنشاء حساب مجاني الآن. إذا اخترت المتابعة كزائر فلن يُحفظ تقدمك على
-          السحابة وقد يضيع عند مسح المتصفح أو تغيير الجهاز.
-        </p>
+        <div className="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+          <p className="text-slate-200">
+            للحفاظ على كل ما تحفظه وتسمّعه، يُفضّل تسجيل الدخول أو إنشاء حساب.
+          </p>
+          <p className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs leading-relaxed">
+            إذا اخترت المتابعة كزائر فلن يُحفظ تقدمك، وقد يضيع عند مسح المتصفح أو تغيير الجهاز.
+          </p>
+        </div>
 
         <div className="space-y-2 pt-1">
           <button
@@ -655,7 +658,7 @@ export function GuestSyncWarningModal({
               onClick={onContinueAsGuest}
               className="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300"
             >
-              متابعة كزائر (بدون حفظ سحابي)
+              متابعة كزائر
             </button>
             <button
               type="button"
