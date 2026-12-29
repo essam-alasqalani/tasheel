@@ -8,11 +8,13 @@ import {
   Home,
   Library,
   LogIn,
+  LogOut,
   Play,
   Plus,
   Settings,
   Sparkles,
   User as UserIcon,
+  UserPlus,
 } from 'lucide-react';
 import { AddCardModal } from './components/AddCardModal';
 import {
@@ -74,6 +76,7 @@ export function App() {
   const [guestAcked, setGuestAcked] = useState(false);
   const [showGuestWarning, setShowGuestWarning] = useState(false);
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
+  const [showUserMenu, setShowUserMenu] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(() => {
     try {
       return localStorage.getItem('tasheel_onboarding_seen_v1') !== '1';
@@ -252,44 +255,110 @@ export function App() {
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <OnboardingHelpButton onClick={() => setShowOnboarding(true)} />
-            {authUser ? (
-              <button
-                type="button"
-                onClick={() => setTab('profile')}
-                className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-2 transition ${
-                  tab === 'profile'
-                    ? 'bg-emerald-600 text-white border-emerald-500'
-                    : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-800'
-                }`}
-                title="الملف الشخصي"
-              >
-                <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-[10px] font-extrabold text-white">
-                  {(
-                    (authUser.user_metadata?.full_name as string | undefined)?.trim() ||
-                    authUser.email ||
-                    'ت'
-                  )
-                    .slice(0, 2)
-                    .toUpperCase()}
-                </span>
-                <span className="hidden sm:inline max-w-[90px] truncate">
-                  {(authUser.user_metadata?.full_name as string | undefined)?.trim() ||
-                    authUser.email?.split('@')[0]}
-                </span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('login');
-                  setTab('auth');
-                }}
-                className="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold flex items-center gap-1.5 transition"
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                <span>دخول</span>
-              </button>
-            )}
+            <div className="relative">
+              {authUser ? (
+                <button
+                  type="button"
+                  onClick={() => setShowUserMenu((v) => !v)}
+                  className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-2 transition ${
+                    tab === 'profile'
+                      ? 'bg-emerald-600 text-white border-emerald-500'
+                      : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-800'
+                  }`}
+                  title="حسابي"
+                >
+                  <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-[10px] font-extrabold text-white">
+                    {(
+                      (authUser.user_metadata?.full_name as string | undefined)?.trim() ||
+                      authUser.email ||
+                      'ت'
+                    )
+                      .slice(0, 2)
+                      .toUpperCase()}
+                  </span>
+                  <span className="max-w-[100px] truncate">
+                    {(authUser.user_metadata?.full_name as string | undefined)?.trim() ||
+                      authUser.email?.split('@')[0]}
+                  </span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowUserMenu((v) => !v)}
+                  className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 flex items-center justify-center transition"
+                  title="تسجيل الدخول / إنشاء حساب"
+                >
+                  <UserIcon className="w-4 h-4 text-emerald-300" />
+                </button>
+              )}
+
+              {showUserMenu && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setShowUserMenu(false)}
+                  />
+                  <div className="absolute left-0 mt-2 w-48 z-50 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-1.5 space-y-1">
+                    {authUser ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowUserMenu(false);
+                            setTab('profile');
+                          }}
+                          className="w-full px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-white flex items-center gap-2 text-right"
+                        >
+                          <UserIcon className="w-4 h-4 text-emerald-400" />
+                          الملف الشخصي
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            setShowUserMenu(false);
+                            const client = getSupabaseClient();
+                            if (client) await client.auth.signOut();
+                            setAuthUser(null);
+                            setTab('dashboard');
+                          }}
+                          className="w-full px-3 py-2 rounded-xl hover:bg-rose-500/15 text-xs font-bold text-rose-300 flex items-center gap-2 text-right"
+                        >
+                          <LogOut className="w-4 h-4" />
+                          تسجيل الخروج
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowUserMenu(false);
+                            setAuthMode('login');
+                            setTab('auth');
+                          }}
+                          className="w-full px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-emerald-300 flex items-center gap-2 text-right"
+                        >
+                          <LogIn className="w-4 h-4" />
+                          تسجيل الدخول
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowUserMenu(false);
+                            setAuthMode('register');
+                            setTab('auth');
+                          }}
+                          className="w-full px-3 py-2 rounded-xl hover:bg-slate-800 text-xs font-bold text-indigo-300 flex items-center gap-2 text-right"
+                        >
+                          <UserPlus className="w-4 h-4" />
+                          إنشاء حساب جديد
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
             <button
               onClick={() => requireAuthOrGuest(() => setShowAddModal(true))}
               className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white flex items-center gap-1 shadow-lg shadow-indigo-600/25 transition"
