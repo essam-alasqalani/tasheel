@@ -25,6 +25,7 @@ interface QuranSmartPlannerProps {
   surahs: QuranSurahDeck[];
   hardAyahs: HardAyahItem[];
   onGoHardAyahs: () => void;
+  onGoHardLinks?: () => void;
   onGoMultiSurahRecite: (slices: MultiSurahSlice[]) => void;
   onGoMemorizeSurah: (surah: QuranSurahDeck) => void;
   onPhaseTimeUp?: (endedPhase: 0 | 1 | 2, nextPhase: 0 | 1 | 2 | null) => void;
@@ -33,6 +34,7 @@ interface QuranSmartPlannerProps {
 
 interface SelectedPlannerModes {
   hard: boolean;
+  hardLinks?: boolean;
   recite: boolean;
   memorize: boolean;
 }
@@ -80,6 +82,7 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
       surahs,
       hardAyahs,
       onGoHardAyahs,
+      onGoHardLinks,
       onGoMultiSurahRecite,
       onGoMemorizeSurah,
       onPhaseTimeUp,
@@ -92,7 +95,7 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
     const [totalMinutes, setTotalMinutes] = useState<number>(initial.totalMinutes || 60);
     const [minutesDraft, setMinutesDraft] = useState<string>(String(initial.totalMinutes || 60));
     const [selectedModes, setSelectedModes] = useState<SelectedPlannerModes>(
-      initial.selectedModes || { hard: true, recite: true, memorize: true }
+      initial.selectedModes || { hard: true, hardLinks: false, recite: true, memorize: true }
     );
     const [activePhase, setActivePhase] = useState<0 | 1 | 2 | null>(
       initial.activePhase !== undefined ? initial.activePhase : null
@@ -126,7 +129,7 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
       setSelectedModes((prev) => {
         const next = { ...prev, [key]: !prev[key] };
         const hasAny =
-          (next.hard && hardAyahs.length > 0) || next.recite || next.memorize;
+          next.hard || next.hardLinks || next.recite || next.memorize;
         return hasAny ? next : prev;
       });
     };
@@ -156,7 +159,7 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
       const recommendedMemSurah =
         inProgressMem || surahs.find((s) => !s.isMemorizedFull) || surahs[0];
 
-      const useHard = selectedModes.hard && hardAyahs.length > 0;
+      const useHard = selectedModes.hard || Boolean(selectedModes.hardLinks);
       const useRecite = selectedModes.recite;
       const useMem = selectedModes.memorize;
 
@@ -264,12 +267,24 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
         detail: string;
       }[] = [];
 
-      if (selectedModes.hard && summary.hardMins > 0) {
+      if ((selectedModes.hard || selectedModes.hardLinks) && summary.hardMins > 0) {
+        const bothLabel =
+          selectedModes.hard && selectedModes.hardLinks
+            ? 'تثبيت الآيات الصعبة والربط'
+            : selectedModes.hardLinks
+            ? 'تثبيت الربط الصعب'
+            : 'تثبيت الآيات الصعبة';
         list.push({
           id: 0,
-          title: 'تثبيت الآيات الصعبة',
+          title: bothLabel,
           mins: summary.hardMins,
-          action: onGoHardAyahs,
+          action: () => {
+            if (selectedModes.hardLinks && !selectedModes.hard && onGoHardLinks) {
+              onGoHardLinks();
+            } else {
+              onGoHardAyahs();
+            }
+          },
           detail: `${hardAyahs.length} آية صعبة (مرتبة حسب السور)`,
         });
       }
@@ -412,7 +427,7 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div data-tour="planner-duration" className="flex flex-wrap items-center gap-1.5">
             {[30, 45, 60, 90].map((m) => (
               <button
                 key={m}
@@ -469,21 +484,30 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
 
         {/* Mode selection */}
         {activePhase === null && (
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div data-tour="planner-modes" className="flex flex-wrap items-center gap-2 text-xs">
             <span className="text-slate-400 font-semibold">اختر أقسام الجلسة:</span>
-            {hardAyahs.length > 0 && (
-              <button
-                type="button"
-                onClick={() => toggleMode('hard')}
-                className={`px-3 py-1.5 rounded-xl font-bold border transition ${
-                  selectedModes.hard
-                    ? 'bg-rose-500/20 text-rose-200 border-rose-500/40'
-                    : 'bg-slate-950 text-slate-400 border-slate-800'
-                }`}
-              >
-                {selectedModes.hard ? '✓ ' : ''}الآيات الصعبة
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => toggleMode('hard')}
+              className={`px-3 py-1.5 rounded-xl font-bold border transition ${
+                selectedModes.hard
+                  ? 'bg-rose-500/20 text-rose-200 border-rose-500/40'
+                  : 'bg-slate-950 text-slate-400 border-slate-800'
+              }`}
+            >
+              {selectedModes.hard ? '✓ ' : ''}الآيات الصعبة ({hardAyahs.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleMode('hardLinks')}
+              className={`px-3 py-1.5 rounded-xl font-bold border transition ${
+                selectedModes.hardLinks
+                  ? 'bg-indigo-500/20 text-indigo-200 border-indigo-500/40'
+                  : 'bg-slate-950 text-slate-400 border-slate-800'
+              }`}
+            >
+              {selectedModes.hardLinks ? '✓ ' : ''}الربط الصعب
+            </button>
             <button
               type="button"
               onClick={() => toggleMode('recite')}
@@ -508,7 +532,9 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
             </button>
             <button
               type="button"
-              onClick={() => setSelectedModes({ hard: true, recite: true, memorize: true })}
+              onClick={() =>
+                setSelectedModes({ hard: true, hardLinks: true, recite: true, memorize: true })
+              }
               className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200"
             >
               الكل
@@ -578,7 +604,7 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
             </div>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div data-tour="planner-start" className="space-y-3">
             {phases.length > 0 && (
               <button
                 type="button"

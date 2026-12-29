@@ -5,6 +5,7 @@ export interface SpotlightStep {
   selector: string;
   title: string;
   description: string;
+  onBeforeEnter?: () => void;
 }
 
 interface QuranSpotlightTourProps {
@@ -46,13 +47,18 @@ export function QuranSpotlightTour({ isOpen, steps, onClose }: QuranSpotlightTou
 
   useLayoutEffect(() => {
     if (!isOpen || !steps[stepIdx]) return;
-    const el = document.querySelector(steps[stepIdx].selector) as HTMLElement | null;
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
-    }
-    const t1 = window.setTimeout(measureCurrent, 80);
-    const t2 = window.setTimeout(measureCurrent, 360);
+    steps[stepIdx].onBeforeEnter?.();
+    const t0 = window.setTimeout(() => {
+      const el = document.querySelector(steps[stepIdx].selector) as HTMLElement | null;
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      }
+      measureCurrent();
+    }, 90);
+    const t1 = window.setTimeout(measureCurrent, 220);
+    const t2 = window.setTimeout(measureCurrent, 460);
     return () => {
+      window.clearTimeout(t0);
       window.clearTimeout(t1);
       window.clearTimeout(t2);
     };

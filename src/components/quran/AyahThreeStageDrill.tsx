@@ -369,7 +369,7 @@ export function AyahThreeStageDrill({
 
         <div className="flex flex-wrap items-center gap-2">
           {surahNumber && ayahNumber && (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div data-tour="drill-audio" className="flex flex-wrap items-center gap-1.5">
               <select
                 value={reciter}
                 onChange={(e) => {
@@ -507,6 +507,7 @@ export function AyahThreeStageDrill({
           {onMarkHard && (
             <button
               type="button"
+              data-tour="drill-hard-btn"
               onClick={async () => {
                 const next = mistakeClicks + 1;
                 setMistakeClicks(next);
@@ -529,7 +530,7 @@ export function AyahThreeStageDrill({
             </button>
           )}
 
-          <div className="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1">
+          <div data-tour="drill-reps-stepper" className="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1">
             <span className="text-xs text-slate-400">الحفظ:</span>
             <button
               type="button"
@@ -650,7 +651,7 @@ export function AyahThreeStageDrill({
       )}
 
       {/* Stage Stepper */}
-      <div className="grid grid-cols-3 gap-2 text-xs text-center">
+      <div data-tour="drill-stages" className="grid grid-cols-3 gap-2 text-xs text-center">
           {[
             { id: 1, label: '1. قراءة بالنظر', icon: Eye },
             { id: 2, label: '2. تكرار غيباً', icon: EyeOff },
@@ -691,6 +692,7 @@ export function AyahThreeStageDrill({
           </p>
           <button
             type="button"
+            data-tour="drill-counter-circle"
             onClick={handleTapCircle}
             className="w-40 h-40 mx-auto rounded-full border-4 border-emerald-500/60 bg-slate-950 hover:border-emerald-400 active:scale-95 transition flex flex-col items-center justify-center shadow-xl"
           >
@@ -715,6 +717,7 @@ export function AyahThreeStageDrill({
           </div>
           <button
             type="button"
+            data-tour="drill-counter-circle"
             onClick={handleTapCircle}
             className="w-40 h-40 mx-auto rounded-full border-4 border-amber-500/60 bg-slate-950 hover:border-amber-400 active:scale-95 transition flex flex-col items-center justify-center shadow-xl"
           >
@@ -1108,6 +1111,7 @@ export function AyahThreeStageDrill({
         <div className="pt-2 border-t border-slate-800 text-center">
           <button
             type="button"
+            data-tour="drill-finish-btn"
             onClick={onCancel}
             className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200"
           >

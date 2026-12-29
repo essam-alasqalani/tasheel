@@ -173,6 +173,8 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
 
   const handleCloseQuranTour = () => {
     setShowQuranTour(false);
+    setSelectedSurah(null);
+    setSurahActionMode('choose');
     try {
       localStorage.setItem('tasheel_quran_tour_seen_v1', '1');
     } catch {
@@ -180,54 +182,170 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
     }
   };
 
+  const ensureTourSurahOpen = (mode: typeof surahActionMode) => {
+    setSubTab('surahs');
+    const target = selectedSurah || surahs[0];
+    if (target) {
+      setSelectedSurah(target);
+      setPreMemLimit(Math.max(1, getMemorizedCapForSurah(target)));
+    }
+    setSurahMemIdx(0);
+    setSurahActionMode(mode);
+  };
+
   const quranTourSteps: SpotlightStep[] = [
     {
       selector: '[data-tour="quran-tab-surahs"]',
-      title: '1. قسم السور',
+      title: 'قسم السور',
       description:
         'هنا تجد سور القرآن الـ 114؛ اضغط أي سورة لتحديد ما تحفظه منها، أو لبدء الحفظ والتسميع.',
+      onBeforeEnter: () => {
+        setSubTab('surahs');
+        setSelectedSurah(null);
+      },
     },
     {
       selector: '[data-tour="quran-tab-hard"]',
-      title: '2. الآيات الصعبة والربط الصعب',
+      title: 'الآيات الصعبة والربط الصعب',
       description:
-        'تتجمع هنا الآيات أو الأجزاء الصعبة ومواضع الربط التي أخطأت فيها لمراجعتها حتى تثبت.',
+        'تتجمع هنا الآيات أو الأجزاء الصعبة ومواضع الربط التي أخطأت فيها لمراجعتها وتثبيتها حتى لا تنساها.',
+      onBeforeEnter: () => {
+        setSubTab('surahs');
+        setSelectedSurah(null);
+      },
     },
     {
       selector: '[data-tour="quran-tab-memorize"]',
-      title: '3. حفظ آية مفردة',
+      title: 'حفظ آية مفردة',
       description:
         'لحفظ أي آية منفردة بمراحل الحفظ الثلاث (بالنظر ← غيباً ← كتابة) دون فتح سورة كاملة.',
     },
     {
       selector: '[data-tour="quran-tab-dhikr"]',
-      title: '4. قسم الذكر',
+      title: 'قسم الذكر',
       description:
         'عدّاد ذكي للأذكار والاستغفار مع إمكانية ضبط سرعة التكرار التلقائي حسب راحتك.',
     },
     {
       selector: '[data-tour="quran-review-btn"]',
-      title: '5. مراجعة القرآن المستحقة',
+      title: 'مراجعة القرآن المستحقة',
       description:
         'يعرض لك الآيات التي حان موعد مراجعتها اليوم تلقائياً وفق نظام الذاكرة المتباعد (FSRS).',
     },
     {
-      selector: '[data-tour="quran-smart-planner"]',
-      title: '6. منظم وقت القرآن الذكي',
+      selector: '[data-tour="planner-duration"]',
+      title: 'تحديد وقت الجلسة اليومي',
       description:
-        'اكتب الدقائق المتاحة لك اليوم، وسيقسّم وقتك تلقائياً بين: الآيات الصعبة ← التسميع الموزع ← الحفظ الجديد.',
+        'اختر مدة جلستك (30، 45، 60، 90) أو اكتب أي رقم بيدك، وسيقسّم النظام الوقت تلقائياً بين أقسامك. نصيحة ذهبية: زوّد دقيقة واحدة كل يوم (+1) عن اليوم السابق — بعد شهر ستتضاعف قدرتك على الحفظ والمراجعة دون أن تشعر بتعب!',
+      onBeforeEnter: () => {
+        setSubTab('surahs');
+        setSelectedSurah(null);
+      },
+    },
+    {
+      selector: '[data-tour="planner-modes"]',
+      title: 'اختر أقسام الجلسة',
+      description:
+        'يمكنك اختيار قسم واحد فقط، أو قسمين، أو ثلاثة، أو الكل معاً: الآيات الصعبة، الربط الصعب، التسميع، والحفظ الجديد — وسيوزع المؤقت الدقائق على ما اخترته فقط.',
+    },
+    {
+      selector: '[data-tour="planner-start"]',
+      title: 'بدء الجلسة وتوزيع المراحل',
+      description:
+        'اضغط «ابدأ الجلسة» لينطلق المؤقت ويفتح لك كل مرحلة بالترتيب تلقائياً، أو اضغط أي بطاقة مرحلة للبدء منها مباشرة. وأثناء الجلسة يظهر زر «إنهاء الجلسة» في أي وقت.',
     },
     {
       selector: '[data-tour="quran-surah-filters"]',
-      title: '7. تصفية السور وإضافتها',
+      title: 'تصفية السور وإضافة قسم خاص',
       description:
-        'بدّل بين «كل السور» و«بدأت حفظها» للوصول سريعاً لسورك، أو اضغط «إضافة» لإدخال قسم أو سورة خاصة.',
+        'بدّل بين «كل السور» و«بدأت حفظها» للوصول سريعاً لسورك الحالية، أو اضغط «إضافة» لإدخال سورة أو ورد خاص.',
     },
     {
       selector: '[data-tour="quran-first-surah"]',
-      title: '8. بطاقة السورة وأشرطة التقدم',
+      title: 'بطاقة السورة وأشرطة التقدم',
       description:
-        'اضغط أي سورة لفتحها؛ الشريط الأخضر يوضح تقدم الحفظ، والشريط الأصفر يوضح تقدم التسميع.',
+        'الشريط الأخضر يوضح نسبة الحفظ، والشريط الأصفر يوضح نسبة التسميع، وزر «حافظها» يخبر النظام أنك تحفظ السورة لتدخل في التسميع اليومي. سنفتح الآن سورة كمثال لشرح أزرارها!',
+      onBeforeEnter: () => {
+        setSubTab('surahs');
+        setSelectedSurah(null);
+      },
+    },
+    {
+      selector: '[data-tour="choose-memorize"]',
+      title: '1. حفظ السورة (آية آية)',
+      description:
+        'يفتح لك نظام الحفظ التفاعلي آية بآية مع تقسيم الآيات الطويلة، والمراحل الثلاث، والربط بين الآيات.',
+      onBeforeEnter: () => ensureTourSurahOpen('choose'),
+    },
+    {
+      selector: '[data-tour="choose-recite"]',
+      title: '2. تسميع السورة',
+      description:
+        'لتسميع السورة كاملة، أو نطاق آيات محدد، أو الآيات التي حفظتها فقط مع التلميحات وإظهار جزء حتى الوقفة.',
+      onBeforeEnter: () => ensureTourSurahOpen('choose'),
+    },
+    {
+      selector: '[data-tour="choose-next-quiz"]',
+      title: '3. اختبار الآية التالية',
+      description:
+        'يعرض لك نهاية آية ويطلب منك كتابة أول 3 كلمات من الآية التي تليها — تمرين قوي جداً لعلاج نسيان الانتقال بين الآيات.',
+      onBeforeEnter: () => ensureTourSurahOpen('choose'),
+    },
+    {
+      selector: '[data-tour="choose-prememo"]',
+      title: 'حافظ جزء من السورة مسبقاً؟',
+      description:
+        'إذا كنت تحفظ مثلاً من الآية 1 إلى الآية 20 من قبل، اكتب الرقم هنا واضغط «حفظ التحديد» لتدخل هذه الآيات في التسميع اليومي وتبدأ الحفظ الجديد من الآية 21.',
+      onBeforeEnter: () => ensureTourSurahOpen('choose'),
+    },
+    {
+      selector: '[data-tour="range-cumulative"]',
+      title: 'عمل اختبار تراكمي كل كم آية؟',
+      description:
+        'بعد كل عدد آيات تختاره (مثلاً كل 3 آيات)، يختبرك النظام في ربط الآيات السابقة ببعضها وتسميعها متصلة حتى لا تحفظ آيات منفصلة وتنساها!',
+      onBeforeEnter: () => ensureTourSurahOpen('memorize-setup'),
+    },
+    {
+      selector: '[data-tour="range-start-options"]',
+      title: 'من أين تبدأ الحفظ؟',
+      description:
+        'اختر «من البداية» للبدء من الآية 1، أو اكتب رقم أي آية تريد البدء منها في «من جزء معين». سنفتح الآن شاشة الحفظ الفعلية!',
+      onBeforeEnter: () => ensureTourSurahOpen('memorize-setup'),
+    },
+    {
+      selector: '[data-tour="drill-audio"]',
+      title: 'القارئ والاستماع والترديد',
+      description:
+        'اختر القارئ المفضل (الحصري، المنشاوي، الدوسري)، واضغط «استماع» لسماع الآية، أو «3× / 5×» لترديدها تلقائياً مع فاصل زمني لتكرر خلفه.',
+      onBeforeEnter: () => ensureTourSurahOpen('memorizing'),
+    },
+    {
+      selector: '[data-tour="drill-hard-btn"]',
+      title: 'زر «صعبة (0/2)»',
+      description:
+        'إذا استصعبت الآية اضغطه مرة (1/2)؛ وإذا تكررت صعوبتها اضغطه ثانيةً (2/2) لتُحفظ تلقائياً في قسم الآيات الصعبة للمراجعة المركزة.',
+      onBeforeEnter: () => ensureTourSurahOpen('memorizing'),
+    },
+    {
+      selector: '[data-tour="drill-reps-stepper"]',
+      title: 'التحكم في عدد مرات التكرار',
+      description:
+        'تحكّم بعدد مرات قراءة الآية بالنظر وغيباً باستخدام زري (-) و(+) حسب سهولة أو صعوبة الآية عليك.',
+      onBeforeEnter: () => ensureTourSurahOpen('memorizing'),
+    },
+    {
+      selector: '[data-tour="drill-stages"]',
+      title: 'مراحل الحفظ الثلاث',
+      description:
+        '1) قراءة بالنظر، ثم 2) تكرار غيباً (مع زر رجوع لو نسيت)، ثم 3) تثبيت بالكتابة أو ترتيب الكلمات العشوائي أو تخطي.',
+      onBeforeEnter: () => ensureTourSurahOpen('memorizing'),
+    },
+    {
+      selector: '[data-tour="drill-counter-circle"]',
+      title: 'دائرة العدّاد وإنهاء الجلسة',
+      description:
+        'اقرأ الآية واضغط داخل الدائرة بعد كل مرة حتى يكتمل العدد وتنتقل للمرحلة التالية. وبالأسفل زر «انتهيت الآن» لحفظ تقدمك والرجوع في أي وقت.',
+      onBeforeEnter: () => ensureTourSurahOpen('memorizing'),
     },
   ];
 
@@ -672,6 +790,10 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
         surahs={surahs}
         hardAyahs={hardAyahs}
         onGoHardAyahs={() => setSubTab('hard')}
+        onGoHardLinks={() => {
+          setSubTab('hard');
+          setHardSubView('links');
+        }}
         onEndSession={() => {
           setShowSessionSummaryModal(true);
         }}
@@ -851,14 +973,14 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
 
                       {/* Dual Progress Bars: Green = Memorization, Yellow = Recitation */}
                       <div className="space-y-1.5">
-                        <div data-tour="quran-surah-filters" className="flex items-center gap-2">
+                        <div className="flex items-center gap-2">
                           <span className="text-[10px] text-emerald-400 w-9">حفظ</span>
                           <div className="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
                             <div className="h-full bg-emerald-500" style={{ width: `${memPct}%` }} />
                           </div>
                           <span className="text-[10px] text-slate-400 w-7 text-left">{memPct}%</span>
                         </div>
-                        <div data-tour="quran-surah-filters" className="flex items-center gap-2">
+                        <div className="flex items-center gap-2">
                           <span className="text-[10px] text-amber-400 w-9">تسميع</span>
                           <div className="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
                             <div className="h-full bg-amber-400" style={{ width: `${recitePct}%` }} />
@@ -904,6 +1026,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                 <div className="space-y-4 max-w-2xl mx-auto">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <button
+                      data-tour="choose-memorize"
                       onClick={() => {
                         const nextUnmem = selectedSurah.ayahs.findIndex(
                           (_, i) => !(selectedSurah.memorizedIndices || []).includes(i)
@@ -920,6 +1043,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                     </button>
 
                     <button
+                      data-tour="choose-recite"
                       onClick={() => setSurahActionMode('recite-setup')}
                       className="p-5 rounded-2xl bg-slate-900/80 border border-sky-500/30 hover:border-sky-400 text-right space-y-2 transition"
                     >
@@ -930,6 +1054,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                     </button>
 
                     <button
+                      data-tour="choose-next-quiz"
                       disabled={selectedSurah.ayahs.length < 2}
                       onClick={() => {
                         const cap = getMemorizedCapForSurah(selectedSurah);
@@ -953,11 +1078,11 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                   </div>
 
                   {/* Pre-memorized range setter (e.g. النساء لحد آية 22) */}
-                  <div className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                  <div data-tour="choose-prememo" className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
                     <div className="text-xs text-slate-300">
                       <strong>حافظ جزء من السورة مسبقاً؟</strong> حدد آخر آية تحفظها لتظهر في التسميع الذكي:
                     </div>
-                    <div data-tour="quran-surah-filters" className="flex items-center gap-2">
+                    <div className="flex items-center gap-2">
                       <span className="text-xs text-slate-400">من 1 إلى آية:</span>
                       <input
                         type="number"
@@ -997,7 +1122,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                 <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 max-w-lg mx-auto space-y-4">
                   <h3 className="font-bold text-base text-white">تريد أن تبدأ الحفظ من أين؟</h3>
 
-                  <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between gap-3">
+                  <div data-tour="range-cumulative" className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between gap-3">
                     <span className="text-xs text-slate-300 font-semibold">
                       عمل اختبار تراكمي كل كم آية؟
                     </span>
@@ -1050,7 +1175,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                       </button>
                     )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div data-tour="range-start-options" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button
                       onClick={() => {
                         setSurahMemSessionStartIdx(0);
@@ -3880,7 +4005,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
         );
       })()}
       <QuranSpotlightTour
-        isOpen={showQuranTour && subTab === 'surahs' && !selectedSurah}
+        isOpen={showQuranTour && subTab === 'surahs'}
         steps={quranTourSteps}
         onClose={handleCloseQuranTour}
       />
