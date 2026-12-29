@@ -126,6 +126,24 @@ export function SettingsView({
     setCloudMsg('تم تسجيل الخروج.');
   };
 
+  const handleGoogleSignIn = async () => {
+    const client = getSupabaseClient();
+    if (!client) {
+      setCloudMsg('أدخل رابط Supabase ومفتاح Anon Key أولاً.');
+      return;
+    }
+    setCloudBusy(true);
+    setCloudMsg('');
+    const { error } = await client.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin },
+    });
+    if (error) {
+      setCloudMsg(error.message);
+      setCloudBusy(false);
+    }
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     const steps = learningStepsText
@@ -307,6 +325,14 @@ export function SettingsView({
                 إنشاء حساب جديد
               </button>
             </div>
+            <button
+              type="button"
+              disabled={cloudBusy}
+              onClick={handleGoogleSignIn}
+              className="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white flex items-center justify-center gap-2"
+            >
+              الدخول السريع بحساب Google (جيميل)
+            </button>
           </div>
         )}
 
