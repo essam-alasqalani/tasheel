@@ -76,7 +76,6 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
   const [subTab, setSubTab] = useState<'surahs' | 'hard' | 'memorize' | 'dhikr'>('surahs');
   const [hardAyahs, setHardAyahs] = useState<HardAyahItem[]>([]);
   const [hardDrillItem, setHardDrillItem] = useState<HardAyahItem | null>(null);
-  const [hardRevealId, setHardRevealId] = useState<number | null>(null);
 
   // --- SURAH MODAL & SELECTION ---
   const [surahs, setSurahs] = useState<QuranSurahDeck[]>([]);
@@ -130,9 +129,10 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
   const [bridgeStage, setBridgeStage] = useState<1 | 2>(1);
   const [bridgeTapCount, setBridgeTapCount] = useState(0);
   const [bridgeTargetReps, setBridgeTargetReps] = useState(3);
-  const [hardHintState, setHardHintState] = useState<
-    Record<number, { words: number; letterLvl: 0 | 1 | 2 }>
-  >({});
+  const [hardReciteItem, setHardReciteItem] = useState<HardAyahItem | null>(null);
+  const [hardReciteRevealed, setHardReciteRevealed] = useState(false);
+  const [hardReciteWordsCount, setHardReciteWordsCount] = useState(1);
+  const [hardReciteWordHintLvl, setHardReciteWordHintLvl] = useState<0 | 1 | 2>(0);
   const [linkRevealMap, setLinkRevealMap] = useState<Record<string, boolean>>({});
   const [hardSnippetTarget, setHardSnippetTarget] = useState<{
     surahName: string;
@@ -3051,6 +3051,144 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                 })}
               </div>
             )
+          ) : hardReciteItem ? (
+            (() => {
+              const words = hardReciteItem.ayahText.trim().split(/\s+/).filter(Boolean);
+              const surahNumForItem = surahs.find(
+                (s) => s.name === hardReciteItem.surahName
+              )?.surahNumber;
+              return (
+                <div className="bg-slate-900/80 border border-sky-500/30 rounded-2xl p-6 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div className="flex items-center gap-2">
+                      <span className="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-bold border border-rose-500/30">
+                        {hardReciteItem.surahName}
+                        {hardReciteItem.ayahNumber ? ` — الآية ${hardReciteItem.ayahNumber}` : ''}
+                      </span>
+                      <span className="text-xs font-bold text-slate-400">
+                        إتقان: {hardReciteItem.reviewCount}/3
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {surahNumForItem && hardReciteItem.ayahNumber && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            playQuranAyah({
+                              surahNumber: surahNumForItem,
+                              ayahNumber: hardReciteItem.ayahNumber!,
+                              reciter,
+                            })
+                          }
+                          className="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1"
+                        >
+                          <Volume2 className="w-3.5 h-3.5" /> اسمع
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setHardReciteItem(null)}
+                        className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200"
+                      >
+                        رجوع
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="p-6 rounded-2xl bg-slate-950/75 border border-emerald-500/25">
+                    <p className="font-quran text-2xl sm:text-3xl text-emerald-100 leading-loose text-right">
+                      {hardReciteRevealed ? (
+                        hardReciteItem.ayahText
+                      ) : (
+                        <>
+                          {words.slice(0, hardReciteWordsCount).join(' ')}
+                          {hardReciteWordHintLvl > 0 && words[hardReciteWordsCount] && (
+                            <span className="text-amber-300 font-bold mr-1">
+                              {' '}
+                              {words[hardReciteWordsCount].slice(
+                                0,
+                                hardReciteWordHintLvl === 1 ? 1 : 3
+                              )}
+                              ...
+                            </span>
+                          )}
+                          {hardReciteWordHintLvl === 0 && words.length > hardReciteWordsCount
+                            ? ' ...'
+                            : ''}
+                        </>
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {!hardReciteRevealed && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (hardReciteWordHintLvl < 2) {
+                              setHardReciteWordHintLvl((l) => (l + 1) as 0 | 1 | 2);
+                            } else {
+                              setHardReciteWordHintLvl(0);
+                              const nextCount = hardReciteWordsCount + 1;
+                              if (nextCount >= words.length) setHardReciteRevealed(true);
+                              else setHardReciteWordsCount(nextCount);
+                            }
+                          }}
+                          className="px-4 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-xs"
+                        >
+                          {hardReciteWordHintLvl === 0
+                            ? 'تلميح (أول حرف)'
+                            : hardReciteWordHintLvl === 1
+                            ? 'تلميح (3 حروف)'
+                            : 'إظهار الكلمة'}
+                        </button>
+                        {words.length > 5 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setHardReciteWordHintLvl(0);
+                              const nextCount = getNextWaqfRevealCount(words, hardReciteWordsCount);
+                              if (nextCount >= words.length) setHardReciteRevealed(true);
+                              else setHardReciteWordsCount(nextCount);
+                            }}
+                            className="px-4 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-bold text-xs"
+                          >
+                            إظهار جزء (حتى الوقفة)
+                          </button>
+                        )}
+                      </>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setHardReciteRevealed((v) => !v)}
+                      className="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2"
+                    >
+                      <Eye className="w-4 h-4" />
+                      {hardReciteRevealed ? 'إخفاء الآية' : 'إظهار الآية كاملة'}
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (hardReciteItem.id) {
+                        await db.hardAyahs.update(hardReciteItem.id, {
+                          reviewCount: hardReciteItem.reviewCount + 1,
+                          lastReviewedAt: Date.now(),
+                        });
+                        setSessionHardCount((c) => c + 1);
+                        await loadQuranExtras();
+                      }
+                      setHardReciteItem(null);
+                    }}
+                    className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-extrabold text-white"
+                  >
+                    ✓ سمّعتها صح — حفظ التقدم والرجوع
+                  </button>
+                </div>
+              );
+            })()
           ) : hardDrillItem ? (
             <AyahThreeStageDrill
               key={hardDrillItem.id}
@@ -3136,13 +3274,6 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                       {!isCollapsed && (
                       <div className="space-y-2.5">
                         {sortedItems.map((item) => {
-                          const revealed = hardRevealId === item.id;
-                          const hId = item.id || 0;
-                          const hState = hardHintState[hId] || { words: 0, letterLvl: 0 };
-                          const hWords = item.ayahText.trim().split(/\s+/).filter(Boolean);
-                          const surahNumForItem = surahs.find(
-                            (s) => s.name === item.surahName
-                          )?.surahNumber;
                           return (
                             <div
                               key={item.id}
@@ -3164,78 +3295,17 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                                 </div>
 
                                 <div className="flex flex-wrap gap-1.5">
-                                  {surahNumForItem && item.ayahNumber && (
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        playQuranAyah({
-                                          surahNumber: surahNumForItem,
-                                          ayahNumber: item.ayahNumber!,
-                                          reciter,
-                                        })
-                                      }
-                                      className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold flex items-center gap-1"
-                                    >
-                                      <Volume2 className="w-3.5 h-3.5" /> اسمع
-                                    </button>
-                                  )}
-                                  {!revealed && (
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        if (hState.letterLvl < 2) {
-                                          setHardHintState((p) => ({
-                                            ...p,
-                                            [hId]: {
-                                              ...hState,
-                                              letterLvl: (hState.letterLvl + 1) as 0 | 1 | 2,
-                                            },
-                                          }));
-                                        } else {
-                                          const nextW = hState.words + 1;
-                                          if (nextW >= hWords.length) {
-                                            setHardRevealId(item.id ?? null);
-                                          } else {
-                                            setHardHintState((p) => ({
-                                              ...p,
-                                              [hId]: { words: nextW, letterLvl: 0 },
-                                            }));
-                                          }
-                                        }
-                                      }}
-                                      className="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/35 text-xs font-bold"
-                                    >
-                                      {hState.letterLvl === 0
-                                        ? 'تلميح (أول حرف)'
-                                        : hState.letterLvl === 1
-                                        ? 'تلميح (3 حروف)'
-                                        : 'إظهار الكلمة'}
-                                    </button>
-                                  )}
                                   <button
                                     type="button"
-                                    onClick={() =>
-                                      setHardRevealId(revealed ? null : (item.id ?? null))
-                                    }
-                                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200"
-                                  >
-                                    {revealed ? 'إخفاء' : 'إظهار'}
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={async () => {
-                                      if (item.id) {
-                                        await db.hardAyahs.update(item.id, {
-                                          reviewCount: item.reviewCount + 1,
-                                          lastReviewedAt: Date.now(),
-                                        });
-                                        setSessionHardCount((c) => c + 1);
-                                        await loadQuranExtras();
-                                      }
+                                    onClick={() => {
+                                      setHardReciteItem(item);
+                                      setHardReciteRevealed(false);
+                                      setHardReciteWordsCount(1);
+                                      setHardReciteWordHintLvl(0);
                                     }}
                                     className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white"
                                   >
-                                    سمّعتها صح ✓
+                                    تسميع
                                   </button>
                                   <button
                                     type="button"
@@ -3258,28 +3328,6 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                                   </button>
                                 </div>
                               </div>
-
-                              {(revealed || hState.words > 0 || hState.letterLvl > 0) && (
-                                <p className="font-quran text-2xl text-emerald-100 leading-loose pt-2 border-t border-slate-800">
-                                  {revealed ? (
-                                    item.ayahText
-                                  ) : (
-                                    <>
-                                      {hWords.slice(0, hState.words).join(' ')}
-                                      {hState.letterLvl > 0 && hWords[hState.words] && (
-                                        <span className="text-amber-300 font-bold mr-1">
-                                          {' '}
-                                          {hWords[hState.words].slice(
-                                            0,
-                                            hState.letterLvl === 1 ? 1 : 3
-                                          )}
-                                          ...
-                                        </span>
-                                      )}
-                                    </>
-                                  )}
-                                </p>
-                              )}
                             </div>
                           );
                         })}

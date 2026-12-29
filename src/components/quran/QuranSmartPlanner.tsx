@@ -528,48 +528,53 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xl font-extrabold text-white px-3">
-                {formatMMSS(secondsLeft)}
-              </span>
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200"
-              >
-                {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActivePhase(null);
-                  setSecondsLeft(0);
-                  setPaused(false);
-                }}
-                className="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300"
-                title="إيقاف الخطة"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={currentPhaseObj.action}
-                className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white"
-              >
-                افتح القسم الآن
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActivePhase(null);
-                  setSecondsLeft(0);
-                  setPaused(false);
-                  onEndSession?.();
-                }}
-                className="px-3.5 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 text-rose-300 border border-rose-500/40 text-xs font-bold"
-              >
-                إنهاء الجلسة
-              </button>
+            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-between md:justify-end">
+              <div className="flex items-center gap-1.5">
+                <span className="font-mono text-xl font-extrabold text-white px-2">
+                  {formatMMSS(secondsLeft)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPaused((p) => !p)}
+                  className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200"
+                  title={paused ? 'استئناف' : 'إيقاف مؤقت'}
+                >
+                  {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActivePhase(null);
+                    setSecondsLeft(0);
+                    setPaused(false);
+                  }}
+                  className="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300"
+                  title="إعادة ضبط الخطة"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={currentPhaseObj.action}
+                  className="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white text-center"
+                >
+                  افتح القسم الآن
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActivePhase(null);
+                    setSecondsLeft(0);
+                    setPaused(false);
+                    onEndSession?.();
+                  }}
+                  className="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 border border-rose-500/40 text-xs font-extrabold text-center"
+                >
+                  إنهاء الجلسة
+                </button>
+              </div>
             </div>
           </div>
         ) : (
