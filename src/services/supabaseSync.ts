@@ -327,5 +327,5 @@ export function scheduleAutoSync(): void {
   if (autoSyncTimer) window.clearTimeout(autoSyncTimer);
   autoSyncTimer = window.setTimeout(() => {
     pushCloudSync().catch(() => {});
-  }, 3000);
+  }, 1500);
 }

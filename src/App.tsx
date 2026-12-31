@@ -139,14 +139,31 @@ export function App() {
   }, [loadAllData]);
 
   useEffect(() => {
-    const onHide = () => {
+    const onVisibility = () => {
       if (document.visibilityState === 'hidden') {
         pushCloudSync().catch(() => {});
+      } else if (document.visibilityState === 'visible') {
+        smartInitialCloudSync()
+          .then((res) => {
+            if (res === 'pulled') loadAllData();
+          })
+          .catch(() => {});
       }
     };
-    document.addEventListener('visibilitychange', onHide);
-    return () => document.removeEventListener('visibilitychange', onHide);
-  }, []);
+    const onOnline = () => {
+      smartInitialCloudSync()
+        .then((res) => {
+          if (res === 'pulled') loadAllData();
+        })
+        .catch(() => {});
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('online', onOnline);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('online', onOnline);
+    };
+  }, [loadAllData]);
 
   const handleDataChanged = useCallback(async () => {
     await loadAllData();

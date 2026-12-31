@@ -28,6 +28,7 @@ import {
   type QuranReciterId,
 } from '../../utils/quranAudio';
 import { recordDailyActivity } from '../../utils/streakTracker';
+import { scheduleAutoSync } from '../../services/supabaseSync';
 import {
   addHardLink,
   getAyahMistakeCount,
@@ -439,7 +440,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
     [cards]
   );
 
-  const loadQuranExtras = async () => {
+  const loadQuranExtras = async (shouldSync = true) => {
     const [sListRaw, dList, hListRaw] = await Promise.all([
       db.surahs.toArray(),
       db.dhikrs.orderBy('createdAt').toArray(),
@@ -459,6 +460,9 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
     if (selectedSurah?.id) {
       const refreshed = sList.find((s) => s.id === selectedSurah.id);
       if (refreshed) setSelectedSurah(refreshed);
+    }
+    if (shouldSync) {
+      scheduleAutoSync();
     }
   };
 
@@ -487,7 +491,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
     hardAyahs.some((h) => h.surahName === surahName && h.ayahText === ayahText);
 
   useEffect(() => {
-    loadQuranExtras();
+    loadQuranExtras(false);
   }, []);
 
   useEffect(() => {

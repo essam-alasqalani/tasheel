@@ -8,6 +8,9 @@ create table if not exists public.tasheel_user_state (
 
 alter table public.tasheel_user_state enable row level security;
 
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.tasheel_user_state to authenticated;
+
 drop policy if exists "Users can manage their own sync state" on public.tasheel_user_state;
 
 create policy "Users can manage their own sync state"
