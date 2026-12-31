@@ -48,12 +48,13 @@ export function ProfileView({
   const [saving, setSaving] = useState(false);
   const [syncBusy, setSyncBusy] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
+  const [syncMsg, setSyncMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [lastSyncAt, setLastSyncAt] = useState<number | null>(() => getLastCloudSyncAt());
   const [quranCounts, setQuranCounts] = useState({ memorizedAyahs: 0, completedSurahs: 0 });
 
   const streakStats = getStreakAndWeeklyStats();
 
-  useEffect(() => {
+  const refreshQuranCounts = () => {
     db.surahs.toArray().then((surahs) => {
       let memorizedAyahs = 0;
       let completedSurahs = 0;
@@ -68,6 +69,10 @@ export function ProfileView({
       }
       setQuranCounts({ memorizedAyahs, completedSurahs });
     });
+  };
+
+  useEffect(() => {
+    refreshQuranCounts();
   }, []);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -99,23 +104,29 @@ export function ProfileView({
 
   const handlePush = async () => {
     setSyncBusy(true);
+    setSyncMsg(null);
     const res = await pushCloudSync();
     setLastSyncAt(getLastCloudSyncAt());
-    setStatusMsg(res.ok ? '✓ تم رفع أحدث تقدم إلى السحابة.' : res.error || 'فشل الرفع.');
+    setSyncMsg({
+      ok: res.ok,
+      text: res.ok ? '✓ تم رفع أحدث تقدم إلى السحابة بنجاح.' : res.error || 'فشل الرفع.',
+    });
     setSyncBusy(false);
   };
 
   const handlePull = async () => {
     setSyncBusy(true);
+    setSyncMsg(null);
     const res = await pullCloudSync();
     setLastSyncAt(getLastCloudSyncAt());
     if (res.ok && res.hasData) {
-      onDataSynced();
-      setStatusMsg('✓ تم استرجاع التقدم من السحابة.');
+      await onDataSynced();
+      refreshQuranCounts();
+      setSyncMsg({ ok: true, text: '✓ تم استرجاع التقدم من السحابة وتحديث البيانات.' });
     } else if (res.ok) {
-      setStatusMsg('لا توجد بيانات محفوظة في السحابة بعد.');
+      setSyncMsg({ ok: false, text: 'لا توجد بيانات محفوظة في السحابة لهذا الحساب بعد.' });
     } else {
-      setStatusMsg(res.error || 'فشل الاسترجاع.');
+      setSyncMsg({ ok: false, text: res.error || 'فشل الاسترجاع.' });
     }
     setSyncBusy(false);
   };
@@ -224,6 +235,17 @@ export function ProfileView({
             استرجاع من السحابة
           </button>
         </div>
+        {syncMsg && (
+          <div
+            className={`p-3 rounded-xl text-xs font-bold text-center border ${
+              syncMsg.ok
+                ? 'bg-emerald-500/15 text-emerald-200 border-emerald-500/30'
+                : 'bg-rose-500/15 text-rose-200 border-rose-500/30'
+            }`}
+          >
+            {syncMsg.text}
+          </div>
+        )}
       </div>
 
       {/* Editable Profile Details */}
