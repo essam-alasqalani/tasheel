@@ -24,6 +24,7 @@ export interface PlannerHandle {
 interface QuranSmartPlannerProps {
   surahs: QuranSurahDeck[];
   hardAyahs: HardAyahItem[];
+  hardLinksCount?: number;
   onGoHardAyahs: () => void;
   onGoHardLinks?: () => void;
   onGoMultiSurahRecite: (slices: MultiSurahSlice[]) => void;
@@ -81,6 +82,7 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
     {
       surahs,
       hardAyahs,
+      hardLinksCount = 0,
       onGoHardAyahs,
       onGoHardLinks,
       onGoMultiSurahRecite,
@@ -159,7 +161,9 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
       const recommendedMemSurah =
         inProgressMem || surahs.find((s) => !s.isMemorizedFull) || surahs[0];
 
-      const useHard = selectedModes.hard || Boolean(selectedModes.hardLinks);
+      const useHard =
+        (selectedModes.hard && hardAyahs.length > 0) ||
+        (Boolean(selectedModes.hardLinks) && hardLinksCount > 0);
       const useRecite = selectedModes.recite;
       const useMem = selectedModes.memorize;
 
@@ -267,25 +271,29 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
         detail: string;
       }[] = [];
 
-      if ((selectedModes.hard || selectedModes.hardLinks) && summary.hardMins > 0) {
+      if (
+        ((selectedModes.hard && hardAyahs.length > 0) ||
+          (selectedModes.hardLinks && hardLinksCount > 0)) &&
+        summary.hardMins > 0
+      ) {
         const bothLabel =
-          selectedModes.hard && selectedModes.hardLinks
-            ? 'تثبيت الآيات الصعبة والربط'
-            : selectedModes.hardLinks
-            ? 'تثبيت الربط الصعب'
-            : 'تثبيت الآيات الصعبة';
+          selectedModes.hard && hardAyahs.length > 0 && selectedModes.hardLinks && hardLinksCount > 0
+            ? 'الآيات الصعبة والربط'
+            : selectedModes.hardLinks && hardLinksCount > 0
+            ? 'الربط الصعب'
+            : 'الآيات الصعبة';
         list.push({
           id: 0,
           title: bothLabel,
           mins: summary.hardMins,
           action: () => {
-            if (selectedModes.hardLinks && !selectedModes.hard && onGoHardLinks) {
+            if (selectedModes.hardLinks && (!selectedModes.hard || hardAyahs.length === 0) && onGoHardLinks) {
               onGoHardLinks();
             } else {
               onGoHardAyahs();
             }
           },
-          detail: `${hardAyahs.length} آية صعبة (مرتبة حسب السور)`,
+          detail: `${hardAyahs.length} آية صعبة • ${hardLinksCount} ربط صعب`,
         });
       }
 
@@ -326,7 +334,7 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
         ...item,
         title: `${idx + 1}. ${item.title}`,
       }));
-    }, [summary, hardAyahs.length, selectedModes]);
+    }, [summary, hardAyahs.length, hardLinksCount, selectedModes]);
 
     useImperativeHandle(ref, () => ({
       getRemainingSeconds: () => secondsLeft,
@@ -420,11 +428,6 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
               <Sparkles className="w-4 h-4" />
               منظم وقت القرآن الذكي (توزيع التسميع على كل المحفوظ)
             </div>
-            <p className="text-xs text-slate-400">
-              رصيدك الحالي: <strong className="text-white">{summary.fullSurahs}</strong> سورة كاملة،{' '}
-              <strong className="text-emerald-300">{summary.totalMemAyahs}</strong> آية محفوظة، و{' '}
-              <strong className="text-rose-300">{hardAyahs.length}</strong> آية صعبة
-            </p>
           </div>
 
           <div data-tour="planner-duration" className="flex flex-wrap items-center gap-1.5">
@@ -543,63 +546,152 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
         )}
 
         {activePhase !== null && currentPhaseObj ? (
-          <div className="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <Clock className="w-5 h-5 text-emerald-400 animate-pulse" />
-              <div>
-                <div className="text-xs text-emerald-300 font-bold">
-                  {currentPhaseObj.title} {paused ? '(متوقف مؤقتاً)' : ''}
-                </div>
-                <div className="text-[11px] text-slate-400">{currentPhaseObj.detail}</div>
-              </div>
+          <div className="space-y-3">
+            {/* Session Phase Switcher Tabs */}
+            <div className="flex flex-wrap gap-1.5 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800">
+              {[
+                {
+                  id: 'hard-ayahs',
+                  label: `الآيات الصعبة (${hardAyahs.length})`,
+                  active: activePhase === 0,
+                  onClick: () => {
+                    if (hardAyahs.length > 0) {
+                      setActivePhase(0);
+                      setSecondsLeft((summary.hardMins || 10) * 60);
+                    }
+                    onGoHardAyahs();
+                  },
+                },
+                {
+                  id: 'hard-links',
+                  label: `الربط الصعب (${hardLinksCount})`,
+                  active: false,
+                  onClick: () => {
+                    if (onGoHardLinks) onGoHardLinks();
+                    else onGoHardAyahs();
+                  },
+                },
+                {
+                  id: 'recite',
+                  label: 'التسميع',
+                  active: activePhase === 1,
+                  onClick: () => {
+                    const p = phases.find((x) => x.id === 1);
+                    setActivePhase(1);
+                    setSecondsLeft((p?.mins || summary.reciteMins || 15) * 60);
+                    if (p) p.action();
+                    else {
+                      const sl = summary.buildSlicesForMinutes(summary.reciteMins || 15, false);
+                      if (sl.length > 0) onGoMultiSurahRecite(sl);
+                    }
+                  },
+                },
+                {
+                  id: 'memorize',
+                  label: 'الحفظ',
+                  active: activePhase === 2,
+                  onClick: () => {
+                    const p = phases.find((x) => x.id === 2);
+                    setActivePhase(2);
+                    setSecondsLeft((p?.mins || summary.memMins || 20) * 60);
+                    if (p) p.action();
+                    else if (summary.recommendedMemSurah) onGoMemorizeSurah(summary.recommendedMemSurah);
+                  },
+                },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={t.onClick}
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition ${
+                    t.active
+                      ? 'bg-emerald-600 text-white'
+                      : 'text-slate-300 hover:bg-slate-800'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-between md:justify-end">
-              <div className="flex items-center gap-1.5">
-                <span className="font-mono text-xl font-extrabold text-white px-2">
-                  {formatMMSS(secondsLeft)}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setPaused((p) => !p)}
-                  className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200"
-                  title={paused ? 'استئناف' : 'إيقاف مؤقت'}
-                >
-                  {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActivePhase(null);
-                    setSecondsLeft(0);
-                    setPaused(false);
-                  }}
-                  className="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300"
-                  title="إعادة ضبط الخطة"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                </button>
+            <div className="p-4 rounded-xl bg-slate-950/85 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <Clock className="w-5 h-5 text-emerald-400 animate-pulse" />
+                <div>
+                  <div className="text-xs text-emerald-300 font-bold">
+                    {currentPhaseObj.title} {paused ? '(متوقف مؤقتاً)' : ''}
+                  </div>
+                  <div className="text-[11px] text-slate-400">{currentPhaseObj.detail}</div>
+                </div>
               </div>
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={currentPhaseObj.action}
-                  className="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white text-center"
-                >
-                  افتح القسم الآن
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActivePhase(null);
-                    setSecondsLeft(0);
-                    setPaused(false);
-                    onEndSession?.();
-                  }}
-                  className="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 border border-rose-500/40 text-xs font-extrabold text-center"
-                >
-                  إنهاء الجلسة
-                </button>
+
+              <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-between md:justify-end">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-mono text-xl font-extrabold text-white px-2">
+                    {formatMMSS(secondsLeft)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPaused((p) => !p)}
+                    className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200"
+                    title={paused ? 'استئناف' : 'إيقاف مؤقت'}
+                  >
+                    {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePhase(null);
+                      setSecondsLeft(0);
+                      setPaused(false);
+                    }}
+                    className="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300"
+                    title="إعادة ضبط الخطة"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={currentPhaseObj.action}
+                    className="flex-1 sm:flex-initial px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white text-center"
+                  >
+                    افتح القسم
+                  </button>
+                  {phases.findIndex((p) => p.id === activePhase) < phases.length - 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const curIdx = phases.findIndex((p) => p.id === activePhase);
+                        const nextP = phases[curIdx + 1];
+                        if (!nextP) return;
+                        const remainingCount = phases.length - (curIdx + 1);
+                        const bonusPerPhase = Math.floor(secondsLeft / Math.max(1, remainingCount));
+                        setActivePhase(nextP.id);
+                        setSecondsLeft(nextP.mins * 60 + bonusPerPhase);
+                        setPaused(false);
+                        nextP.action();
+                      }}
+                      className="flex-1 sm:flex-initial px-3 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-xs font-bold text-center"
+                      title="تخطي هذا القسم وتوزيع وقته على الأقسام المتبقية"
+                    >
+                      تخطي القسم ⏭️
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePhase(null);
+                      setSecondsLeft(0);
+                      setPaused(false);
+                      onEndSession?.();
+                    }}
+                    className="flex-1 sm:flex-initial px-3 py-2 rounded-lg bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 border border-rose-500/40 text-xs font-extrabold text-center"
+                  >
+                    إنهاء الجلسة
+                  </button>
+                </div>
               </div>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
 import {
+  AlertCircle,
   BookOpen,
   Calendar,
   Cloud,
@@ -50,12 +51,16 @@ export function ProfileView({
   const [statusMsg, setStatusMsg] = useState('');
   const [syncMsg, setSyncMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [lastSyncAt, setLastSyncAt] = useState<number | null>(() => getLastCloudSyncAt());
-  const [quranCounts, setQuranCounts] = useState({ memorizedAyahs: 0, completedSurahs: 0 });
+  const [quranCounts, setQuranCounts] = useState({
+    memorizedAyahs: 0,
+    completedSurahs: 0,
+    hardAyahsCount: 0,
+  });
 
   const streakStats = getStreakAndWeeklyStats();
 
   const refreshQuranCounts = () => {
-    db.surahs.toArray().then((surahs) => {
+    Promise.all([db.surahs.toArray(), db.hardAyahs.toArray()]).then(([surahs, hardList]) => {
       let memorizedAyahs = 0;
       let completedSurahs = 0;
       for (const s of surahs) {
@@ -67,7 +72,11 @@ export function ProfileView({
           completedSurahs++;
         }
       }
-      setQuranCounts({ memorizedAyahs, completedSurahs });
+      setQuranCounts({
+        memorizedAyahs,
+        completedSurahs,
+        hardAyahsCount: hardList.length,
+      });
     });
   };
 
@@ -184,7 +193,7 @@ export function ProfileView({
       </div>
 
       {/* Mini Stats */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 rounded-2xl bg-slate-900/75 border border-emerald-500/25 text-center space-y-1">
           <BookOpen className="w-5 h-5 text-emerald-400 mx-auto" />
           <div className="text-lg font-extrabold text-white">{quranCounts.memorizedAyahs}</div>
@@ -196,7 +205,12 @@ export function ProfileView({
           <div className="text-[11px] text-slate-400">سورة مكتملة</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/75 border border-rose-500/25 text-center space-y-1">
-          <Flame className="w-5 h-5 text-rose-400 mx-auto" />
+          <AlertCircle className="w-5 h-5 text-rose-400 mx-auto" />
+          <div className="text-lg font-extrabold text-white">{quranCounts.hardAyahsCount}</div>
+          <div className="text-[11px] text-slate-400">آية صعبة</div>
+        </div>
+        <div className="p-4 rounded-2xl bg-slate-900/75 border border-amber-500/25 text-center space-y-1">
+          <Flame className="w-5 h-5 text-amber-400 mx-auto" />
           <div className="text-lg font-extrabold text-white">{streakStats.streakDays} يوم</div>
           <div className="text-[11px] text-slate-400">سلسلة الالتزام</div>
         </div>

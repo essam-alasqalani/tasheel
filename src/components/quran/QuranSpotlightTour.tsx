@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { CheckCircle2, ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight, Lightbulb, Sparkles, X } from 'lucide-react';
 
 export interface SpotlightStep {
   selector: string;
   title: string;
   description: string;
+  tip?: string;
   onBeforeEnter?: () => void;
 }
 
@@ -169,9 +170,15 @@ export function QuranSpotlightTour({ isOpen, steps, onClose }: QuranSpotlightTou
           </button>
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <h4 className="text-sm font-extrabold text-white">{cur.title}</h4>
           <p className="text-xs text-slate-300 leading-relaxed">{cur.description}</p>
+          {cur.tip && (
+            <div className="mt-2 p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold flex items-start gap-2 leading-relaxed">
+              <Lightbulb className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+              <span>{cur.tip}</span>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center justify-between gap-2 pt-1">
