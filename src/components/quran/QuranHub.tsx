@@ -812,6 +812,51 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
     }
   };
 
+  const whatToDoNow = (() => {
+    if (subTab === 'hard') {
+      return hardAyahs.length === 0 && hardLinks.length === 0
+        ? 'لا توجد آيات صعبة حالياً — انتقل إلى «قسم السور» أو اضغط «التسميع» في المنظم للمتابعة.'
+        : 'راجع الآيات أو مواضع الربط الصعب وسمّعها 3 مرات حتى تثبت وتختفي من القائمة.';
+    }
+    if (subTab === 'dhikr') {
+      return 'اختر ذكراً واضغط على العداد للتسبيح، أو فعّل التكرار التلقائي.';
+    }
+    if (subTab === 'memorize') {
+      return 'أدخل اسم السورة ونص الآية لبدء الحفظ الثلاثي لآية واحدة.';
+    }
+    if (!selectedSurah) {
+      return 'اضغط «ابدأ الجلسة» في منظم الوقت لبدء رحلتك بالترتيب، أو اختر سورة من القائمة بالأسفل.';
+    }
+    if (surahActionMode === 'choose') {
+      return `أنت داخل ${selectedSurah.name} — اختر «1. حفظ السورة» لآيات جديدة، أو «2. تسميع السورة» للمراجعة، أو حدد ما تحفظه مسبقاً بالأسفل.`;
+    }
+    if (surahActionMode === 'memorize-setup') {
+      return 'اختر البدء من آخر آية توقفت عندها أو من البداية ثم اضغط «ابدأ».';
+    }
+    if (surahActionMode === 'recent-mem-review') {
+      return 'سمّع هذه الآيات السابقة لتنشيط الربط قبل الحفظ الجديد (أو اضغط «تخطي المراجعة»).';
+    }
+    if (surahActionMode === 'recent-relearn') {
+      return 'أعد تثبيت الآية التي استُصعبت عليك ثم انتقل للحفظ الجديد.';
+    }
+    if (surahActionMode === 'memorizing') {
+      return 'اقرأ الآية بالنظر ثم غيباً، واضغط داخل الدائرة بعد كل مرة حتى تكتمل المراحل وتنتقل للتالية.';
+    }
+    if (surahActionMode === 'recite-setup') {
+      return 'اختر طريقة التسميع ونطاق الآيات ثم اضغط «بدء التسميع».';
+    }
+    if (surahActionMode === 'reciting' || surahActionMode === 'multi-reciting') {
+      if (surahTransitionInfo) {
+        return 'اقرأ تلميح البداية ثم اضغط الزر الأخضر لبدء التسميع من السورة والآية المحددة.';
+      }
+      return 'سمّع الآية في سرك ثم اضغط «إظهار جزء (حتى الوقفة)» أو «إظهار الآية كاملة» للتأكد وقيّم حفظك.';
+    }
+    if (surahActionMode === 'next-ayah-quiz') {
+      return 'اقرأ نهاية الآية الظاهرة ثم اكتب أول 3 كلمات من الآية التالية لتثبيت الانتقال.';
+    }
+    return 'تدرب على ربط الآيات ببعضها واضغط التالي بعد إتقان الانتقال.';
+  })();
+
   return (
     <div className="space-y-6">
       {/* Header & Quran-only Review CTA */}
@@ -916,6 +961,13 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* CURRENT STEP GUIDE CARD */}
+      <div className="px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2.5 text-xs sm:text-sm">
+        <Lightbulb className="w-4 h-4 text-amber-300 shrink-0" />
+        <span className="font-extrabold text-amber-300 shrink-0">ماذا أفعل الآن؟</span>
+        <span className="text-slate-200 font-medium leading-relaxed">{whatToDoNow}</span>
       </div>
 
       {/* SMART QURAN TIME & REVIEW PLANNER */}
