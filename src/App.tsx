@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
 import {
+  ArrowLeft,
+  ArrowRight,
   BarChart3,
   BookOpen,
-  Brain,
   Flame,
   Home,
   Library,
@@ -12,7 +13,6 @@ import {
   Play,
   Plus,
   Settings,
-  Sparkles,
   User as UserIcon,
   UserPlus,
 } from 'lucide-react';
@@ -72,7 +72,10 @@ export function App() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [addInitialMode, setAddInitialMode] = useState<StudyMode>('quran');
   const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
   const [authMode, setAuthMode] = useState<AuthMode>('login');
+  const [tabHistory, setTabHistory] = useState<ActiveTab[]>(['dashboard']);
+  const [tabHistIdx, setTabHistIdx] = useState(0);
   const [guestAcked, setGuestAcked] = useState(false);
   const [showGuestWarning, setShowGuestWarning] = useState(false);
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
@@ -108,11 +111,17 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    getCloudUser().then(setAuthUser).catch(() => {});
+    getCloudUser()
+      .then((u) => {
+        setAuthUser(u);
+        setAuthReady(true);
+      })
+      .catch(() => setAuthReady(true));
     const client = getSupabaseClient();
     const sub = client?.auth.onAuthStateChange((evt, session) => {
       const nextUser = session?.user ?? null;
       setAuthUser(nextUser);
+      setAuthReady(true);
       if (nextUser && (evt === 'SIGNED_IN' || evt === 'INITIAL_SESSION')) {
         if (window.location.hash.includes('access_token') || window.location.search.includes('code=')) {
           window.history.replaceState({}, '', window.location.pathname);
@@ -175,8 +184,37 @@ export function App() {
   const reviewedToday = useMemo(() => getReviewedTodayCount(logs, now), [logs]);
   const streakStats = useMemo(() => getStreakAndWeeklyStats(), [cards, logs]);
 
+  const pushTab = useCallback(
+    (nextTab: ActiveTab) => {
+      setTab(nextTab);
+      setTabHistory((prev) => {
+        const sliced = prev.slice(0, tabHistIdx + 1);
+        if (sliced[sliced.length - 1] === nextTab) return sliced;
+        const next = [...sliced, nextTab];
+        setTabHistIdx(next.length - 1);
+        return next;
+      });
+    },
+    [tabHistIdx]
+  );
+
+  const canGoBackTab = tabHistIdx > 0;
+  const canGoForwardTab = tabHistIdx < tabHistory.length - 1;
+  const goBackTab = () => {
+    if (!canGoBackTab) return;
+    const nextIdx = tabHistIdx - 1;
+    setTabHistIdx(nextIdx);
+    setTab(tabHistory[nextIdx]);
+  };
+  const goForwardTab = () => {
+    if (!canGoForwardTab) return;
+    const nextIdx = tabHistIdx + 1;
+    setTabHistIdx(nextIdx);
+    setTab(tabHistory[nextIdx]);
+  };
+
   const requireAuthOrGuest = (action: () => void) => {
-    if (authUser || guestAcked) {
+    if (authUser || guestAcked || !authReady) {
       action();
       return;
     }
@@ -186,10 +224,10 @@ export function App() {
 
   const navigateTab = (nextTab: ActiveTab) => {
     if (nextTab === 'quran-hub' || nextTab === 'review') {
-      requireAuthOrGuest(() => setTab(nextTab));
+      requireAuthOrGuest(() => pushTab(nextTab));
       return;
     }
-    setTab(nextTab);
+    pushTab(nextTab);
   };
 
   const startModeReview = (mode: StudyMode) => {
@@ -219,7 +257,7 @@ export function App() {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-300 text-sm">
-        جاري تهيئة محرك الذاكرة الذكي...
+        جاري تهيئة تسهيل...
       </div>
     );
   }
@@ -229,20 +267,42 @@ export function App() {
       {/* Header */}
       <header className="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
-          <button
-            onClick={() => setTab('dashboard')}
-            className="flex items-center gap-2 text-right shrink-0"
-          >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-              <Brain className="w-5 h-5 text-white" />
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-xl p-0.5">
+              <button
+                type="button"
+                onClick={goBackTab}
+                disabled={!canGoBackTab}
+                title="رجوع"
+                className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 disabled:opacity-30 transition"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={goForwardTab}
+                disabled={!canGoForwardTab}
+                title="تقدم"
+                className="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 disabled:opacity-30 transition"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
             </div>
-            <div>
-              <div className="font-extrabold text-sm sm:text-base text-white leading-tight">
-                تسهيل
+            <button
+              onClick={() => pushTab('dashboard')}
+              className="flex items-center gap-2 text-right shrink-0"
+            >
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                <BookOpen className="w-5 h-5 text-white" />
               </div>
-              <div className="text-[11px] text-slate-400">Tasheel · الحفظ الذكي</div>
-            </div>
-          </button>
+              <div>
+                <div className="font-extrabold text-sm sm:text-base text-white leading-tight">
+                  تسهيل
+                </div>
+                <div className="text-[11px] text-slate-400">Tasheel</div>
+              </div>
+            </button>
+          </div>
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-1 bg-slate-900/90 border border-slate-800 p-1 rounded-xl shrink-0">
@@ -446,7 +506,7 @@ export function App() {
                 <div className="space-y-2 max-w-xl">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold border border-emerald-500/30">
-                      <Sparkles className="w-3.5 h-3.5" />
+                      <BookOpen className="w-3.5 h-3.5" />
                       حفظ وتثبيت القرآن الكريم (FSRS)
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 text-xs font-semibold border border-indigo-500/30">

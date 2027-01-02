@@ -602,7 +602,7 @@ export function AyahThreeStageDrill({
             <div className="flex flex-wrap items-center gap-2">
               {!linkingChunksMode && (
                 <>
-                  <span className="text-slate-400">كلمات المقطع:</span>
+                  <span className="text-slate-400">إظهار كلمات إضافية:</span>
                   <button
                     type="button"
                     disabled={effectiveChunkCount <= 1}
@@ -645,7 +645,7 @@ export function AyahThreeStageDrill({
           {linkingMode === 'full'
             ? `🔗 الربط الشامل الأخير: احفظ الآية كاملة من البداية حتى النهاية (${activeWordCount} كلمة)`
             : isLongAyah && activeLinkStart > 0
-            ? `🔗 ربط قريب (النافذة الذكية): اربط المقاطع الأخيرة معاً (${activeWordCount} كلمة) قبل الربط الشامل`
+            ? `🔗 ربط قريب: اربط المقاطع الأخيرة معاً (${activeWordCount} كلمة) قبل الربط الشامل`
             : `🔗 مرحلة الربط: احفظ المقاطع السابقة مع المقطع الجديد متصلة (${activeWordCount} كلمة)`}
         </div>
       )}
@@ -1099,7 +1099,7 @@ export function AyahThreeStageDrill({
       {/* Tafsir Chat Placeholder (Coming Soon) */}
       <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">
         <div className="text-xs text-slate-400">
-          <strong className="text-amber-300">📖 تفسير الآية والشات الذكي:</strong>{' '}
+          <strong className="text-amber-300">📖 تفسير الآية:</strong>{' '}
           اسأل عن معاني الكلمات وأسباب النزول لهذه الآية
         </div>
         <span className="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-bold">

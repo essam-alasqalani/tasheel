@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   Eye,
@@ -10,12 +12,18 @@ import {
   Plus,
   RotateCcw,
   Search,
-  Sparkles,
+  Sliders,
   Timer,
   Trash2,
   Volume2,
   X,
 } from 'lucide-react';
+import { HelpTip } from './HelpTip';
+import {
+  getSavedPreMemCount,
+  QuranSetupQuizModal,
+  SETUP_QUIZ_DONE_KEY,
+} from './QuranSetupQuizModal';
 import { addRecallCard, db } from '../../db/database';
 import { isCardDue } from '../../engine/fsrsEngine';
 import type { DhikrItem, HardAyahItem, QuranSurahDeck, RecallCard } from '../../types/recall';
@@ -172,10 +180,19 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
   });
   const [sectionTourKind, setSectionTourKind] = useState<'memorize' | 'recite' | 'hard' | null>(null);
   const [showSkipPreMemWarning, setShowSkipPreMemWarning] = useState(false);
+  const [showSetupQuiz, setShowSetupQuiz] = useState(() => {
+    try {
+      return localStorage.getItem(SETUP_QUIZ_DONE_KEY) !== '1';
+    } catch {
+      return false;
+    }
+  });
 
   const buildLast20AyahsQueue = (surah: QuranSurahDeck, startIdx: number): RecentMemorizedAyah[] => {
     if (startIdx <= 0) return [];
-    const fromIdx = Math.max(0, startIdx - 20);
+    const limit = getSavedPreMemCount();
+    if (limit <= 0) return [];
+    const fromIdx = Math.max(0, startIdx - limit);
     const list: RecentMemorizedAyah[] = [];
     for (let i = fromIdx; i < startIdx; i++) {
       list.push({
@@ -334,7 +351,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
       selector: '[data-tour="recite-hint-actions"]',
       title: 'التلميحات وإظهار الآية',
       description:
-        'إذا نسيت كلمة استخدم «تلميح (أول حرف)»، أو «إظهار جزء (حتى الوقفة)» لكشف مقطع واحد فقط، أو «إظهار الآية كاملة» للتأكد.',
+        'تسمّع جزءاً من الآية في سرك ثم تضغط «إظهار جزء (حتى الوقفة)» للتأكد، وهكذا حتى إتمام الآية والانتقال للتالية. وإذا استُصعبت عليك كلمة يمكنك الضغط على «تلميح (أول حرف)» لإظهار أول حرف، ثم أول 3 حروف، ثم الكلمة كاملة، أو «إظهار الآية كاملة».',
     },
   ];
 
@@ -379,6 +396,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
   const [multiQueue, setMultiQueue] = useState<{ surah: QuranSurahDeck; ayahIdx: number }[]>([]);
   const [multiPos, setMultiPos] = useState(0);
   const [surahTransitionInfo, setSurahTransitionInfo] = useState<{
+    isInitialStart?: boolean;
     finishedSurah: string;
     finishedCount: number;
     nextSurah: string;
@@ -422,6 +440,83 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
   const [autoRunning, setAutoRunning] = useState(false);
   const [calibrating, setCalibrating] = useState(false);
   const calibStartRef = useRef<number | null>(null);
+
+  type QuranViewSnapshot = {
+    subTab: 'surahs' | 'hard' | 'memorize' | 'dhikr';
+    surahId: number | null;
+    surahActionMode:
+      | 'choose'
+      | 'memorize-setup'
+      | 'memorizing'
+      | 'recite-setup'
+      | 'reciting'
+      | 'recent-mem-review'
+      | 'recent-relearn'
+      | 'multi-reciting'
+      | 'next-ayah-quiz'
+      | 'ayah-bridge-drill'
+      | 'ayah-link-drill';
+  };
+  const [viewHistory, setViewHistory] = useState<QuranViewSnapshot[]>([
+    { subTab: 'surahs', surahId: null, surahActionMode: 'choose' },
+  ]);
+  const [viewHistIdx, setViewHistIdx] = useState(0);
+  const skipHistoryPushRef = useRef(false);
+
+  useEffect(() => {
+    if (skipHistoryPushRef.current) {
+      skipHistoryPushRef.current = false;
+      return;
+    }
+    const snap: QuranViewSnapshot = {
+      subTab,
+      surahId: selectedSurah?.id ?? null,
+      surahActionMode,
+    };
+    setViewHistory((prev) => {
+      const sliced = prev.slice(0, viewHistIdx + 1);
+      const last = sliced[sliced.length - 1];
+      if (
+        last &&
+        last.subTab === snap.subTab &&
+        last.surahId === snap.surahId &&
+        last.surahActionMode === snap.surahActionMode
+      ) {
+        return sliced;
+      }
+      const next = [...sliced, snap];
+      setViewHistIdx(next.length - 1);
+      return next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subTab, selectedSurah?.id, surahActionMode]);
+
+  const applyViewSnapshot = (snap: QuranViewSnapshot) => {
+    skipHistoryPushRef.current = true;
+    setSubTab(snap.subTab);
+    if (snap.surahId) {
+      const found = surahs.find((s) => s.id === snap.surahId) || null;
+      setSelectedSurah(found);
+    } else {
+      setSelectedSurah(null);
+    }
+    setSurahActionMode(snap.surahActionMode);
+  };
+
+  const canGoBackQuran = viewHistIdx > 0;
+  const canGoForwardQuran = viewHistIdx < viewHistory.length - 1;
+  const goBackQuran = () => {
+    if (!canGoBackQuran) return;
+    const nextIdx = viewHistIdx - 1;
+    setViewHistIdx(nextIdx);
+    applyViewSnapshot(viewHistory[nextIdx]);
+  };
+  const goForwardQuran = () => {
+    if (!canGoForwardQuran) return;
+    const nextIdx = viewHistIdx + 1;
+    setViewHistIdx(nextIdx);
+    applyViewSnapshot(viewHistory[nextIdx]);
+  };
 
   const filteredSurahs = useMemo(() => {
     return surahs.filter((s) => {
@@ -726,14 +821,53 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
             <BookOpen className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-lg font-extrabold text-white">وضع القرآن الكريم والذكر</h2>
+            <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
+              <span>وضع القرآن الكريم والذكر</span>
+              <HelpTip
+                title="وضع القرآن والذكر"
+                text="اختر «قسم السور» للحفظ والتسميع، أو «الآيات الصعبة» لمراجعة ما أخطأت فيه، أو «قسم الذكر» للسبحة."
+              />
+            </h2>
             <p className="text-xs text-slate-400">
-              أقسام السور (حفظ + تسميع)، الحفظ الثلاثي للآيات، وعدّاد الذكر الذكي
+              أقسام السور (حفظ + تسميع)، الحفظ الثلاثي للآيات، وعدّاد الأذكار
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-xl p-1">
+            <button
+              type="button"
+              onClick={goBackQuran}
+              disabled={!canGoBackQuran}
+              className="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-200 hover:bg-slate-800 disabled:opacity-30 flex items-center gap-1 transition"
+              title="رجوع للخطوة السابقة"
+            >
+              <ArrowRight className="w-3.5 h-3.5" />
+              رجوع
+            </button>
+            <button
+              type="button"
+              onClick={goForwardQuran}
+              disabled={!canGoForwardQuran}
+              className="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-200 hover:bg-slate-800 disabled:opacity-30 flex items-center gap-1 transition"
+              title="تقدم للخطوة التالية"
+            >
+              تقدم
+              <ArrowLeft className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowSetupQuiz(true)}
+            className="px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center gap-1.5 transition"
+            title="تحديد السور المحفوظة ووقت الجلسة وعدد آيات المراجعة"
+          >
+            <Sliders className="w-3.5 h-3.5" />
+            تخصيص خطتي
+          </button>
+
           <button
             type="button"
             onClick={() => {
@@ -828,7 +962,16 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
             setSelectedSurah(queue[0].surah);
             setMultiQueue(queue);
             setMultiPos(0);
-            setSurahTransitionInfo(null);
+            setTransitionHintWords(3);
+            setTransitionShowFull(false);
+            setSurahTransitionInfo({
+              isInitialStart: true,
+              finishedSurah: '',
+              finishedCount: 0,
+              nextSurah: queue[0].surah.name,
+              nextAyahNumber: queue[0].ayahIdx + 1,
+              nextAyahText: queue[0].surah.ayahs[queue[0].ayahIdx] || '',
+            });
             setRecitedSummary({});
             setSilentRevealed(false);
             setRevealedWordsCount(0);
@@ -2340,7 +2483,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                       markRecentAyahsReviewedToday([curItem]);
                     }
                     setRecentPos((p) => p + 1);
-                    setRecentHintWords(3);
+                    setRecentHintWords(0);
                     setRecentRevealed(false);
                     setNextWordHintLevel(0);
                   };
@@ -2465,6 +2608,10 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                         <p className="font-quran text-2xl sm:text-3xl text-emerald-100 leading-loose">
                           {recentRevealed ? (
                             ayahText
+                          ) : recentHintWords === 0 && nextWordHintLevel === 0 ? (
+                            <span className="text-base font-sans text-slate-400">
+                              سمّع الآية من حفظك (ربطاً بالآية السابقة) ثم اضغط «إظهار جزء» أو «إظهار الآية كاملة» للتأكد...
+                            </span>
                           ) : (
                             <>
                               {shownText}
@@ -2612,11 +2759,14 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                       <div className="bg-slate-900/85 border border-amber-500/40 rounded-2xl p-6 sm:p-8 text-center space-y-4 max-w-xl mx-auto">
                         <CheckCircle2 className="w-12 h-12 text-amber-400 mx-auto" />
                         <h4 className="text-lg font-extrabold text-white">
-                          أحسنت! خلّصت حصة {surahTransitionInfo.finishedSurah} ({surahTransitionInfo.finishedCount} آيات)
+                          {surahTransitionInfo.isInitialStart
+                            ? 'جاهز لبدء التسميع!'
+                            : `أحسنت! خلّصت حصة ${surahTransitionInfo.finishedSurah} (${surahTransitionInfo.finishedCount} آيات)`}
                         </h4>
                         <div className="space-y-2">
                           <p className="text-sm text-slate-200">
-                            السورة التالية في جولتك: <strong className="text-emerald-300">{surahTransitionInfo.nextSurah}</strong>
+                            {surahTransitionInfo.isInitialStart ? 'ستبدأ التسميع في: ' : 'السورة التالية في جولتك: '}
+                            <strong className="text-emerald-300">{surahTransitionInfo.nextSurah}</strong>
                           </p>
                           <p className="text-xs font-bold text-amber-300">
                             ستبدأ التسميع من الآية رقم {surahTransitionInfo.nextAyahNumber}
@@ -2624,7 +2774,9 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
                         </div>
 
                         <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
-                          <div className="text-[11px] text-slate-400">تلميح بداية الآية:</div>
+                          <div className="text-[11px] text-slate-400">
+                            تلميح أول {transitionHintWords} كلمات للانطلاق (ثم أكمل بعدها):
+                          </div>
                           <p className="font-quran text-2xl text-emerald-200 leading-loose">
                             {shownHint}
                           </p>
@@ -3564,7 +3716,7 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
               </button>
               {singleDoneMsg && (
                 <p className="text-xs text-emerald-400 text-center font-semibold flex items-center justify-center gap-1">
-                  <Sparkles className="w-4 h-4" /> {singleDoneMsg}
+                  <CheckCircle2 className="w-4 h-4" /> {singleDoneMsg}
                 </p>
               )}
             </form>
@@ -4090,6 +4242,12 @@ export function QuranHub({ cards, onStartReview, onSaved }: QuranHubProps) {
           </div>
         </div>
       )}
+      <QuranSetupQuizModal
+        isOpen={showSetupQuiz}
+        surahs={surahs}
+        onClose={() => setShowSetupQuiz(false)}
+        onSaved={() => loadQuranExtras(true)}
+      />
     </div>
   );
 }

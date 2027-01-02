@@ -9,7 +9,6 @@ import {
   Layers,
   Link2,
   Scissors,
-  Sparkles,
   Timer,
   X,
 } from 'lucide-react';
@@ -37,15 +36,15 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
     {
       id: 'welcome',
       badge: 'مرحباً بك في تسهيل',
-      title: 'تسهيل — رفيقك الذكي للحفظ والمراجعة',
+      title: 'تسهيل — رفيقك لحفظ القرآن ومراجعته',
       subtitle: 'نظام عملي لحفظ القرآن الكريم ومراجعته وتثبيته بالاسترجاع النشط',
-      icon: <Sparkles className="w-5 h-5 text-emerald-300" />,
+      icon: <BookOpen className="w-5 h-5 text-emerald-300" />,
       content: (
         <div className="space-y-4">
           <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-indigo-950/60 to-emerald-950/50">
             <img
               src="/tasheel-hero.jpg"
-              alt="تسهيل — نظام الحفظ الذكي"
+              alt="تسهيل — حفظ ومراجعة القرآن الكريم"
               className="w-full h-44 sm:h-52 object-cover opacity-90"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).style.display = 'none';
@@ -55,7 +54,7 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
               <div>
                 <div className="text-base font-extrabold text-white">تسهيل | Tasheel</div>
                 <div className="text-xs text-emerald-300">
-                  حفظ متقن · ربط آيات · مراجعة ذكية (FSRS)
+                  حفظ متقن · ربط آيات · مراجعة متدرجة (FSRS)
                 </div>
               </div>
               <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold">
@@ -68,13 +67,13 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
             <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
               <div className="font-bold text-emerald-300">📖 القرآن الكريم</div>
               <p className="text-slate-400 leading-relaxed">
-                حفظ الآيات على مراحل، تقسيم الآيات الطويلة عند الوقفات، ربط الآيات ببعضها، وتسميع ذكي.
+                حفظ الآيات على مراحل، تقسيم الآيات الطويلة عند الوقفات، ربط الآيات ببعضها، وتسميع متدرج.
               </p>
             </div>
             <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
               <div className="font-bold text-indigo-300">🔗 الربط والمراجعة</div>
               <p className="text-slate-400 leading-relaxed">
-                تثبيت الانتقال بين الآيات، معالجة الآيات والأجزاء الصعبة، ومراجعة ذكية (FSRS).
+                تثبيت الانتقال بين الآيات، معالجة الآيات والأجزاء الصعبة، ومراجعة متدرجة (FSRS).
               </p>
             </div>
             <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
@@ -126,7 +125,7 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
     {
       id: 'quran-setup',
       badge: 'الخطوة 2: البدء في قسم القرآن',
-      title: 'حدد ما تحفظه واستخدم المؤقت الذكي',
+      title: 'حدد ما تحفظه واستخدم مؤقت الجلسة',
       subtitle: 'هكذا يرتب «تسهيل» جلستك اليومية تلقائياً حسب وقتك',
       icon: <Timer className="w-5 h-5 text-emerald-300" />,
       content: (
@@ -160,7 +159,7 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
           <div className="p-3.5 rounded-xl bg-slate-950/75 border border-indigo-500/30 space-y-2">
             <div className="font-bold text-white flex items-center gap-2">
               <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">2</span>
-              زر «ابدأ جلسة القرآن» (المؤقت الذكي)
+              زر «ابدأ جلسة القرآن» (مؤقت الجلسة)
             </div>
             <p className="text-slate-300 leading-relaxed">
               اكتب الوقت المتاح لديك اليوم (مثلاً 30 أو 60 دقيقة) واضغط بدء. سيقسّم النظام وقتك

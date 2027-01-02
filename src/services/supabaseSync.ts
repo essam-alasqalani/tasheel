@@ -15,6 +15,8 @@ const SYNC_LOCAL_KEYS = [
   'tasheel_collapsed_hard_surahs_v1',
   'tasheel_quran_timer_state_v1',
   'smart_recall_quran_reciter_v1',
+  'tasheel_pre_mem_count_v1',
+  'tasheel_setup_quiz_done_v1',
 ] as const;
 
 export interface SurahProgressSnapshot {
@@ -80,6 +82,7 @@ export function getSupabaseClient(): SupabaseClient | null {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
+        storageKey: 'tasheel_supabase_auth_v1',
       },
     });
     cachedConfigSig = sig;
@@ -226,6 +229,11 @@ export async function applyCloudPayload(payload: TasheelCloudPayload): Promise<v
 export async function getCloudUser(): Promise<User | null> {
   const client = getSupabaseClient();
   if (!client) return null;
+  // Read locally persisted session first so reopening the app doesn't lose auth offline
+  const { data: sessionData } = await client.auth.getSession();
+  if (sessionData.session?.user) {
+    return sessionData.session.user;
+  }
   const { data } = await client.auth.getUser();
   return data.user ?? null;
 }

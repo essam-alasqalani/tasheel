@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { CheckCircle2, ChevronLeft, ChevronRight, Lightbulb, Sparkles, X } from 'lucide-react';
+import { BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Lightbulb, X } from 'lucide-react';
 
 export interface SpotlightStep {
   selector: string;
@@ -157,7 +157,7 @@ export function QuranSpotlightTour({ isOpen, steps, onClose }: QuranSpotlightTou
 
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
-            <Sparkles className="w-3 h-3" />
+            <BookOpen className="w-3 h-3" />
             جولة الأزرار ({stepIdx + 1} / {steps.length})
           </span>
           <button

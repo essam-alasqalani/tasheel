@@ -3,13 +3,13 @@ import type { User } from '@supabase/supabase-js';
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Eye,
   EyeOff,
   KeyRound,
   Lock,
   Mail,
-  Sparkles,
   User as UserIcon,
   UserPlus,
 } from 'lucide-react';
@@ -137,6 +137,12 @@ export function AuthPages({ initialMode = 'login', onSuccess, onCancel }: AuthPa
         setErrorMsg(translateAuthError(error.message));
         return;
       }
+      if (data.user && !data.session) {
+        setInfoMsg(
+          '✓ تم إنشاء حسابك! افتح بريدك الإلكتروني واضغط رابط التفعيل ثم سجّل الدخول، أو استخدم الدخول السريع بحساب Google.'
+        );
+        return;
+      }
       if (data.user) {
         setSavedReciter(reciter);
         const action = await smartInitialCloudSync();
@@ -201,7 +207,7 @@ export function AuthPages({ initialMode = 'login', onSuccess, onCancel }: AuthPa
         <div className="md:col-span-2 relative bg-gradient-to-br from-emerald-950 via-slate-900 to-indigo-950 p-6 flex flex-col justify-between gap-6 border-b md:border-b-0 md:border-l border-slate-800">
           <div className="space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5" />
+              <BookOpen className="w-3.5 h-3.5" />
               تسهيل | Tasheel
             </span>
             <h2 className="text-xl font-extrabold text-white leading-snug">
@@ -309,6 +315,24 @@ export function AuthPages({ initialMode = 'login', onSuccess, onCancel }: AuthPa
                 </p>
               </div>
 
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handleGoogle}
+                className="w-full py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-extrabold shadow-sm transition"
+              >
+                الدخول السريع بضغطة واحدة عبر Google (جيميل)
+              </button>
+
+              <div className="relative py-0.5">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-slate-800" />
+                </div>
+                <div className="relative flex justify-center text-[11px]">
+                  <span className="px-2 bg-slate-900 text-slate-500">أو بالبريد وكلمة المرور</span>
+                </div>
+              </div>
+
               <div className="space-y-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">
@@ -369,24 +393,6 @@ export function AuthPages({ initialMode = 'login', onSuccess, onCancel }: AuthPa
                 {busy ? 'جاري تسجيل الدخول...' : 'تسجيل الدخول'}
               </button>
 
-              <div className="relative py-1">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-800" />
-                </div>
-                <div className="relative flex justify-center text-[11px]">
-                  <span className="px-2 bg-slate-900 text-slate-500">أو</span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleGoogle}
-                className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white"
-              >
-                الدخول السريع بحساب Google (جيميل)
-              </button>
-
               <p className="text-center text-xs text-slate-400">
                 ليس لديك حساب؟{' '}
                 <button
@@ -411,6 +417,24 @@ export function AuthPages({ initialMode = 'login', onSuccess, onCancel }: AuthPa
                 <p className="text-xs text-slate-400 mt-0.5">
                   احفظ تقدمك في السحابة وتابع من أي جهاز
                 </p>
+              </div>
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handleGoogle}
+                className="w-full py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-extrabold shadow-sm transition"
+              >
+                التسجيل السريع بضغطة واحدة عبر Google (جيميل)
+              </button>
+
+              <div className="relative py-0.5">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-slate-800" />
+                </div>
+                <div className="relative flex justify-center text-[11px]">
+                  <span className="px-2 bg-slate-900 text-slate-500">أو أنشئ حساباً بالبريد</span>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -517,15 +541,6 @@ export function AuthPages({ initialMode = 'login', onSuccess, onCancel }: AuthPa
                 className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-sm font-extrabold text-white shadow-lg shadow-indigo-900/30 transition"
               >
                 {busy ? 'جاري إنشاء الحساب...' : 'إنشاء الحساب والبدء'}
-              </button>
-
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleGoogle}
-                className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white"
-              >
-                التسجيل السريع بحساب Google (جيميل)
               </button>
 
               <p className="text-center text-xs text-slate-400">

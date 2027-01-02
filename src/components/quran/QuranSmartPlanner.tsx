@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
-import { Clock, Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { BookOpen, Clock, Pause, Play, RotateCcw } from 'lucide-react';
+import { HelpTip } from './HelpTip';
 import type { HardAyahItem, QuranSurahDeck } from '../../types/recall';
 import {
   getDaysSinceLastRecited,
@@ -425,8 +426,12 @@ export const QuranSmartPlanner = forwardRef<PlannerHandle, QuranSmartPlannerProp
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-sm font-extrabold text-emerald-300">
-              <Sparkles className="w-4 h-4" />
-              منظم وقت القرآن الذكي (توزيع التسميع على كل المحفوظ)
+              <BookOpen className="w-4 h-4" />
+              <span>منظم وقت الجلسة (توزيع التسميع على كل المحفوظ)</span>
+              <HelpTip
+                title="منظم وقت الجلسة"
+                text="يوزع وقت جلستك تلقائياً بين الآيات الصعبة، الربط، التسميع، والحفظ الجديد. اضغط «ابدأ الجلسة» أو بدّل بين الأقسام بحرية."
+              />
             </div>
           </div>
 
